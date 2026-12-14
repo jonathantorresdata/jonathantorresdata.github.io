@@ -1,713 +1,520 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jonathan Torres Rosas | Data Engineer</title>
-<meta name="description" content="Jonathan Torres Rosas, Data Engineer in Valencia, Spain. Five end-to-end data projects with Azure, Databricks, dbt, Airflow, streaming and Terraform.">
+<meta name="description" content="Jonathan Torres Rosas, Data Engineer en Valencia. Siete proyectos de datos presentados como casos de negocio: la pregunta, lo que construí, el resultado y la recomendación.">
 <meta name="author" content="Jonathan Torres Rosas">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Jonathan Torres Rosas | Data Engineer">
-<meta property="og:description" content="Five end-to-end data engineering projects: Azure, Databricks, dbt, Airflow, streaming and Terraform.">
+<meta property="og:description" content="Siete proyectos de datos presentados como casos de negocio: Azure, Databricks, dbt, SQL, Python, Airflow y Terraform.">
+<meta property="og:locale" content="es_ES">
 <meta property="og:url" content="https://jonathantorresdata.github.io/">
-<meta property="og:image" content="https://jonathantorresdata.github.io/img/p1.jpg">
+<meta property="og:image" content="https://jonathantorresdata.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jonathan Torres Rosas, Data Engineer">
+<meta property="og:site_name" content="Jonathan Torres Rosas">
+<meta name="twitter:title" content="Jonathan Torres Rosas | Data Engineer">
+<meta name="twitter:image" content="https://jonathantorresdata.github.io/img/og.jpg">
+<link rel="canonical" href="https://jonathantorresdata.github.io/">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jonathan Torres Rosas","jobTitle":"Data Engineer","url":"https://jonathantorresdata.github.io/","image":"https://jonathantorresdata.github.io/img/profile.jpg","email":"mailto:jonathan.torres.data@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Valencia","addressCountry":"ES"},"sameAs":["https://www.linkedin.com/in/jonathan-torres-rosas","https://github.com/jonathantorresdata"],"knowsAbout":["SQL","Python","dbt","Azure","Databricks","Data Factory","Airflow","Terraform","Power BI","Data modelling"]}</script>
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#152a45">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231f3a5f'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='%23fff' text-anchor='middle'%3EJT%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#f4efe6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23161513'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='%23f4efe6' text-anchor='middle'%3EJT%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
 <style>
 :root {
-  --brand: #1f3a5f;
-  --navy: #8db8ea;
-  --navy-dark: #0b1526;
-  --teal: #3fb5a8;
-  --teal-light: #6fd3c7;
-  --text: #e4eaf2;
-  --muted: #9fb0c4;
-  --line: #2a3c58;
-  --soft: #1c2d47;
-  --surface: #15233a;
-  --page: #0d1829;
-  --ink: #0d1829;
-  --shadow: 0 4px 16px rgba(0,0,0,.28);
+  --bg: #f4efe6; --paper: #fbf8f2; --white: #ffffff; --ink: #161513; --ink2: #3b3833;
+  --muted: #7a7266; --line: #e2d9ca; --line2: #d3c7b4; --sand: #e9e0d0; --oak: #8a6a45; --ok: #3d6b4f;
+  --radius: 14px; --serif: Fraunces, Georgia, "Times New Roman", serif; --sans: Inter, "Segoe UI", Helvetica, Arial, sans-serif; --mono: "JetBrains Mono", Consolas, monospace;
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 64px; }
-body { margin: 0; background: var(--page); color: var(--text); font: 16px/1.6 Inter, "Segoe UI", Helvetica, Arial, sans-serif; }
-a { color: var(--navy); }
-.container { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 Inter, "Segoe UI", Helvetica, Arial, sans-serif; }
+a { color: var(--ink); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--oak); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.12; margin: 0; letter-spacing: -.01em; }
+pre, code, .mono { font-family: "JetBrains Mono", Consolas, monospace; }
+.container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; z-index: 99; background: var(--ink); color: var(--bg); padding: 8px 12px; }
 
-.progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--teal); z-index: 20; }
+nav.top { position: sticky; top: 0; z-index: 50; background: rgba(244,239,230,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+nav.top .container { display: flex; align-items: center; height: 64px; gap: 20px; }
+.brand { font: 500 19px var(--serif); text-decoration: none; }
+.brand small { font: 13px Inter; color: var(--muted); margin-left: 8px; }
+nav.top ul { list-style: none; display: flex; gap: 2px; margin: 0 0 0 auto; padding: 0; }
+nav.top ul a { text-decoration: none; color: var(--ink2); font-size: 14px; padding: 7px 10px; border-radius: 99px; white-space: nowrap; }
+nav.top ul a:hover, nav.top ul a.active { background: var(--sand); }
+.nav-cta { text-decoration: none; background: var(--ink); color: var(--bg) !important; font-size: 14px; padding: 8px 16px; border-radius: 99px; }
+@media (max-width: 1500px) { .brand small { display: none; } }
+.brand { white-space: nowrap; }
+@media (max-width: 560px) { .brand { white-space: normal; font-size: 16px; line-height: 1.15; max-width: 130px; } }
+@media (max-width: 1120px) { nav.top ul li:last-child { display: none; } }
+@media (max-width: 960px) { nav.top ul { display: none; } .brand small { display: none; } .lang { margin-left: auto; } }
 
-/* ---------- Banner ---------- */
-.top { position: relative; overflow: hidden; background: linear-gradient(120deg, var(--navy-dark), var(--brand)); color: #fff; }
-.top canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.top .container { position: relative; display: flex; align-items: center; gap: 32px; padding-top: 64px; padding-bottom: 64px; flex-wrap: wrap; }
-.avatar { position: relative; flex: none; }
-.avatar img { width: 148px; height: 148px; border-radius: 50%; border: 3px solid #fff; object-fit: cover; display: block; box-shadow: 0 8px 24px rgba(0,0,0,.3); }
-.avatar .status { position: absolute; right: 8px; bottom: 12px; width: 22px; height: 22px; border-radius: 50%; background: #3ccf8e; border: 3px solid #fff; }
-.avatar .status::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid #3ccf8e; animation: ping 2s ease-out infinite; }
-@keyframes ping { from { transform: scale(1); opacity: .8; } to { transform: scale(2.2); opacity: 0; } }
-.hero { flex: 1; min-width: 260px; }
-.top h1 { margin: 0; font-size: 38px; font-weight: 700; letter-spacing: -.01em; }
-.top .title { margin: 2px 0 10px; font-size: 20px; color: #d6e0ec; min-height: 1.6em; }
-.top .title .cursor { display: inline-block; width: 2px; height: 1em; background: var(--teal-light); vertical-align: -2px; margin-left: 2px; animation: blink 1s steps(1) infinite; }
-@keyframes blink { 50% { opacity: 0; } }
-.top .pitch { max-width: 600px; color: #e4ebf3; margin-bottom: 12px; }
-.top .open { font-size: 14px; color: #b9f0d6; margin-bottom: 18px; }
-.buttons { display: flex; flex-wrap: wrap; gap: 10px; }
-.btn { display: inline-block; padding: 9px 18px; border-radius: 5px; font-size: 15px; font-weight: 600; text-decoration: none; border: 1px solid #fff; color: #fff; transition: background .2s, color .2s, border-color .2s; }
-.btn:hover, .btn:focus-visible { background: #fff; color: var(--brand); }
-.btn.primary { background: #fff; color: var(--brand); }
-.btn.primary:hover, .btn.primary:focus-visible { background: var(--teal); border-color: var(--teal); color: #fff; }
-.stackline { position: relative; border-top: 1px solid rgba(255,255,255,.12); }
-.stackline .container { display: flex; flex-wrap: wrap; gap: 8px 22px; padding-top: 14px; padding-bottom: 14px; font-size: 14px; color: #c3cfdd; }
-.stackline b { color: #fff; font-weight: 600; }
+.lang { display: inline-flex; border: 1px solid var(--line2); border-radius: 99px; padding: 2px; margin-left: 8px; }
+.lang button { border: 0; background: none; font: 600 12px Inter; padding: 5px 10px; border-radius: 99px; cursor: pointer; color: var(--muted); }
+.lang button.on { background: var(--ink); color: var(--bg); }
+.me { display: flex; align-items: center; gap: 16px; padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid var(--line); }
+.me img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; filter: grayscale(.15); border: 3px solid var(--white); box-shadow: 0 0 0 1px var(--line2); }
+.me b { display: block; font: 500 21px var(--serif); }
+.me span { color: var(--muted); font-size: 14px; }
+.hero { padding: 76px 0 56px; border-bottom: 1px solid var(--line); }
+.hero-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 56px; align-items: end; }
+.eyebrow { font: 500 12.5px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--oak); }
+.eyebrow::before { content: ""; display: inline-block; width: 7px; height: 7px; background: var(--oak); margin-right: 10px; vertical-align: 1px; }
+.hero h1 { font-size: clamp(40px, 6vw, 72px); margin: 14px 0 18px; }
+.hero h1 em { font-style: italic; color: var(--oak); }
+.hero p.lead { font-size: 19px; color: var(--ink2); max-width: 620px; margin: 0; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 99px; font: 500 15px Inter; text-decoration: none; border: 1px solid var(--ink); color: var(--ink); background: transparent; cursor: pointer; transition: background .15s, color .15s; }
+.btn:hover { background: var(--ink); color: var(--bg); }
+.btn.dark { background: var(--ink); color: var(--bg); }
+.btn.dark:hover { background: var(--ink2); }
+.profile-card { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+.profile-card dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; font-size: 14.5px; }
+.profile-card dt { color: var(--muted); }
+.profile-card dd { margin: 0; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); margin-right: 6px; vertical-align: 1px; }
+@media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; gap: 30px; } }
 
-/* ---------- Navigation ---------- */
-nav { position: sticky; top: 0; z-index: 10; background: rgba(13,24,41,.94); border-bottom: 1px solid var(--line); box-shadow: 0 2px 10px rgba(0,0,0,.3); backdrop-filter: blur(6px); }
-nav .container { display: flex; gap: 4px; overflow-x: auto; }
-nav a { padding: 14px 12px; font-size: 15px; font-weight: 600; color: var(--muted); text-decoration: none; border-bottom: 3px solid transparent; white-space: nowrap; }
-nav a:hover { color: var(--navy); }
-nav a.active { color: var(--navy); border-bottom-color: var(--navy); }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+.kpi { padding: 30px 24px; border-right: 1px solid var(--line); }
+.kpi:last-child { border-right: 0; }
+.kpi b { display: block; font: 500 44px/1 var(--serif); }
+.kpi > span { display: block; margin-top: 8px; color: var(--muted); font-size: 14px; max-width: 220px; }
+@media (max-width: 760px) { .kpis { grid-template-columns: repeat(2, 1fr); } .kpi:nth-child(2) { border-right: 0; } .kpi:nth-child(-n+2) { border-bottom: 1px solid var(--line); } }
+@media (max-width: 420px) { .kpi b { font-size: 34px; } .kpi { padding-left: 16px; padding-right: 12px; } }
 
-/* ---------- Common ---------- */
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 30px; margin-top: 24px; box-shadow: var(--shadow); }
-.kicker { font-size: 13px; font-weight: 600; color: var(--teal); text-transform: uppercase; letter-spacing: .08em; }
-h2 { margin: 2px 0 6px; font-size: 26px; font-weight: 700; color: var(--navy); letter-spacing: -.01em; }
-.lead { color: var(--muted); margin: 0 0 20px; }
-p { margin: 0 0 12px; }
-.block { margin-top: 56px; }
+section { padding: 84px 0 0; }
+.sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 18px; margin-bottom: 28px; }
+.sec-head h2 { font-size: clamp(32px, 4vw, 46px); margin-top: 8px; }
+.sec-head p { color: var(--muted); max-width: 560px; margin: 10px 0 0; }
 
-/* Key figures */
-.figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.figure { text-align: center; padding: 4px; }
-.figure + .figure { border-left: 1px solid var(--line); }
-.figure .n { font-size: 32px; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
-.figure .l { font-size: 14px; color: var(--muted); }
+.toggle { display: inline-flex; background: var(--sand); border-radius: 99px; padding: 4px; }
+.toggle button { border: 0; background: transparent; font: 500 14px Inter; padding: 8px 16px; border-radius: 99px; color: var(--ink2); cursor: pointer; }
+.toggle button.on { background: var(--ink); color: var(--bg); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.chip { font: 14px Inter; padding: 6px 14px; border-radius: 99px; border: 1px solid var(--line2); background: transparent; color: var(--ink2); cursor: pointer; text-decoration: none; }
+.chip:hover { border-color: var(--ink); }
+.chip.on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 
-/* How I work */
-.flow { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-top: 20px; }
-.step { position: relative; background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 12px 10px; text-align: center; cursor: pointer; transition: background .2s, border-color .2s, transform .2s; }
-.step:not(:last-child)::after { content: "›"; position: absolute; right: -9px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 18px; z-index: 1; }
-.step b { display: block; font-size: 15px; color: var(--navy); }
-.step span { font-size: 13px; color: var(--muted); }
-.step:hover, .step.on { background: var(--surface); border-color: var(--navy); transform: translateY(-3px); }
-.flow-detail { margin-top: 12px; padding: 12px 16px; border-left: 3px solid var(--navy); background: var(--soft); font-size: 15px; }
+.work { display: grid; grid-template-columns: 340px 1fr; gap: 24px; align-items: start; }
+.list { display: flex; flex-direction: column; border-top: 1px solid var(--line2); position: sticky; top: 84px; }
+.item { display: grid; grid-template-columns: 34px 1fr; gap: 4px 10px; text-align: left; border: 0; border-bottom: 1px solid var(--line2); background: transparent; padding: 16px 10px; cursor: pointer; font: inherit; color: inherit; transition: background .15s, opacity .2s; }
+.item:hover { background: var(--paper); }
+.item.on { background: var(--ink); color: var(--bg); }
+.item .no { font: 13px "JetBrains Mono"; color: var(--muted); padding-top: 3px; }
+.item.on .no, .item.on .q { color: #c9bfae; }
+.item .t { font: 500 18px/1.25 var(--serif); }
+.item .q { grid-column: 2; font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+.item.dim { opacity: .3; }
+.case { background: var(--white); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; min-height: 600px; }
+.case .top { padding: 30px 32px 6px; }
+.case .meta { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--oak); font-weight: 600; }
+.case h3 { font-size: 34px; margin: 8px 0 4px; }
+.case .stack { font-size: 14px; color: var(--muted); }
+.exec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 22px; }
+.exec-grid div { background: var(--white); padding: 20px 32px; }
+.exec-grid h4, .tech h4 { margin: 0 0 6px; font: 600 12px Inter; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.exec-grid p { margin: 0; color: var(--ink2); }
+.answer { padding: 24px 32px; background: var(--paper); border-bottom: 1px solid var(--line); }
+.answer p { font: 400 23px/1.35 var(--serif); margin: 0; }
+.answer b { font-weight: 600; }
+.nums { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); }
+.nums div { padding: 18px 32px; border-right: 1px solid var(--line); }
+.nums div:last-child { border-right: 0; }
+.nums b { display: block; font: 500 28px var(--serif); }
+.nums span { font-size: 13px; color: var(--muted); }
+.shot { padding: 24px 32px; border-bottom: 1px solid var(--line); }
+.shot img, .shot svg { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--line); cursor: zoom-in; }
+.tech { padding: 22px 32px; border-bottom: 1px solid var(--line); }
+.flow { display: flex; flex-wrap: wrap; gap: 0; margin-top: 6px; }
+.flow div { flex: 1 1 110px; border: 1px solid var(--line2); border-radius: 10px; padding: 8px 12px; margin-right: 20px; position: relative; font-size: 13.5px; background: var(--paper); }
+.flow div:last-child { margin-right: 0; }
+.flow div:not(:last-child)::after { content: "→"; position: absolute; right: -16px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+.flow b { display: block; font-weight: 600; } .flow span { color: var(--muted); font-size: 12.5px; }
+.tech ul { margin: 6px 0 0; padding-left: 18px; color: var(--ink2); }
+.tech li { margin-bottom: 4px; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; padding: 22px 32px 28px; }
+.is-exec .tech-only { display: none; }
+.is-tech .exec-only { display: none; }
+@media (max-width: 920px) { .work { grid-template-columns: 1fr; } .list { position: static; } .case { min-height: 0; } }
+@media (max-width: 600px) { .exec-grid { grid-template-columns: 1fr; } .nums { grid-template-columns: 1fr; } .nums div { border-right: 0; border-bottom: 1px solid var(--line); } .case .top, .exec-grid div, .answer, .nums div, .shot, .tech, .links { padding-left: 20px; padding-right: 20px; } }
 
-/* Filters */
-.filters { display: flex; flex-wrap: wrap; gap: 8px; }
-.filters button { font: inherit; font-size: 14px; padding: 6px 14px; border-radius: 5px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; transition: all .2s; }
-.filters button:hover { border-color: var(--navy); color: var(--navy); }
-.filters button.on { background: var(--navy); border-color: var(--navy); color: var(--ink); }
+.principles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.pr { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.pr .n { font: 500 30px var(--serif); color: var(--oak); }
+.pr h3 { font-size: 21px; margin: 8px 0 8px; }
+.pr p { margin: 0; color: var(--ink2); font-size: 14.5px; }
+@media (max-width: 900px) { .principles { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .principles { grid-template-columns: 1fr; } }
 
-/* ---------- Projects ---------- */
-.project { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--navy); border-radius: 10px; box-shadow: var(--shadow); transition: box-shadow .3s, transform .3s; }
-.project:hover { box-shadow: 0 12px 32px rgba(0,0,0,.4); border-color: #3a5378; }
-.project.hidden { display: none; }
-.num { font-size: 13px; font-weight: 600; color: var(--teal); letter-spacing: .06em; text-transform: uppercase; }
-.project h3 { margin: 2px 0 2px; font-size: 22px; font-weight: 700; color: var(--navy); letter-spacing: -.01em; }
-.stack { margin: 0 0 12px; font-size: 14px; color: var(--muted); }
-.project ul { margin: 0 0 12px; padding-left: 18px; }
-.project li { margin-bottom: 4px; }
-.result { background: rgba(63,181,168,.12); padding: 10px 14px; margin-bottom: 14px; font-size: 15px; border-left: 3px solid var(--teal); border-radius: 0 4px 4px 0; }
-.links { display: flex; gap: 8px; flex-wrap: wrap; }
-.links a { padding: 6px 14px; border: 1px solid var(--navy); border-radius: 5px; text-decoration: none; font-weight: 600; font-size: 14px; transition: background .2s, color .2s; }
-.links a:hover, .links a.main { background: var(--navy); color: var(--ink); }
-.links a.main:hover { background: var(--teal); border-color: var(--teal); color: var(--ink); }
+.issues { border-top: 1px solid var(--line2); }
+.issue { border-bottom: 1px solid var(--line2); }
+.issue button { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; text-align: left; background: none; border: 0; padding: 18px 4px; cursor: pointer; font: inherit; color: inherit; }
+.issue .h { font: 500 20px var(--serif); }
+.issue .tg { font-size: 13px; color: var(--muted); display: block; font-family: Inter; margin-bottom: 2px; }
+.issue .pl { font-size: 22px; color: var(--muted); transition: transform .2s; }
+.issue.open .pl { transform: rotate(45deg); }
+.issue .body { display: none; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 0 4px 22px; }
+.issue.open .body { display: grid; }
+.issue .body h4 { margin: 0 0 4px; font: 600 12px Inter; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.issue .body p { margin: 0; color: var(--ink2); }
+@media (max-width: 700px) { .issue .body { grid-template-columns: 1fr; } }
 
-/* Featured project */
-.featured { margin-top: 22px; padding: 30px; }
-.featured .badge { display: inline-block; background: var(--navy); color: var(--ink); font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 3px; letter-spacing: .05em; text-transform: uppercase; margin-left: 8px; vertical-align: 2px; }
-.featured .top-row { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 30px; align-items: start; }
-.pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 24px 0 4px; }
-.pillar { border-top: 2px solid var(--line); padding-top: 10px; font-size: 15px; }
-.pillar h4 { margin: 0 0 4px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
-.pipeline { display: flex; align-items: stretch; gap: 0; margin: 20px 0 6px; flex-wrap: wrap; }
-.pipeline div { flex: 1; min-width: 120px; background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; font-size: 14px; position: relative; }
-.pipeline div b { display: block; color: var(--navy); font-size: 14px; }
-.pipeline div small { color: var(--muted); font-size: 12px; }
-.pipeline .arrow { flex: 0 0 26px; min-width: 0; background: none; border: 0; padding: 0; display: flex; align-items: center; justify-content: center; color: var(--teal); font-size: 18px; }
+.matrix-wrap { overflow-x: auto; background: var(--white); border: 1px solid var(--line); border-radius: 18px; }
+table.matrix { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 14px; }
+.matrix th, .matrix td { padding: 11px 12px; border-bottom: 1px solid var(--line); text-align: center; }
+.matrix th:first-child, .matrix td:first-child { text-align: left; padding-left: 22px; }
+.matrix thead th { font: 600 12px Inter; letter-spacing: .04em; color: var(--muted); vertical-align: bottom; }
+.matrix thead th button { background: none; border: 0; font: inherit; color: inherit; cursor: pointer; padding: 0; text-decoration: underline dotted; text-underline-offset: 3px; }
+.matrix tbody tr:hover { background: var(--paper); }
+.matrix td.yes::after { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); }
+.matrix td.no::after { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--line2); }
+.matrix td.cnt { font-family: var(--serif); font-size: 16px; }
+.matrix tr:last-child td { border-bottom: 0; }
+.matrix .desc { display: block; color: var(--muted); font-size: 12.5px; max-width: 280px; line-height: 1.4; }
 
-/* Grid of the other projects */
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 22px; }
-.grid .project { padding: 22px; display: flex; flex-direction: column; }
-.grid .project .body { flex: 1; display: flex; flex-direction: column; }
-.grid .project .body .push { margin-top: auto; }
-.grid .shot { margin-bottom: 18px; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.codebox { background: var(--ink); color: #ece5d8; border-radius: 18px; overflow: hidden; }
+.codebox .bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 14px 22px; border-bottom: 1px solid #2c2a26; font-size: 14px; color: #b9b0a1; }
+.codebox .bar b { color: #f4efe6; font-weight: 500; }
+.codebox .bar .sp { margin-left: auto; display: flex; gap: 8px; }
+.codebox .bar .chip { color: #ece5d8; border-color: #4a463f; }
+.codebox pre { margin: 0; padding: 20px 22px; overflow-x: auto; font-size: 13px; line-height: 1.65; max-height: 440px; }
+.codepane { display: none; } .codepane.on { display: block; }
+.kw { color: #e2b77f; } .fn { color: #a9c7a4; } .cm { color: #857d70; font-style: italic; } .st { color: #d9a3a3; } .nu { color: #c9b8e8; }
 
-/* Screenshot in a browser frame */
-.shot { padding: 0; border: 1px solid var(--line); border-radius: 8px; background: #2a2f37; cursor: zoom-in; overflow: hidden; display: block; width: 100%; box-shadow: 0 8px 22px rgba(19,38,64,.18); transition: transform .3s, box-shadow .3s; text-align: left; font: inherit; }
-.shot:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(19,38,64,.25); }
-.shot .bar { display: flex; align-items: center; gap: 6px; padding: 7px 10px; }
-.shot .bar i { width: 9px; height: 9px; border-radius: 50%; background: #5a616c; display: block; }
-.shot .bar span { margin-left: 8px; flex: 1; background: #3a414c; color: #c3c9d2; font-size: 11px; line-height: 1.7; padding: 0 8px; border-radius: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.shot .view { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #fff; }
-.shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; transition: transform .5s; }
-.shot:hover img { transform: scale(1.04); }
-.shot .zoom { position: absolute; right: 8px; bottom: 8px; background: rgba(19,38,64,.88); color: #fff; font-size: 12px; padding: 2px 8px; border-radius: 3px; }
+.contact { margin-top: 90px; background: var(--ink); color: var(--bg); }
+.contact .container { padding-top: 70px; padding-bottom: 70px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; }
+.contact h2 { font-size: clamp(34px, 5vw, 56px); }
+.contact p { color: #c9bfae; }
+.contact .btn { border-color: var(--bg); color: var(--bg); }
+.contact .btn:hover, .contact .btn.dark { background: var(--bg); color: var(--ink); }
+.contact .cta { justify-content: flex-end; }
+@media (max-width: 800px) { .contact .container { grid-template-columns: 1fr; } .contact .cta { justify-content: flex-start; } }
+footer { background: var(--ink); color: #8f877a; font-size: 13px; text-align: center; padding: 0 0 26px; }
+.lightbox { position: fixed; inset: 0; background: rgba(22,21,19,.9); display: none; align-items: center; justify-content: center; z-index: 90; padding: 20px; cursor: zoom-out; }
+.lightbox.on { display: flex; }
+.lightbox img { max-width: 100%; max-height: 90vh; border-radius: 10px; }
+.fade { animation: fade .35s ease; }
+.progress { position: fixed; top: 0; left: 0; height: 2px; width: 0; background: var(--oak); z-index: 70; }
+.hero { position: relative; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(520px circle at var(--mx, 75%) var(--my, 35%), rgba(138,106,69,.13), transparent 65%); transition: background .1s; }
+.hero .container { position: relative; }
+.hero h1 { animation: rise .9s cubic-bezier(.2,.8,.2,1) both; }
+.hero p.lead { animation: rise .9s .15s cubic-bezier(.2,.8,.2,1) both; }
+.hero .cta { animation: rise .9s .3s cubic-bezier(.2,.8,.2,1) both; }
+.profile-card { animation: rise .9s .25s cubic-bezier(.2,.8,.2,1) both; transition: transform .3s, box-shadow .3s; }
+.profile-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(22,21,19,.08); }
 
-/* Metrics */
-.metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 4px 0 14px; }
-.metric { background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; }
-.metric b { display: block; font-size: 20px; color: var(--navy); font-variant-numeric: tabular-nums; line-height: 1.3; }
-.metric span { font-size: 12.5px; color: var(--muted); line-height: 1.35; display: block; }
-
-/* Expandable details */
-details { margin-top: 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--soft); }
-summary { cursor: pointer; padding: 10px 14px; font-weight: 600; font-size: 15px; color: var(--navy); list-style: none; display: flex; justify-content: space-between; }
-summary::-webkit-details-marker { display: none; }
-summary::after { content: "+"; font-size: 18px; line-height: 1; }
-details[open] summary::after { content: "–"; }
-details .inner { padding: 4px 14px 14px; }
-details h4 { margin: 10px 0 8px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
-.arch div { background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 6px 10px; font-size: 14px; position: relative; }
-.arch div + div { margin-top: 16px; }
-.arch div + div::before { content: "↓"; position: absolute; top: -19px; left: 16px; color: var(--teal); font-size: 14px; }
-.arch small { color: var(--muted); }
-.adr { margin: 0; padding-left: 18px; font-size: 14px; }
-.adr li { margin-bottom: 6px; }
-
-/* Lessons */
-.lessons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.lesson { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; border-top: 3px solid var(--teal); box-shadow: var(--shadow); }
-.lesson .tag { font-size: 12px; font-weight: 600; color: var(--teal); text-transform: uppercase; letter-spacing: .05em; }
-.lesson h3 { margin: 2px 0 10px; font-size: 16px; color: var(--navy); }
-.lesson dl { margin: 0; font-size: 14px; display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 4px 8px; }
-.lesson dt { color: var(--muted); font-weight: 600; }
-.lesson dd { margin: 0; }
-
-/* Tables */
-table { width: 100%; border-collapse: collapse; font-size: 15px; }
-th, td { text-align: left; vertical-align: top; padding: 10px 10px; border-bottom: 1px solid var(--line); }
-tr:last-child th, tr:last-child td { border-bottom: 0; }
-th { width: 210px; color: var(--navy); font-weight: 600; }
-.two { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px; }
-.two .card { margin-top: 0; }
-
-/* Contact */
-.contact-box { background: linear-gradient(120deg, #13294a, var(--brand)); color: #fff; border: 0; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-.contact-box h2 { color: #fff; }
-.contact-box p { margin: 0; color: #d6e0ec; }
-
-footer { padding: 28px 16px 44px; font-size: 14px; color: var(--muted); text-align: center; }
-
-.to-top { position: fixed; right: 18px; bottom: 18px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--navy); color: var(--ink); font-size: 20px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,.2); opacity: 0; pointer-events: none; transition: opacity .3s; }
-.to-top.show { opacity: 1; pointer-events: auto; }
-
-dialog { border: 0; padding: 0; max-width: min(1200px, 94vw); background: transparent; }
-dialog::backdrop { background: rgba(10,20,35,.85); }
-dialog img { width: 100%; display: block; border-radius: 4px; background: #fff; }
-dialog button { position: absolute; top: 8px; right: 8px; font: inherit; font-size: 14px; padding: 4px 12px; border: 0; border-radius: 3px; background: var(--navy); color: var(--ink); cursor: pointer; }
-
-.js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease; }
-.js .reveal.in { opacity: 1; transform: none; }
-
+/* story */
+.story-wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: start; }
+.story-vis { position: sticky; top: 96px; height: min(560px, calc(100vh - 130px)); background: var(--paper); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+.story-vis canvas { width: 100%; height: 100%; display: block; }
+.story-vis .vis-cap { position: absolute; left: 24px; bottom: 20px; font: 500 15px/1.3 var(--serif); color: var(--ink2); transition: opacity .4s; }
+.story-vis .dots { position: absolute; right: 20px; bottom: 22px; display: flex; gap: 8px; }
+.story-vis .dots button { width: 9px; height: 9px; border-radius: 50%; border: 0; padding: 0; background: var(--line2); cursor: pointer; transition: transform .3s, background .3s; }
+.story-vis .dots button.on { background: var(--ink); transform: scale(1.35); }
+.story-vis .chap { position: absolute; left: 24px; top: 20px; font: 600 11px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--oak); }
+.step { min-height: 58vh; display: flex; align-items: center; }
+.step:first-child { min-height: 52vh; align-items: flex-start; padding-top: 30px; }
+.step .card { opacity: .28; transform: translateY(18px); transition: opacity .6s, transform .6s; }
+.step.on .card { opacity: 1; transform: none; }
+.step .tag { display: inline-block; font: 600 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--oak); border: 1px solid var(--line2); border-radius: 99px; padding: 7px 12px; }
+.step h3 { font: 500 clamp(28px, 3vw, 38px)/1.12 var(--serif); margin: 16px 0 14px; }
+.step p { font-size: 18px; line-height: 1.75; color: var(--ink2); margin: 0; max-width: 520px; }
+.step .num { font: 500 15px var(--serif); color: var(--muted); }
+.about-boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 30px; }
+.about-boxes .box { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 24px 26px; transition: transform .3s, box-shadow .3s; }
+.about-boxes .box:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -24px rgba(22,21,19,.35); }
+.about-boxes h4 { font: 600 11px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--oak); margin: 0 0 12px; }
+.about-boxes ul { margin: 0; padding-left: 18px; color: var(--ink2); line-height: 1.8; }
 @media (max-width: 900px) {
-  .lessons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .featured .top-row, .two { grid-template-columns: 1fr; }
-  .two .card + .card { margin-top: 24px; }
+  .story-wrap { grid-template-columns: 1fr; gap: 0; }
+  .story-vis { top: 64px; height: 230px; z-index: 5; box-shadow: 0 12px 24px -18px rgba(22,21,19,.4); }
+  .step, .step:first-child { min-height: 62vh; padding-top: 28px; align-items: flex-start; }
+  .step p { font-size: 17px; }
+  .about-boxes { grid-template-columns: 1fr; }
 }
-@media (max-width: 720px) {
-  .top .container { padding-top: 40px; padding-bottom: 40px; }
-  .top h1 { font-size: 30px; }
-  .card, .featured { padding: 20px 16px; }
-  .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .figure + .figure { border-left: 0; }
-  .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .step::after { display: none; }
-  .grid, .lessons, .pillars { grid-template-columns: 1fr; }
-  .pipeline { flex-direction: column; }
-  .pipeline .arrow { flex-basis: 22px; transform: rotate(90deg); }
-  .metric b { font-size: 17px; }
-  tr { display: block; padding: 6px 0; border-bottom: 1px solid var(--line); }
-  th, td { display: block; width: auto; border-bottom: 0; padding: 2px 0; }
+/* ticker */
+.ticker { overflow: hidden; border-bottom: 1px solid var(--line); padding: 18px 0; -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.ticker .row { display: flex; width: max-content; animation: tick 38s linear infinite; }
+.ticker:hover .row { animation-play-state: paused; }
+.ticker span { font: italic 400 22px/1 var(--serif); color: var(--ink2); padding: 0 22px; white-space: nowrap; }
+.ticker span::after { content: "·"; color: var(--oak); margin-left: 44px; font-style: normal; }
+@keyframes tick { to { transform: translateX(-50%); } }
+/* demo */
+.demo { margin-top: 40px; background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 34px; display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px; }
+.demo h3 { font: 500 clamp(26px, 2.6vw, 34px)/1.15 var(--serif); margin: 10px 0 12px; }
+.demo p { color: var(--ink2); line-height: 1.7; margin: 0 0 18px; }
+.demo .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.demo .btns button { font: 500 14px var(--sans); border: 1px solid var(--line2); background: var(--white); color: var(--ink); padding: 11px 16px; border-radius: 99px; cursor: pointer; transition: background .25s, color .25s; }
+.demo .btns button.on { background: var(--ink); color: var(--white); border-color: var(--ink); }
+.demo .note { font-size: 14px; color: var(--muted); margin-top: 18px; }
+.demo .note b { color: var(--oak); }
+.dtables { display: grid; grid-template-columns: auto auto 1fr; gap: 18px; align-items: start; }
+.dt { font: 13px/1 var(--mono); }
+.dt .h { font: 600 11px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.dt .r { display: flex; justify-content: space-between; gap: 16px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); margin-bottom: 6px; transition: all .45s cubic-bezier(.2,.8,.2,1); }
+.dt .r.dup { background: #f3e7d6; border-color: #d9bf9a; }
+.dt .r.enter { opacity: 0; transform: translateX(-14px); }
+.dt .r small { color: var(--oak); font: 600 10px var(--sans); letter-spacing: .06em; text-transform: uppercase; }
+.dtotal { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line2); display: flex; justify-content: space-between; align-items: baseline; }
+.dtotal b { font: 500 34px var(--serif); transition: color .3s; }
+.dtotal b.bad { color: #a0522d; } .dtotal b.good { color: var(--ok); }
+.dtotal span { font-size: 14px; color: var(--muted); }
+@media (max-width: 900px) { .demo { grid-template-columns: 1fr; padding: 24px; } .dtables { grid-template-columns: 1fr 1fr; } .dtables .dt:last-child { grid-column: 1 / -1; } }
+.btn { will-change: transform; }
+
+/* data touch */
+.hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 44px 44px; opacity: .55;
+  -webkit-mask: radial-gradient(ellipse 70% 80% at 70% 40%, #000 0%, transparent 75%); mask: radial-gradient(ellipse 70% 80% at 70% 40%, #000 0%, transparent 75%); }
+.hero > * { position: relative; z-index: 1; }
+.kv { height: 34px; margin-top: 14px; display: flex; align-items: flex-end; gap: 4px; }
+.kv i { display: block; width: 12px; height: 12px; border-radius: 3px; background: var(--line2); transition: background .4s; }
+.kv.dots { flex-wrap: wrap; gap: 4px; height: auto; max-width: 190px; } .kv.dots i { width: 8px; height: 8px; border-radius: 50%; }
+.kpi.in .kv i.g { background: var(--ok); }
+.kpi.in .kv i { background: var(--ink); } .kpi.in .kv i.o { background: var(--oak); }
+.kv svg { width: 100%; max-width: 220px; height: 34px; overflow: visible; }
+.kv svg path.l { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-dasharray: 600; stroke-dashoffset: 600; transition: stroke-dashoffset 1.8s cubic-bezier(.3,.7,.2,1) .2s; }
+.kv svg path.a { fill: url(#kg); opacity: 0; transition: opacity 1s 1.2s; }
+.kpi.in .kv svg path.l { stroke-dashoffset: 0; } .kpi.in .kv svg path.a { opacity: 1; }
+.kv svg circle { fill: var(--oak); opacity: 0; transition: opacity .4s 1.8s; } .kpi.in .kv svg circle { opacity: 1; }
+.kcap { font: 11px/1.3 var(--mono); color: var(--muted); margin-top: 6px; letter-spacing: .02em; }
+.ticker .num { font: 500 15px/1 var(--mono); color: var(--oak); letter-spacing: .01em; }
+.ticker .num em { font-style: normal; color: var(--muted); font-weight: 400; }
+.sec-head h2 { position: relative; }
+
+/* shortcuts */
+.jump { margin-top: 30px; }
+.jump .jl { font: 500 11.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.jump .jc { display: flex; flex-wrap: wrap; gap: 8px; }
+.jump a { text-decoration: none; font-size: 13.5px; color: var(--ink2); background: rgba(255,255,255,.55); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; display: inline-flex; gap: 8px; align-items: baseline; transition: background .25s, border-color .25s, transform .25s; }
+.jump a b { font: 500 11px var(--mono); color: var(--oak); }
+.jump a:hover { background: var(--white); border-color: var(--line2); transform: translateY(-2px); }
+.skip-story { font: 500 13px var(--sans); color: var(--ink2); text-decoration: none; border: 1px solid var(--line2); border-radius: 99px; padding: 9px 16px; white-space: nowrap; transition: background .25s; }
+.skip-story:hover { background: var(--sand); }
+.menu-btn { display: none; width: 42px; height: 40px; border: 1px solid var(--line2); background: var(--white); border-radius: 10px; cursor: pointer; padding: 0; flex-direction: column; align-items: center; justify-content: center; gap: 4px; margin-left: 8px; }
+.menu-btn span { display: block; width: 16px; height: 1.6px; background: var(--ink); transition: transform .3s, opacity .3s; }
+nav.top.open .menu-btn span:nth-child(1) { transform: translateY(5.6px) rotate(45deg); }
+nav.top.open .menu-btn span:nth-child(2) { opacity: 0; }
+nav.top.open .menu-btn span:nth-child(3) { transform: translateY(-5.6px) rotate(-45deg); }
+nav.top ul li.m-only { display: none; }
+@media (max-width: 960px) {
+  .menu-btn { display: inline-flex; }
+  nav.top .container { position: relative; }
+  nav.top.open ul { display: flex !important; flex-direction: column; position: absolute; top: calc(100% + 1px); left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: 10px 16px 18px; gap: 2px; box-shadow: 0 18px 30px -20px rgba(22,21,19,.35); }
+  nav.top.open ul a { display: block; font-size: 17px; padding: 12px 14px; }
+  nav.top.open ul li.m-only { display: block; }
 }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .js .reveal { opacity: 1; transform: none; transition: none; }
-  .avatar .status::after, .top .title .cursor { animation: none; }
-}
-
-/* Pipeline tooltips */
-.pipeline div[data-tip] { cursor: help; transition: border-color .2s, background .2s; }
-.pipeline div[data-tip]:hover, .pipeline div[data-tip]:focus { border-color: var(--navy); background: var(--surface); }
-.pipeline div[data-tip]:hover::after, .pipeline div[data-tip]:focus::after { content: attr(data-tip); position: absolute; left: 0; top: calc(100% + 8px); width: 240px; background: var(--navy-dark); color: #fff; font-size: 13px; line-height: 1.45; padding: 8px 10px; border-radius: 5px; z-index: 5; box-shadow: 0 6px 18px rgba(0,0,0,.2); }
-
-/* Code samples */
-.tabs { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
-.tabs button { font: inherit; font-size: 15px; font-weight: 600; padding: 8px 14px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted); cursor: pointer; margin-bottom: -1px; }
-.tabs button.on { color: var(--navy); border-bottom-color: var(--navy); }
-.pane { display: none; }
-.pane.on { display: block; animation: fade .35s ease; }
-@keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.code-note { font-size: 15px; }
-.code { position: relative; background: #0a1322; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-.code pre { margin: 0; padding: 18px 20px; overflow: auto; max-height: 440px; font: 13.5px/1.6 "Cascadia Code", Consolas, "SFMono-Regular", Menlo, monospace; color: #d7e0ea; }
-.code .copy { position: absolute; top: 10px; right: 10px; font: inherit; font-size: 12px; padding: 3px 10px; border-radius: 4px; border: 1px solid #3a4a62; background: #18273d; color: #c3cfdd; cursor: pointer; }
-.code .copy:hover { background: #24395a; }
-.code .k { color: #7fb8ff; font-weight: 600; }
-.code .f { color: #6fd3c7; }
-.code .c { color: #7d8ea3; font-style: italic; }
-.code .s { color: #f2c17d; }
-.code .j { color: #d9a6ff; }
-
-/* Toolbox */
-.legend { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-bottom: 20px; }
-.legend span { font-size: 13px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); transition: all .25s; }
-.legend span b { color: var(--navy); margin-right: 2px; }
-.legend span.lit { background: var(--navy); border-color: var(--navy); color: var(--ink); }
-.legend span.lit b { color: var(--ink); }
-.tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 32px; }
-.tool-group h3 { margin: 10px 0 6px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
-.tool { padding: 10px 12px; border-radius: 6px; border: 1px solid transparent; cursor: pointer; transition: background .2s, border-color .2s; }
-.tool:hover, .tool.sel { background: var(--soft); border-color: var(--line); }
-.tool-head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
-.tool-head b { font-size: 15px; color: var(--text); }
-.tool-head span { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
-.cells { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 6px 0 6px; }
-.cells i { height: 8px; border-radius: 2px; background: #24354f; position: relative; overflow: hidden; }
-.cells i.on::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--navy), var(--teal)); transform: scaleX(0); transform-origin: left; transition: transform .5s ease calc(var(--d, 0) * .12s); }
-.tools.in-view .cells i.on::after { transform: scaleX(1); }
-.tool p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
-.langs { margin: 18px 0 0; font-size: 15px; }
-@media (max-width: 720px) { .tools { grid-template-columns: 1fr; } }
-@media (prefers-reduced-motion: reduce) { .cells i.on::after { transform: scaleX(1); transition: none; } }
-
-/* ---------- Design polish ---------- */
-.mono, .num, .idx, .kicker, .metric span, .tool-head span, .legend span, .stack, .lesson .tag, .shot .bar span, .featured .badge { font-family: "JetBrains Mono", Consolas, monospace; }
-.stack { font-size: 13px; }
-.num, .lesson .tag { font-size: 12px; }
-
-/* Section headings: number, title and a fine rule */
-h2.sec { display: flex; align-items: center; gap: 12px; font-size: 27px; margin: 0 0 10px; color: var(--text); }
-h2.sec .idx { font-size: 17px; font-weight: 500; color: var(--teal-light); }
-h2.sec::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); margin-left: 8px; }
-.contact-box h2 { color: #fff; }
-
-/* Hero: soft glow behind the photo and a larger name */
-.avatar::before { content: ""; position: absolute; inset: -40px; border-radius: 50%; background: radial-gradient(circle, rgba(111,211,199,.28), transparent 65%); z-index: -1; }
-.avatar { z-index: 0; }
-.top h1 { font-size: 46px; letter-spacing: -.02em; }
-.top h1 span.hl { background: linear-gradient(90deg, #fff, var(--navy)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-
-/* Cards: spotlight that follows the mouse */
-.card, .project, .lesson { background-image: radial-gradient(500px circle at var(--mx, -500px) var(--my, -500px), rgba(141,184,234,.07), transparent 45%); }
-.card, .lesson { background-color: var(--surface); }
-.project { background-color: var(--surface); }
-.lesson { transition: transform .3s, border-color .3s; }
-.lesson:hover { transform: translateY(-3px); }
-
-/* Featured project: gradient top edge */
-.featured { position: relative; border-top: 1px solid var(--line); }
-.featured::before { content: ""; position: absolute; left: -1px; right: -1px; top: -1px; height: 4px; border-radius: 10px 10px 0 0; background: linear-gradient(90deg, var(--navy), var(--teal)); }
-.grid .project { border-top: 1px solid var(--line); position: relative; }
-.grid .project::before { content: ""; position: absolute; left: 22px; right: 22px; top: -1px; height: 2px; background: linear-gradient(90deg, var(--teal), transparent); }
-
-/* Screenshots: dimmed until hovered, so light pages do not glare */
-.shot img { filter: brightness(.86) saturate(.95); transition: transform .5s, filter .3s; }
-.shot:hover img, .shot:focus-visible img { filter: none; }
-
-/* Navigation: monospace numbers */
-nav a { font-weight: 500; }
-nav a::before { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--teal-light); margin-right: 6px; }
-nav a:nth-child(1)::before { content: "01."; } nav a:nth-child(2)::before { content: "02."; }
-nav a:nth-child(3)::before { content: "03."; } nav a:nth-child(4)::before { content: "04."; }
-nav a:nth-child(5)::before { content: "05."; } nav a:nth-child(6)::before { content: "06."; }
-
-/* Side rails (wide screens only) */
-.rail { position: fixed; bottom: 0; display: none; flex-direction: column; align-items: center; gap: 18px; z-index: 5; }
-.rail::after { content: ""; width: 1px; height: 90px; background: var(--muted); opacity: .5; }
-.rail a { writing-mode: vertical-rl; font: 12.5px "JetBrains Mono", monospace; letter-spacing: .12em; color: var(--muted); text-decoration: none; transition: color .2s, transform .2s; }
-.rail a:hover { color: var(--teal-light); transform: translateY(-3px); }
-.rail.left { left: 34px; } .rail.right { right: 34px; }
-@media (min-width: 1300px) { .rail { display: flex; } .to-top { right: 76px; } }
-
-/* Footer */
-footer { display: grid; gap: 8px; justify-items: center; }
-.foot-links { display: flex; gap: 18px; }
-.foot-links a { color: var(--muted); text-decoration: none; font-family: "JetBrains Mono", monospace; font-size: 13px; }
-.foot-links a:hover { color: var(--teal-light); }
-
-/* Selection and scrollbar */
-::selection { background: rgba(111,211,199,.3); }
-.card.contact-box { background-image: linear-gradient(120deg, #13294a, var(--brand)); }
-@media (max-width: 720px) { .top h1 { font-size: 32px; } h2.sec { font-size: 23px; } nav a::before { display: none; } }
+@media (max-width: 560px) { .nav-cta { display: none; } .lang { margin-left: auto; } }
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } }
+.rv { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1); }
+.rv.in { opacity: 1; transform: none; }
+.btn { position: relative; }
+.btn.dark:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(22,21,19,.18); }
+.chart { padding: 24px 32px; border-bottom: 1px solid var(--line); }
+.chart h4 { margin: 0 0 12px; font: 600 12px Inter; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.bar-row { display: grid; grid-template-columns: 170px 1fr 84px; gap: 14px; align-items: center; margin: 12px 0; font-size: 14px; }
+.bar { height: 16px; background: var(--sand); border-radius: 99px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--ink); border-radius: 99px; transition: width 1.2s cubic-bezier(.2,.8,.2,1); }
+.bar i.hl { background: var(--oak); }
+.bar-row b { font: 500 19px var(--serif); text-align: right; }
+.chart .note { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+.steps { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.steps span { padding: 8px 14px; border-radius: 99px; border: 1px solid var(--line2); background: var(--paper); font-size: 14px; opacity: 0; transform: translateY(8px); transition: opacity .4s, transform .4s; }
+.steps span.ok { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.steps span.bad { border-color: #b4553e; color: #8f3b27; }
+.steps em { font-style: normal; color: var(--muted); opacity: 0; transition: opacity .4s; }
+.steps.go span, .steps.go em { opacity: 1; transform: none; }
+.case-nav { display: flex; justify-content: space-between; gap: 10px; padding: 0 32px 26px; }
+.case-nav button { background: none; border: 0; font: 500 14px Inter; color: var(--muted); cursor: pointer; padding: 6px 0; }
+.case-nav button:hover { color: var(--ink); }
+.shot { perspective: 1200px; }
+.shot img, .shot svg { transition: transform .4s ease, box-shadow .4s; }
+.shot:hover img { box-shadow: 0 24px 50px rgba(22,21,19,.18); }
+@media (max-width: 600px) { .bar-row { grid-template-columns: 110px 1fr 64px; } .chart, .case-nav { padding-left: 20px; padding-right: 20px; } }
+.journey { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 34px 32px 26px; }
+.track { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.track::before, .track .fill { content: ""; position: absolute; top: 27px; left: 10%; right: 10%; height: 2px; background: var(--line2); }
+.track .fill { right: auto; width: 0; background: var(--oak); transition: width 1.6s cubic-bezier(.2,.8,.2,1); }
+.track.in .fill { width: 80%; }
+.node { position: relative; text-align: center; background: none; border: 0; cursor: pointer; font: inherit; color: inherit; padding: 0 4px; }
+.node .c { width: 56px; height: 56px; margin: 0 auto 10px; border-radius: 50%; border: 2px solid var(--line2); background: var(--paper); display: grid; place-items: center; font: 500 18px var(--serif); transition: all .3s; }
+.node:hover .c { border-color: var(--oak); transform: scale(1.06); }
+.node.on .c { background: var(--ink); color: var(--bg); border-color: var(--ink); transform: scale(1.1); }
+.node b { display: block; font: 500 17px var(--serif); }
+.node span { font-size: 12.5px; color: var(--muted); }
+.jdetail { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1.4fr 1fr; gap: 26px; min-height: 120px; }
+.jdetail h3 { font-size: 24px; margin-bottom: 6px; }
+.jdetail p { margin: 0; color: var(--ink2); }
+.jdetail .chips { margin-top: 4px; }
+.jdetail .chip { cursor: default; }
+.under { margin-top: 18px; font-size: 13.5px; color: var(--muted); text-align: center; }
+@media (max-width: 760px) { .track { grid-template-columns: 1fr; gap: 14px; } .track::before, .track .fill { display: none; } .node { display: grid; grid-template-columns: 56px 1fr; gap: 14px; text-align: left; align-items: center; } .node .c { margin: 0; } .jdetail { grid-template-columns: 1fr; } }
+.totop { position: fixed; right: 22px; bottom: 22px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--ink); color: var(--bg); font-size: 18px; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 60; }
+.totop.on { opacity: 1; pointer-events: auto; }
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 </style>
-<script>document.documentElement.classList.add('js');</script>
 </head>
-<body>
-
+<body class="is-exec">
 <div class="progress" id="progress"></div>
-
-<header class="top">
-  <canvas id="flow" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main">
   <div class="container">
-    <div class="avatar">
-      <img src="img/profile.jpg" alt="Jonathan Torres Rosas">
-      <span class="status" title="Open to work"></span>
-    </div>
-    <div class="hero">
-      <h1>Jonathan <span class="hl">Torres Rosas</span></h1>
-      <div class="title"><span id="typed">Data Engineer</span><span class="cursor"></span></div>
-      <p class="pitch">I build data pipelines that run on their own and can be trusted: tested, documented and reproducible from a single command.</p>
-      <div class="open">Open to work · Valencia, Spain · on-site, hybrid or remote</div>
-      <div class="buttons">
-        <a class="btn primary" href="#projects">View projects</a>
-        <a class="btn" href="https://www.linkedin.com/in/jonathan-torres-rosas">LinkedIn</a>
-        <a class="btn" href="https://github.com/jonathantorresdata">GitHub</a>
-      </div>
-    </div>
-  </div>
-  <div class="stackline">
-    <div class="container">
-      <span><b>Cloud</b> Azure · Databricks · Data Factory</span>
-      <span><b>Transform</b> SQL · dbt · Python</span>
-      <span><b>Orchestrate</b> Airflow · GitHub Actions</span>
-      <span><b>Infra</b> Terraform · Git · Linux</span>
-    </div>
-  </div>
-</header>
-
-<nav aria-label="Sections">
-  <div class="container">
-    <a href="#profile">Profile</a>
-    <a href="#projects">Projects</a>
-    <a href="#lessons">Problems solved</a>
-    <a href="#code">Code</a>
-    <a href="#skills">Toolbox</a>
-    <a href="#contact">Contact</a>
+    <a class="brand" href="#top">Jonathan Torres Rosas<small>Data Engineer</small></a>
+    <ul>
+      <li><a href="#story"><span data-i18n="st_eb">Mi historia</span></a></li>
+      <li><a href="#work"><span data-i18n="nav_work">Proyectos</span></a></li>
+      <li><a href="#approach"><span data-i18n="nav_appr">Cómo trabajo</span></a></li>
+      <li><a href="#issues"><span data-i18n="nav_issues">Problemas resueltos</span></a></li>
+      <li><a href="#skills"><span data-i18n="nav_skills">Habilidades</span></a></li>
+      <li><a href="#code"><span data-i18n="nav_code">Código</span></a></li>
+    </ul>
+    <div class="lang" role="group" aria-label="Language"><button data-lang="es">ES</button><button data-lang="en">EN</button></div>
+    <a class="nav-cta" href="#contact"><span data-i18n="nav_contact">Contacto</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </nav>
 
-<main class="container">
+<header class="hero" id="top">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">Data Engineer · Analytics Engineer</div>
+      <h1><span data-i18n="hero_h">Convierto datos en <em>decisiones</em> fiables para el negocio.</span></h1>
+      <p class="lead"><span data-i18n="hero_lead">Diseño y construyo pipelines de datos de principio a fin: desde la ingesta hasta el modelo que usa el negocio. Cada cifra está comprobada con tests, cada decisión de diseño está documentada y cada proyecto empieza por una pregunta de negocio.</span></p>
+      <div class="cta">
+        <a class="btn dark" href="#work"><span data-i18n="hero_cta">Ver proyectos</span></a>
+        <a class="btn" href="https://www.linkedin.com/in/jonathan-torres-rosas">LinkedIn</a>
+        <a class="btn" href="https://github.com/jonathantorresdata">GitHub</a>
+        <a class="btn" href="cv/Jonathan_Torres_Rosas_CV.pdf" download="Jonathan_Torres_Rosas_CV.pdf">CV (PDF) ↓</a>
+      </div>
+      <div class="jump" id="jump"></div>
+    </div>
+    <aside class="profile-card" aria-label="Profile">
+      <div class="me"><img src="img/profile.jpg" alt="Jonathan Torres Rosas" width="84" height="84"><div><b>Jonathan Torres Rosas</b><span>Data Engineer · Valencia</span></div></div>
+      <dl>
+        <dt><span data-i18n="p_status">Estado</span></dt><dd><span data-i18n="p_status_v"><span class="dot"></span>Disponible para trabajar</span></dd>
+        <dt><span data-i18n="p_loc">Ubicación</span></dt><dd><span data-i18n="p_loc_v">Valencia, España · presencial, híbrido o remoto</span></dd>
+        <dt><span data-i18n="p_roles">Puestos</span></dt><dd>Data Engineer · Analytics Engineer</dd>
+        <dt><span data-i18n="p_core">Herramientas</span></dt><dd>SQL · Python · dbt · Azure · Databricks</dd>
+        <dt><span data-i18n="p_bg">Experiencia</span></dt><dd><span data-i18n="p_bg_v">Business intelligence (Power BI y Excel avanzado)</span></dd>
+        <dt><span data-i18n="p_lang">Idiomas</span></dt><dd><span data-i18n="p_lang_v">Español (nativo) · Inglés (técnico)</span></dd>
+      </dl>
+    </aside>
+  </div>
+</header>
 
-  <div class="card reveal">
-    <div class="figures">
-      <div class="figure"><div class="n" data-count="5">5</div><div class="l">end-to-end projects</div></div>
-      <div class="figure"><div class="n" data-count="100000">100,000</div><div class="l">orders modelled</div></div>
-      <div class="figure"><div class="n" data-count="74">74</div><div class="l">automated dbt tests</div></div>
-      <div class="figure"><div class="n" data-count="22">22</div><div class="l">documented design decisions</div></div>
+<main id="main">
+<div class="container">
+  <div class="kpis" aria-label="At a glance">
+    <div class="kpi rv"><b data-count="7">7</b><div class="kv" data-kv="squares"></div><span><span data-i18n="k1">proyectos con datos reales y públicos, cada uno a partir de una pregunta de negocio</span></span></div>
+    <div class="kpi rv"><b data-count="100000">100,000</b><div class="kv" data-kv="spark"></div><div class="kcap" data-kv-cap></div><span><span data-i18n="k2">pedidos modelados en un esquema en estrella en Azure Databricks</span></span></div>
+    <div class="kpi rv"><b data-count="28">28</b><div class="kv dots" data-kv="dots"></div><span><span data-i18n="k3">decisiones de arquitectura documentadas con sus pros y contras</span></span></div>
+    <div class="kpi rv"><b data-count="9">9</b><div class="kv bars" data-kv="bars"></div><span><span data-i18n="k4">problemas reales en los datos encontrados, explicados y resueltos</span></span></div>
+  </div>
+</div>
+
+<div class="ticker" aria-hidden="true"><div class="row" id="tickerRow"></div></div>
+
+<section id="story">
+  <div class="container">
+    <div class="sec-head rv"><div><div class="eyebrow"><span data-i18n="nav_story">Mi historia</span></div><h2><span data-i18n="st_h">Por qué elegí los datos</span></h2><p><span data-i18n="st_p">De la curiosidad por los datos a construir pipelines completos, en cinco capítulos.</span></p></div></div>
+    <div class="story-wrap">
+      <div class="story-vis" aria-hidden="true"><canvas id="storyCanvas"></canvas><div class="chap" id="visChap"></div><div class="vis-cap" id="visCap"></div><div class="dots" id="visDots"></div></div>
+      <div class="story-steps" id="storySteps"></div>
+    </div>
+    <div class="about-boxes rv">
+      <div class="box"><h4><span data-i18n="ab_look">Qué busco</span></h4><ul><li><span data-i18n="ab_l1">Puestos de Data Engineer o Analytics Engineer</span></li><li><span data-i18n="ab_l2">Valencia, híbrido o remoto en toda España</span></li><li><span data-i18n="ab_l3">Un equipo donde seguir aprendiendo rápido</span></li></ul></div>
+      <div class="box"><h4><span data-i18n="ab_bring">Qué aporto</span></h4><ul><li><span data-i18n="ab_b1">Visión de negocio desde el BI: empiezo por la pregunta</span></li><li><span data-i18n="ab_b2">Constancia: siete proyectos construidos y documentados</span></li><li><span data-i18n="ab_b3">Rigor: tests y controles antes de dar un resultado</span></li></ul></div>
     </div>
   </div>
+</section>
 
-  <section id="profile" class="card reveal">
-    <h2 class="sec"><span class="idx">01.</span>Profile</h2>
-    <p>Data Engineer focused on reliable data pipelines: incremental and idempotent ingestion, dimensional modelling, automated data quality tests, orchestration and infrastructure as code.</p>
-    <p>Background in business intelligence (advanced Power BI and Excel), so I design data models with the people who will use them in mind.</p>
-
-    <div class="flow" role="list" aria-label="How I build a pipeline">
-      <div class="step on" role="listitem" tabindex="0" data-text="Pull data from APIs, files or live streams. Incremental and idempotent: running it twice never duplicates data."><b>Ingest</b><span>APIs, files, streams</span></div>
-      <div class="step" role="listitem" tabindex="0" data-text="Keep an exact copy of the source (bronze layer) in a data lake, so any step can be rebuilt from it."><b>Store</b><span>Data lake, bronze</span></div>
-      <div class="step" role="listitem" tabindex="0" data-text="Clean and model the data in SQL with dbt: silver (clean) and gold (star schema, history with SCD type 2)."><b>Transform</b><span>dbt, SQL</span></div>
-      <div class="step" role="listitem" tabindex="0" data-text="Automated tests on every run: unique keys, ranges, reconciliations. Bad data stops the pipeline before it is published."><b>Test</b><span>Data quality</span></div>
-      <div class="step" role="listitem" tabindex="0" data-text="Schedule and monitor runs with Azure Data Factory, Apache Airflow or GitHub Actions, with retries and alerts."><b>Orchestrate</b><span>ADF, Airflow</span></div>
-      <div class="step" role="listitem" tabindex="0" data-text="Deliver the result to people: Power BI dashboards or public web pages that update every day."><b>Serve</b><span>Power BI, web</span></div>
+<section id="work">
+  <div class="container">
+    <div class="sec-head">
+      <div><div class="eyebrow"><span data-i18n="work_eb">Proyectos</span></div><h2><span data-i18n="work_h">Siete casos de negocio</span></h2><p><span data-i18n="work_p">Cada caso responde a una pregunta con datos. La vista ejecutiva muestra la pregunta, el resultado y la recomendación; la vista técnica, la arquitectura y las decisiones.</span></p></div>
+      <div class="toggle" role="group" aria-label="View"><button class="on" data-view="exec"><span data-i18n="v_exec">Vista ejecutiva</span></button><button data-view="tech"><span data-i18n="v_tech">Vista técnica</span></button></div>
     </div>
-    <div class="flow-detail" id="flow-detail" aria-live="polite">Pull data from APIs, files or live streams. Incremental and idempotent: running it twice never duplicates data.</div>
-  </section>
-
-  <section id="projects" class="block">
-    <h2 class="sec"><span class="idx">02.</span>Projects</h2>
-    <p class="lead">Each project uses real, public data, runs from its README and is tested in CI.</p>
-    <div class="filters" role="group" aria-label="Filter projects">
-      <button class="on" data-filter="all">All</button>
-      <button data-filter="azure">Azure</button>
-      <button data-filter="dbt">dbt</button>
-      <button data-filter="orchestration">Orchestration</button>
-      <button data-filter="streaming">Streaming</button>
-      <button data-filter="api">APIs</button>
+    <div class="filters" id="filters"></div>
+    <div class="work rv">
+      <div class="list" id="list"></div>
+      <article class="case" id="case" aria-live="polite"></article>
     </div>
+  </div>
+</section>
 
-    <!-- Featured: project 1 -->
-    <article class="project featured reveal" data-tags="azure dbt orchestration">
-      <div class="top-row">
-        <button class="shot" data-full="img/p1.jpg" aria-label="Enlarge screenshot of the e-commerce dashboard">
-          <div class="bar"><i></i><i></i><i></i><span>Power BI · Olist Live Store</span></div>
-          <div class="view"><img src="img/p1.jpg" alt="Power BI dashboard of the e-commerce project" loading="lazy"><span class="zoom">Click to enlarge</span></div>
-        </button>
-        <div>
-          <div class="num">01 · Cloud data platform <span class="badge">Featured</span></div>
-          <h3>E-commerce Data Pipeline</h3>
-          <div class="stack">Azure Data Lake Storage · Azure Databricks · Unity Catalog · dbt · Azure Data Factory · Terraform · Power BI</div>
-          <p>100,000 real orders from a Brazilian marketplace (Olist), replayed as an online store that is open today: new orders arrive every day and the dashboard updates on its own.</p>
-          <div class="result"><strong>Result:</strong> late orders receive an average review of 2.55 compared with 4.28 for orders delivered on time.</div>
-          <div class="metrics">
-            <div class="metric"><b>100,000</b><span>orders, 9 source tables</span></div>
-            <div class="metric"><b>39</b><span>dbt data tests</span></div>
-            <div class="metric"><b>1</b><span>command to create or delete the platform</span></div>
-          </div>
-          <div class="links"><a class="main" href="https://github.com/jonathantorresdata/ecommerce-data-pipeline">Source code</a></div>
-        </div>
-      </div>
-
-      <div class="pipeline" aria-label="Data flow">
-        <div tabindex="0" data-tip="9 related CSV files, about 100,000 orders. Downloaded by an idempotent script."><b>Olist CSV</b><small>source</small></div><div class="arrow">→</div>
-        <div tabindex="0" data-tip="Azure Data Lake Storage Gen2. Exact copy of the source; uploads overwrite, so re-running is safe."><b>Data Lake</b><small>bronze</small></div><div class="arrow">→</div>
-        <div tabindex="0" data-tip="Unity Catalog, Delta tables. dbt builds 8 silver and 6 gold models and runs 39 tests."><b>Databricks + dbt</b><small>silver and gold</small></div><div class="arrow">→</div>
-        <div tabindex="0" data-tip="A daily trigger runs the serverless Databricks job with a managed identity: no passwords."><b>Data Factory</b><small>daily at 05:00 UTC</small></div><div class="arrow">→</div>
-        <div tabindex="0" data-tip="Connected to the gold layer through a SQL warehouse. Versioned as a project file."><b>Power BI</b><small>dashboard</small></div>
-      </div>
-
-      <div class="pillars">
-        <div class="pillar"><h4>Challenge</h4>Nine related tables with traps: one customer ID per order, reviews shared by several orders, 1 million rows of geolocation for 19,000 postcodes.</div>
-        <div class="pillar"><h4>Approach</h4>Declared the grain of every table first, then built a star schema with 2 fact tables and 4 dimensions, aggregating before joining so totals never inflate.</div>
-        <div class="pillar"><h4>Engineering</h4>Keyless access with a managed identity, incremental merge for late data, serverless compute, Terraform for every resource, CI on each push.</div>
-      </div>
-
-      <details>
-        <summary>Key decisions (architecture decision records)</summary>
-        <div class="inner">
-          <ol class="adr">
-            <li>Infrastructure as code with Terraform: the whole platform is created and deleted with one command, which keeps the cloud cost at zero when it is not in use.</li>
-            <li>Keyless access from Databricks to the data lake with a managed identity and least-privilege roles.</li>
-            <li>dbt for the silver and gold layers, with tests on every run.</li>
-            <li>Replay of the history as a live store, loaded incrementally.</li>
-            <li>Serverless compute for the daily job and the SQL warehouse, to pay only while it runs.</li>
-          </ol>
-        </div>
-      </details>
-    </article>
-
-    <div class="grid">
-
-      <!-- Project 2 -->
-      <article class="project reveal" data-tags="dbt api">
-        <button class="shot" data-full="img/p2.jpg" aria-label="Enlarge screenshot of Spain Grid Pulse">
-          <div class="bar"><i></i><i></i><i></i><span>jonathantorresdata.github.io/spain-grid-pulse</span></div>
-          <div class="view"><img src="img/p2.jpg" alt="Spain Grid Pulse web page with hourly electricity prices" loading="lazy"><span class="zoom">Click to enlarge</span></div>
-        </button>
-        <div class="body">
-          <div class="num">02 · API ingestion</div>
-          <h3>Spain Grid Pulse</h3>
-          <div class="stack">Python · REST APIs · dbt · DuckDB · GitHub Actions</div>
-          <ul>
-            <li>When is electricity cheapest in Spain, and why? Daily incremental extraction from Red Eléctrica and Open-Meteo.</li>
-            <li>24 dbt tests; one of them detected real negative regulated prices.</li>
-          </ul>
-          <div class="result"><strong>Result:</strong> days with at least 60% renewables: 33.5 €/MWh. Below 40%: 127.2 €/MWh.</div>
-          <div class="metrics">
-            <div class="metric"><b>33,816</b><span>hourly prices</span></div>
-            <div class="metric"><b>24</b><span>dbt tests</span></div>
-            <div class="metric"><b>941</b><span>free or negative hours in 2026</span></div>
-          </div>
-          <div class="push">
-            <div class="links"><a class="main" href="https://jonathantorresdata.github.io/spain-grid-pulse/">Live page</a><a href="https://github.com/jonathantorresdata/spain-grid-pulse">Source code</a></div>
-            <details>
-              <summary>Architecture and decisions</summary>
-              <div class="inner">
-                <h4>Data flow</h4>
-                <div class="arch">
-                  <div>Red Eléctrica and Open-Meteo APIs</div>
-                  <div>One raw JSON file per source and month <small>· bronze</small></div>
-                  <div>dbt + DuckDB <small>· staging, silver, gold</small></div>
-                  <div>GitHub Actions + Pages <small>· daily web page</small></div>
-                </div>
-                <h4>Key decisions</h4>
-                <ol class="adr">
-                  <li>Download only missing months, plus the last two again to catch corrections.</li>
-                  <li>One raw file per source and month, so any month can be rebuilt.</li>
-                  <li>DuckDB and dbt instead of a cloud warehouse: zero cost for a small dataset.</li>
-                </ol>
-              </div>
-            </details>
-          </div>
-        </div>
-      </article>
-
-      <!-- Project 3 -->
-      <article class="project reveal" data-tags="orchestration dbt api">
-        <button class="shot" data-full="img/p3.jpg" aria-label="Enlarge screenshot of the Airflow DAG run">
-          <div class="bar"><i></i><i></i><i></i><span>Apache Airflow · grid_pulse_extract</span></div>
-          <div class="view"><img src="img/p3.jpg" alt="Airflow DAG run with every task successful" loading="lazy"><span class="zoom">Click to enlarge</span></div>
-        </button>
-        <div class="body">
-          <div class="num">03 · Orchestration</div>
-          <h3>Grid Pulse on Airflow</h3>
-          <div class="stack">Apache Airflow 3 · Python · dbt · DuckDB</div>
-          <ul>
-            <li>Two DAGs linked by a data asset: the transform starts when new raw data lands.</li>
-            <li>Parallel extraction with dynamic task mapping, retries with backoff, timeouts and alerts.</li>
-          </ul>
-          <div class="result"><strong>Result:</strong> diagnosed an out-of-memory failure caused by an unpinned dependency; no incorrect data was published.</div>
-          <div class="metrics">
-            <div class="metric"><b>2</b><span>DAGs linked by an asset</span></div>
-            <div class="metric"><b>7</b><span>mapped extraction tasks</span></div>
-            <div class="metric"><b>6</b><span>DAG integrity tests</span></div>
-          </div>
-          <div class="push">
-            <div class="links"><a class="main" href="https://github.com/jonathantorresdata/grid-pulse-airflow">Source code</a></div>
-            <details>
-              <summary>Architecture and decisions</summary>
-              <div class="inner">
-                <h4>Data flow</h4>
-                <div class="arch">
-                  <div>check_sources <small>· are the APIs up?</small></div>
-                  <div>extract × 7 <small>· mapped tasks, 3 in parallel</small></div>
-                  <div>Asset: bronze updated <small>· triggers the next DAG</small></div>
-                  <div>dbt build <small>· quality gate</small> → report → publish</div>
-                </div>
-                <h4>Key decisions</h4>
-                <ol class="adr">
-                  <li>Data-aware scheduling with an asset instead of fixed times.</li>
-                  <li>One mapped task per source, so one failing source does not block the rest.</li>
-                  <li>dbt build as the quality gate: if a test fails, nothing is published.</li>
-                  <li>Pinned Airflow and DuckDB versions.</li>
-                </ol>
-              </div>
-            </details>
-          </div>
-        </div>
-      </article>
-
-      <!-- Project 4 -->
-      <article class="project reveal" data-tags="streaming">
-        <button class="shot" data-full="img/p4.jpg" aria-label="Enlarge screenshot of Wiki Stream Pulse">
-          <div class="bar"><i></i><i></i><i></i><span>jonathantorresdata.github.io/wiki-stream-pulse</span></div>
-          <div class="view"><img src="img/p4.jpg" alt="Report of Wikipedia edits per minute" loading="lazy"><span class="zoom">Click to enlarge</span></div>
-        </button>
-        <div class="body">
-          <div class="num">04 · Streaming</div>
-          <h3>Wiki Stream Pulse</h3>
-          <div class="stack">Python · Server-Sent Events · DuckDB · GitHub Actions</div>
-          <ul>
-            <li>Consumer of the live stream of Wikipedia edits, with Kafka underneath.</li>
-            <li>Resumable checkpoints, micro-batches, deduplication by event ID and event-time windows in UTC.</li>
-          </ul>
-          <div class="result"><strong>Result:</strong> stopped and resumed without losing data; median delay from edit to arrival of 1.2 seconds.</div>
-          <div class="metrics">
-            <div class="metric"><b>~2,000</b><span>events per minute</span></div>
-            <div class="metric"><b>1.2 s</b><span>median delay</span></div>
-            <div class="metric"><b>0</b><span>events lost after a restart</span></div>
-          </div>
-          <div class="push">
-            <div class="links"><a class="main" href="https://jonathantorresdata.github.io/wiki-stream-pulse/">Live report</a><a href="https://github.com/jonathantorresdata/wiki-stream-pulse">Source code</a></div>
-            <details>
-              <summary>Architecture and decisions</summary>
-              <div class="inner">
-                <h4>Data flow</h4>
-                <div class="arch">
-                  <div>Wikimedia EventStreams <small>· live source</small></div>
-                  <div>Micro-batches <small>· bronze, by date and hour</small></div>
-                  <div>Checkpoint saved after each batch</div>
-                  <div>Deduplication by event ID <small>· silver</small> → report</div>
-                </div>
-                <h4>Key decisions</h4>
-                <ol class="adr">
-                  <li>Resume from a checkpoint instead of starting again.</li>
-                  <li>At-least-once delivery plus deduplication: nothing lost, nothing counted twice.</li>
-                  <li>Micro-batches instead of one write per event.</li>
-                  <li>Event time and UTC everywhere.</li>
-                </ol>
-              </div>
-            </details>
-          </div>
-        </div>
-      </article>
-
-      <!-- Project 5 -->
-      <article class="project reveal" data-tags="dbt api">
-        <button class="shot" data-full="img/p5.jpg" aria-label="Enlarge screenshot of Fuel Price History">
-          <div class="bar"><i></i><i></i><i></i><span>jonathantorresdata.github.io/fuel-price-history</span></div>
-          <div class="view"><img src="img/p5.jpg" alt="Fuel price report by day of the week" loading="lazy"><span class="zoom">Click to enlarge</span></div>
-        </button>
-        <div class="body">
-          <div class="num">05 · History and change capture</div>
-          <h3>Fuel Price History</h3>
-          <div class="stack">Python · REST API · dbt · DuckDB</div>
-          <ul>
-            <li>Daily prices of every petrol station in Spain, kept as SCD type 2 history.</li>
-            <li>Change data capture from daily snapshots and reconciliation tests (today = yesterday + new − closed).</li>
-          </ul>
-          <div class="result"><strong>Result:</strong> the brand changes the diesel price about 16 times more than the day of the week.</div>
-          <div class="metrics">
-            <div class="metric"><b>~11,500</b><span>petrol stations</span></div>
-            <div class="metric"><b>~270,000</b><span>price versions</span></div>
-            <div class="metric"><b>37%</b><span>change a price each day</span></div>
-          </div>
-          <div class="push">
-            <div class="links"><a class="main" href="https://jonathantorresdata.github.io/fuel-price-history/">Live page</a><a href="https://github.com/jonathantorresdata/fuel-price-history">Source code</a></div>
-            <details>
-              <summary>Architecture and decisions</summary>
-              <div class="inner">
-                <h4>Data flow</h4>
-                <div class="arch">
-                  <div>Ministry API <small>· one snapshot per day</small></div>
-                  <div>Compressed file per day <small>· bronze</small></div>
-                  <div>prices_daily <small>· station × day</small></div>
-                  <div>SCD type 2 history and CDC events → gold</div>
-                </div>
-                <h4>Key decisions</h4>
-                <ol class="adr">
-                  <li>SCD type 2 with the gaps and islands technique (window functions).</li>
-                  <li>Change data capture by comparing each day with the previous one.</li>
-                  <li>Remove the price trend before comparing weekdays.</li>
-                </ol>
-              </div>
-            </details>
-          </div>
-        </div>
-      </article>
-
+<section id="journey">
+  <div class="container">
+    <div class="sec-head rv"><div><div class="eyebrow"><span data-i18n="j_eb">Del dato en bruto a la decisión</span></div><h2><span data-i18n="j_h">El camino que sigue cada dato</span></h2><p><span data-i18n="j_p">Pulsa un paso para ver qué ocurre en él y qué herramientas uso.</span></p></div></div>
+    <div class="journey rv">
+      <div class="track" id="track"><div class="fill"></div></div>
+      <div class="jdetail" id="jdetail" aria-live="polite"></div>
+      <div class="under" id="junder"><span data-i18n="j_under">Por debajo: la orquestación (Azure Data Factory, Apache Airflow) decide cuándo se ejecuta cada paso, y Terraform define la infraestructura en la nube como código.</span></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="lessons" class="block reveal">
-    <h2 class="sec"><span class="idx">03.</span>Problems solved</h2>
-    <p class="lead">Real issues found while building these projects, and how they were fixed.</p>
-    <div class="lessons">
-      <div class="lesson">
-        <div class="tag">E-commerce · data quality</div>
-        <h3>Two errors that cancelled each other out</h3>
-        <dl><dt>Problem</dt><dd>A count showed only 2 inconsistent orders.</dd>
-            <dt>Cause</dt><dd>8 delivered orders without a date and 6 cancelled orders with one.</dd>
-            <dt>Fix</dt><dd>Count each rule separately and flag the rows.</dd></dl>
-      </div>
-      <div class="lesson">
-        <div class="tag">E-commerce · ingestion</div>
-        <h3>More reviews than existed</h3>
-        <dl><dt>Problem</dt><dd>The reviews file loaded 104,162 rows instead of 99,224.</dd>
-            <dt>Cause</dt><dd>Comments with line breaks were split into several rows.</dd>
-            <dt>Fix</dt><dd>Multi-line CSV parsing and a row count check.</dd></dl>
-      </div>
-      <div class="lesson">
-        <div class="tag">Grid Pulse · testing</div>
-        <h3>A test that was right to fail</h3>
-        <dl><dt>Problem</dt><dd>The price range test failed.</dd>
-            <dt>Cause</dt><dd>Regulated prices really were negative some hours since September 2026.</dd>
-            <dt>Fix</dt><dd>Checked the source, adjusted the rule and documented it.</dd></dl>
-      </div>
-      <div class="lesson">
-        <div class="tag">Airflow · dependencies</div>
-        <h3>Out of memory on the first run</h3>
-        <dl><dt>Problem</dt><dd>The task crashed; Airflow retried and alerted.</dd>
-            <dt>Cause</dt><dd>Different DuckDB versions in two environments.</dd>
-            <dt>Fix</dt><dd>Pinned versions and documented the decision.</dd></dl>
-      </div>
-      <div class="lesson">
-        <div class="tag">Streaming · time zones</div>
-        <h3>Events from the future</h3>
-        <dl><dt>Problem</dt><dd>A quality check found events one hour ahead.</dd>
-            <dt>Cause</dt><dd>The local time zone was used instead of UTC.</dd>
-            <dt>Fix</dt><dd>UTC everywhere, enforced in the database session.</dd></dl>
-      </div>
-      <div class="lesson">
-        <div class="tag">Fuel prices · analysis</div>
-        <h3>A Monday effect that was not real</h3>
-        <dl><dt>Problem</dt><dd>Mondays looked 2.4 cents/L more expensive.</dd>
-            <dt>Cause</dt><dd>Prices fell 17.7 cents/L over the period: it was the trend.</dd>
-            <dt>Fix</dt><dd>Compare each day with a centred moving average.</dd></dl>
-      </div>
+<section id="approach">
+  <div class="container">
+    <div class="sec-head rv"><div><div class="eyebrow"><span data-i18n="appr_eb">Cómo trabajo</span></div><h2><span data-i18n="appr_h">Mi forma de trabajar</span></h2><p><span data-i18n="appr_p">Los mismos cuatro hábitos en cada proyecto.</span></p></div></div>
+    <div class="principles rv">
+      <div class="pr"><div class="n">01</div><h3><span data-i18n="h1t">Empezar por la pregunta</span></h3><p><span data-i18n="h1p">Definir qué decisión debe apoyar el dato y qué representa cada fila antes de escribir un modelo.</span></p></div>
+      <div class="pr"><div class="n">02</div><h3><span data-i18n="h2t">Conocer el dato primero</span></h3><p><span data-i18n="h2p">Revisar claves, granularidad, huecos y rangos. La mayoría de los errores se encuentran aquí, no en producción.</span></p></div>
+      <div class="pr"><div class="n">03</div><h3><span data-i18n="h3t">No esconder nunca un problema</span></h3><p><span data-i18n="h3p">Los registros erróneos se corrigen o se marcan y se documentan; nunca se borran en silencio. Los tests frenan las cifras incorrectas antes de que nadie las vea.</span></p></div>
+      <div class="pr"><div class="n">04</div><h3><span data-i18n="h4t">Dejar escrito el porqué</span></h3><p><span data-i18n="h4p">Cada decisión importante tiene su registro: opciones, pros y contras y coste, para que la siguiente persona la entienda.</span></p></div>
     </div>
-  </section>
+    <div class="demo rv">
+      <div>
+        <div class="eyebrow"><span data-i18n="dm_eb">Pruébalo</span></div>
+        <h3><span data-i18n="dm_h">¿Por qué una suma sale inflada?</span></h3>
+        <p><span data-i18n="dm_p">Unir dos tablas con distinta granularidad repite filas, y la suma crece sin que nadie se dé cuenta. Pulsa los botones y mira el total.</span></p>
+        <div class="btns" id="demoBtns"></div>
+        <p class="note" id="demoNote"></p>
+      </div>
+      <div><div class="dtables" id="demoTables"></div><div class="dtotal"><span id="demoLabel"></span><b id="demoTotal">230</b></div></div>
+    </div>
+  </div>
+</section>
 
-  <section id="code" class="card reveal block">
-    <h2 class="sec"><span class="idx">04.</span>Code samples</h2>
-    <p class="lead">Short excerpts from the repositories: the patterns that do the heavy lifting.</p>
-    <div class="tabs" role="tablist"><button role="tab" data-i="0" class="on">SCD type 2</button><button role="tab" data-i="1" class="">Incremental merge</button><button role="tab" data-i="2" class="">Streaming deduplication</button></div>
-    <div class="pane on" data-i="0"><p class="code-note"><b>Fuel Price History.</b> Gaps and islands: lag() flags a price change, a running sum() numbers each price spell, lead() closes it. <a href="https://github.com/jonathantorresdata/fuel-price-history">View repository</a></p><div class="code"><button class="copy" type="button">Copy</button><pre><code class="sql">-- SCD type 2: one row per station and price spell
+<section id="issues">
+  <div class="container">
+    <div class="sec-head rv"><div><div class="eyebrow"><span data-i18n="iss_eb">Problemas resueltos</span></div><h2><span data-i18n="iss_h">Qué salió mal y qué hice</span></h2><p><span data-i18n="iss_p">Problemas reales de estos proyectos. Encontrarlos es parte del trabajo.</span></p></div></div>
+    <div class="issues" id="issue-list"></div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <div class="sec-head rv"><div><div class="eyebrow"><span data-i18n="sk_eb">Habilidades</span></div><h2><span data-i18n="sk_h">Dónde he usado cada herramienta</span></h2><p><span data-i18n="sk_p">Sin estrellas de autoevaluación: un punto relleno significa que usé la herramienta en ese proyecto. Pulsa el nombre de un proyecto para abrir su caso.</span></p></div></div>
+    <div class="matrix-wrap rv"><table class="matrix" id="matrix"></table></div>
+  </div>
+</section>
+
+<section id="code">
+  <div class="container">
+    <div class="sec-head rv"><div><div class="eyebrow"><span data-i18n="code_eb">Código</span></div><h2><span data-i18n="code_h">Tres patrones que uso a menudo</span></h2><p><span data-i18n="code_p">Fragmentos cortos de los repositorios.</span></p></div></div>
+    <div class="tabs" role="tablist">
+      <button class="chip on" data-pane="0" role="tab"><span data-i18n="t_scd">SCD tipo 2</span></button>
+      <button class="chip" data-pane="1" role="tab"><span data-i18n="t_inc">Merge incremental</span></button>
+      <button class="chip" data-pane="2" role="tab"><span data-i18n="t_dedup">Deduplicación</span></button>
+    </div>
+    <div class="codebox">
+      <div class="codepane on">
+        <div class="bar"><span><span data-i18n="c0"><b>Fuel Price History.</b> Gaps and islands: lag() detecta un cambio de precio, una sum() acumulada numera cada tramo de precio y lead() lo cierra.</span></span><span class="sp"><a class="chip" href="https://github.com/jonathantorresdata/fuel-price-history"><span data-i18n="repo">Repositorio</span></a><button class="chip copy"><span data-i18n="copy">Copiar</span></button></span></div>
+        <pre><code class="sql">-- SCD type 2: one row per station and price spell
 WITH flagged AS (
     SELECT
         station_id, price_date, price_gasoline_95, price_diesel,
@@ -739,7 +546,11 @@ SELECT
     station_id, price_gasoline_95, price_diesel, valid_from,
     lead(valid_from) OVER (PARTITION BY station_id ORDER BY valid_from) - INTERVAL 1 DAY AS valid_to,
     lead(valid_from) OVER (PARTITION BY station_id ORDER BY valid_from) IS NULL AS is_current
-FROM collapsed</code></pre></div></div><div class="pane" data-i="1"><p class="code-note"><b>E-commerce Data Pipeline.</b> Only orders that changed since the last run are merged, including late deliveries and reviews. Reviews are aggregated before the join so rows never multiply. <a href="https://github.com/jonathantorresdata/ecommerce-data-pipeline">View repository</a></p><div class="code"><button class="copy" type="button">Copy</button><pre><code class="sql">{{ config(materialized=&#x27;incremental&#x27;, unique_key=&#x27;order_id&#x27;, incremental_strategy=&#x27;merge&#x27;) }}
+FROM collapsed</code></pre>
+      </div>
+      <div class="codepane">
+        <div class="bar"><span><span data-i18n="c1"><b>E-commerce Data Pipeline.</b> Solo se fusionan los pedidos que cambiaron desde la última ejecución. Las reseñas se agregan antes del join para que las filas no se multipliquen.</span></span><span class="sp"><a class="chip" href="https://github.com/jonathantorresdata/ecommerce-data-pipeline"><span data-i18n="repo">Repositorio</span></a><button class="chip copy"><span data-i18n="copy">Copiar</span></button></span></div>
+        <pre><code class="sql">{{ config(materialized=&#x27;incremental&#x27;, unique_key=&#x27;order_id&#x27;, incremental_strategy=&#x27;merge&#x27;) }}
 
 -- Several reviews per order: aggregate to one row per order BEFORE joining
 WITH reviews AS (
@@ -765,7 +576,11 @@ SELECT *
 FROM orders
 {% if is_incremental() %}
 WHERE updated_at &gt; (SELECT max(updated_at) FROM {{ this }})
-{% endif %}</code></pre></div></div><div class="pane" data-i="2"><p class="code-note"><b>Wiki Stream Pulse.</b> At-least-once delivery can repeat events after a restart. QUALIFY keeps the first copy of each event; windows use event time, not arrival time. <a href="https://github.com/jonathantorresdata/wiki-stream-pulse">View repository</a></p><div class="code"><button class="copy" type="button">Copy</button><pre><code class="sql">-- Silver: one row per event, even if a batch was delivered twice
+{% endif %}</code></pre>
+      </div>
+      <div class="codepane">
+        <div class="bar"><span><span data-i18n="c2"><b>Wiki Stream Pulse.</b> Un evento repetido tras un reinicio se cuenta una sola vez; las ventanas de tiempo usan el momento del evento, no el de su llegada.</span></span><span class="sp"><a class="chip" href="https://github.com/jonathantorresdata/wiki-stream-pulse"><span data-i18n="repo">Repositorio</span></a><button class="chip copy"><span data-i18n="copy">Copiar</span></button></span></div>
+        <pre><code class="sql">-- Silver: one row per event, even if a batch was delivered twice
 SELECT *, epoch(received_at) - epoch(event_time) AS lag_seconds
 FROM typed
 QUALIFY row_number() OVER (PARTITION BY event_id ORDER BY received_at) = 1;
@@ -779,261 +594,706 @@ SELECT
     count(*) FILTER (WHERE type = &#x27;new&#x27;)   AS new_pages,
     count(*) FILTER (WHERE is_bot)         AS by_bots
 FROM silver.events
-GROUP BY ALL;</code></pre></div></div>
-  </section>
-
-  <section id="skills" class="card reveal block">
-    <h2 class="sec"><span class="idx">05.</span>Tools I have used, and where</h2>
-    <p class="lead">No self-rated stars: each bar shows the projects where I used the tool, and what I built with it. Select a tool to highlight its projects.</p>
-    <div class="legend" id="legend"><span data-p="1"><b>01</b> E-commerce Data Pipeline</span><span data-p="2"><b>02</b> Spain Grid Pulse</span><span data-p="3"><b>03</b> Grid Pulse on Airflow</span><span data-p="4"><b>04</b> Wiki Stream Pulse</span><span data-p="5"><b>05</b> Fuel Price History</span></div>
-    <div class="tools"><div class="tool-group"><h3>Languages and modelling</h3><div class="tool" data-projects="1 2 3 4 5" tabindex="0"><div class="tool-head"><b>SQL</b><span>5 of 5 projects</span></div><div class="cells" aria-label="Used in 5 of 5 projects"><i class="on" title="E-commerce Data Pipeline"></i><i class="on" title="Spain Grid Pulse"></i><i class="on" title="Grid Pulse on Airflow"></i><i class="on" title="Wiki Stream Pulse"></i><i class="on" title="Fuel Price History"></i></div><p>Window functions, CTEs, incremental MERGE, SCD type 2 with gaps and islands, deduplication with QUALIFY, star schemas.</p></div><div class="tool" data-projects="1 2 3 4 5" tabindex="0"><div class="tool-head"><b>Python</b><span>5 of 5 projects</span></div><div class="cells" aria-label="Used in 5 of 5 projects"><i class="on" title="E-commerce Data Pipeline"></i><i class="on" title="Spain Grid Pulse"></i><i class="on" title="Grid Pulse on Airflow"></i><i class="on" title="Wiki Stream Pulse"></i><i class="on" title="Fuel Price History"></i></div><p>API extraction with retries and backoff, atomic writes, a streaming consumer with checkpoints, unit tests with pytest.</p></div><div class="tool" data-projects="1 2 3 5" tabindex="0"><div class="tool-head"><b>dbt</b><span>4 of 5 projects</span></div><div class="cells" aria-label="Used in 4 of 5 projects"><i class="on" title="E-commerce Data Pipeline"></i><i class="on" title="Spain Grid Pulse"></i><i class="on" title="Grid Pulse on Airflow"></i><i class="" title="Wiki Stream Pulse (not used)"></i><i class="on" title="Fuel Price History"></i></div><p>Staging, silver and gold models, 74 data tests, incremental merge, seeds, macros and source freshness.</p></div></div><div class="tool-group"><h3>Data platform</h3><div class="tool" data-projects="1" tabindex="0"><div class="tool-head"><b>Azure Databricks</b><span>1 of 5 projects</span></div><div class="cells" aria-label="Used in 1 of 5 projects"><i class="on" title="E-commerce Data Pipeline"></i><i class="" title="Spain Grid Pulse (not used)"></i><i class="" title="Grid Pulse on Airflow (not used)"></i><i class="" title="Wiki Stream Pulse (not used)"></i><i class="" title="Fuel Price History (not used)"></i></div><p>Unity Catalog with catalog, schemas, external locations and grants; serverless jobs and a SQL warehouse.</p></div><div class="tool" data-projects="1" tabindex="0"><div class="tool-head"><b>Azure Data Lake Storage</b><span>1 of 5 projects</span></div><div class="cells" aria-label="Used in 1 of 5 projects"><i class="on" title="E-commerce Data Pipeline"></i><i class="" title="Spain Grid Pulse (not used)"></i><i class="" title="Grid Pulse on Airflow (not used)"></i><i class="" title="Wiki Stream Pulse (not used)"></i><i class="" title="Fuel Price History (not used)"></i></div><p>Bronze and lakehouse containers, accessed without keys through a managed identity.</p></div><div class="tool" data-projects="1 2 3 4 5" tabindex="0"><div class="tool-head"><b>DuckDB</b><span>5 of 5 projects</span></div><div class="cells" aria-label="Used in 5 of 5 projects"><i class="on" title="E-commerce Data Pipeline"></i><i class="on" title="Spain Grid Pulse"></i><i class="on" title="Grid Pulse on Airflow"></i><i class="on" title="Wiki Stream Pulse"></i><i class="on" title="Fuel Price History"></i></div><p>Local analytical database for development and for the smaller projects.</p></div><div class="tool" data-projects="4" tabindex="0"><div class="tool-head"><b>Streaming (SSE, Kafka-backed)</b><span>1 of 5 projects</span></div><div class="cells" aria-label="Used in 1 of 5 projects"><i class="" title="E-commerce Data Pipeline (not used)"></i><i class="" title="Spain Grid Pulse (not used)"></i><i class="" title="Grid Pulse on Airflow (not used)"></i><i class="on" title="Wiki Stream Pulse"></i><i class="" title="Fuel Price History (not used)"></i></div><p>Resumable checkpoints, micro-batches, at-least-once delivery with deduplication, event time.</p></div></div><div class="tool-group"><h3>Orchestration and DevOps</h3><div class="tool" data-projects="1" tabindex="0"><div class="tool-head"><b>Azure Data Factory</b><span>1 of 5 projects</span></div><div class="cells" aria-label="Used in 1 of 5 projects"><i class="on" title="E-commerce Data Pipeline"></i><i class="" title="Spain Grid Pulse (not used)"></i><i class="" title="Grid Pulse on Airflow (not used)"></i><i class="" title="Wiki Stream Pulse (not used)"></i><i class="" title="Fuel Price History (not used)"></i></div><p>Daily trigger that runs a Databricks job through a managed identity.</p></div><div class="tool" data-projects="3" tabindex="0"><div class="tool-head"><b>Apache Airflow</b><span>1 of 5 projects</span></div><div class="cells" aria-label="Used in 1 of 5 projects"><i class="" title="E-commerce Data Pipeline (not used)"></i><i class="" title="Spain Grid Pulse (not used)"></i><i class="on" title="Grid Pulse on Airflow"></i><i class="" title="Wiki Stream Pulse (not used)"></i><i class="" title="Fuel Price History (not used)"></i></div><p>Asset-driven scheduling, dynamic task mapping, retries, timeouts, failure callbacks, DAG tests.</p></div><div class="tool" data-projects="1 2 3 4 5" tabindex="0"><div class="tool-head"><b>GitHub Actions</b><span>5 of 5 projects</span></div><div class="cells" aria-label="Used in 5 of 5 projects"><i class="on" title="E-commerce Data Pipeline"></i><i class="on" title="Spain Grid Pulse"></i><i class="on" title="Grid Pulse on Airflow"></i><i class="on" title="Wiki Stream Pulse"></i><i class="on" title="Fuel Price History"></i></div><p>CI on every push in every repository; daily schedules and GitHub Pages deployments.</p></div><div class="tool" data-projects="1" tabindex="0"><div class="tool-head"><b>Terraform</b><span>1 of 5 projects</span></div><div class="cells" aria-label="Used in 1 of 5 projects"><i class="on" title="E-commerce Data Pipeline"></i><i class="" title="Spain Grid Pulse (not used)"></i><i class="" title="Grid Pulse on Airflow (not used)"></i><i class="" title="Wiki Stream Pulse (not used)"></i><i class="" title="Fuel Price History (not used)"></i></div><p>Every Azure and Databricks resource as code, from resource group to job; one command to create or destroy.</p></div><div class="tool" data-projects="1 2 3 4 5" tabindex="0"><div class="tool-head"><b>Git and Linux</b><span>5 of 5 projects</span></div><div class="cells" aria-label="Used in 5 of 5 projects"><i class="on" title="E-commerce Data Pipeline"></i><i class="on" title="Spain Grid Pulse"></i><i class="on" title="Grid Pulse on Airflow"></i><i class="on" title="Wiki Stream Pulse"></i><i class="on" title="Fuel Price History"></i></div><p>Small, descriptive commits; all development on Ubuntu (WSL2) and bash.</p></div></div><div class="tool-group"><h3>Consumption</h3><div class="tool" data-projects="1" tabindex="0"><div class="tool-head"><b>Power BI</b><span>1 of 5 projects</span></div><div class="cells" aria-label="Used in 1 of 5 projects"><i class="on" title="E-commerce Data Pipeline"></i><i class="" title="Spain Grid Pulse (not used)"></i><i class="" title="Grid Pulse on Airflow (not used)"></i><i class="" title="Wiki Stream Pulse (not used)"></i><i class="" title="Fuel Price History (not used)"></i></div><p>Dashboard on Databricks versioned as a project file (PBIP). Advanced level from my BI background.</p></div></div></div>
-    <p class="langs"><b>Languages:</b> Spanish (native), English (technical).</p>
-  </section>
-
-  <section id="contact" class="card contact-box reveal block">
-    <div>
-      <h2>Let's talk</h2>
-      <p>Open to Data Engineer and Analytics Engineer roles in Spain.</p>
+GROUP BY ALL;</code></pre>
+      </div>
     </div>
-    <div class="buttons">
-      <a class="btn primary" href="mailto:jonathan.torres.data@gmail.com">jonathan.torres.data@gmail.com</a>
-      <a class="btn" href="https://www.linkedin.com/in/jonathan-torres-rosas">LinkedIn</a>
-    </div>
-  </section>
-
+  </div>
+</section>
 </main>
 
-<footer>
-  <div class="foot-links"><a href="https://github.com/jonathantorresdata">GitHub</a><a href="https://www.linkedin.com/in/jonathan-torres-rosas">LinkedIn</a><a href="mailto:jonathan.torres.data@gmail.com">Email</a></div>
-  <div>© 2026 Jonathan Torres Rosas · Valencia, Spain</div>
-</footer>
-
-<div class="rail left" aria-hidden="true"><a href="https://github.com/jonathantorresdata" tabindex="-1">GitHub</a><a href="https://www.linkedin.com/in/jonathan-torres-rosas" tabindex="-1">LinkedIn</a></div>
-<div class="rail right" aria-hidden="true"><a href="mailto:jonathan.torres.data@gmail.com" tabindex="-1">jonathan.torres.data@gmail.com</a></div>
-
-<button class="to-top" id="to-top" aria-label="Back to top">↑</button>
-
-<dialog id="lightbox">
-  <button type="button" id="lightbox-close">Close</button>
-  <img id="lightbox-img" alt="">
-</dialog>
+<div class="contact" id="contact">
+  <div class="container">
+    <div><div class="eyebrow" style="color:#c9a77c"><span data-i18n="ct_eb">Contacto</span></div><h2><span data-i18n="ct_h">Hablemos de tus datos.</span></h2><p><span data-i18n="ct_p">Abierto a puestos de Data Engineer y Analytics Engineer en España.</span></p></div>
+    <div class="cta">
+      <a class="btn dark" href="mailto:jonathan.torres.data@gmail.com">jonathan.torres.data@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/jonathan-torres-rosas">LinkedIn</a>
+      <a class="btn" href="https://github.com/jonathantorresdata">GitHub</a>
+      <a class="btn" href="cv/Jonathan_Torres_Rosas_CV.pdf" download="Jonathan_Torres_Rosas_CV.pdf">CV (PDF) ↓</a>
+    </div>
+  </div>
+</div>
+<button class="totop" id="totop" aria-label="Back to top">↑</button>
+<footer>© 2026 Jonathan Torres Rosas · Valencia, Spain</footer>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Enlarged image"><img alt="" id="lightbox-img"></div>
 
 <script>
-(function () {
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const GH = "https://github.com/jonathantorresdata/";
+const PAGES = "https://jonathantorresdata.github.io/";
+const PROJECTS = [
+  { id: "ecommerce", n: "01", lab: "Cloud data platform", title: "E-commerce Data Pipeline", short: "Azure · Databricks · dbt",
+    tags: ["Azure", "dbt", "Orchestration", "Analytics", "Terraform"],
+    stack: "Azure Data Lake Storage · Azure Databricks · Unity Catalog · dbt · Azure Data Factory · Terraform · Power BI",
+    text: "100,000 real orders from a Brazilian marketplace (Olist), replayed as an online store that is open today: each day's new orders are loaded incrementally into the model and the dashboard.",
+    extra: "Nine related tables with traps: one customer ID per order, reviews shared by several orders, 1 million rows of geolocation for 19,000 postcodes. I declared the grain of every table first, then built a star schema with 2 fact tables and 4 dimensions, aggregating before joining so totals never inflate.",
+    result: "late orders receive an average review of <b>2.55</b> compared with <b>4.28</b> for orders delivered on time.",
+    stats: [["100,000", "orders, 9 source tables"], ["39", "dbt data tests"], ["1", "command to create or delete the platform"]],
+    img: "img/p1.jpg", imgAlt: "Power BI dashboard of the e-commerce project",
+    flow: [["Olist CSV", "source"], ["Data Lake", "bronze"], ["Databricks + dbt", "silver and gold"], ["Data Factory", "daily at 05:00 UTC"], ["Power BI", "dashboard"]],
+    decisions: ["Terraform for every resource: the whole platform is created and deleted with one command, so the cloud cost is zero when it is not in use.", "Keyless access from Databricks to the data lake with a managed identity and least-privilege roles.", "Incremental merge in dbt so late deliveries and reviews update existing orders.", "Serverless compute for the daily job and the SQL warehouse: pay only while it runs."],
+    links: [["Source code", GH + "ecommerce-data-pipeline"]] },
+  { id: "spain", n: "02", lab: "Reusable architecture", title: "Spain Data Pipelines", short: "One architecture, many sources",
+    tags: ["dbt", "APIs", "Terraform", "Azure"],
+    stack: "Python · dbt · DuckDB · pytest · GitHub Actions · Terraform module for Azure (Data Lake, Databricks, Data Factory)",
+    text: "Pipelines on Spanish public open data, all built on one reusable architecture: Python extract → bronze → dbt silver and gold star schema → tests → CI. A new source changes the extract code and the models, never the architecture.",
+    extra: "Delivered so far: unemployment by municipality (SEPE) and hotel occupancy (INE). Censored values such as '<5' are kept and flagged, never dropped. Each pipeline gets its own Azure deployment from one shared Terraform module, validated in CI.",
+    result: "<b>Jaén</b> led the 12-month fall in registered unemployment (<b>−13.1%</b>); <b>Cantabria</b> concentrates <b>20.3%</b> of its yearly hotel stays in a single month.",
+    stats: [["756,372", "municipality-months of unemployment"], ["140,280", "rows of hotel occupancy"], ["1", "Terraform module shared by every pipeline"]],
+    svg: "spain",
+    flow: [["SEPE / INE", "public sources"], ["extract.py", "bronze, one file per period"], ["dbt staging + silver", "typed and flagged"], ["gold", "star schema + analyses"], ["CI", "dbt, pytest, terraform validate"]],
+    decisions: ["Same folder structure and checks for every pipeline, so a new source is a small change.", "Censored values kept as NULL with bounds and a flag instead of being dropped.", "A test that proves joins in gold never inflate row counts.", "Azure deployment as code; terraform destroy removes each pipeline's resource group."],
+    links: [["Source code", GH + "spain-data-pipelines"]] },
+  { id: "grid", n: "03", lab: "API ingestion", title: "Spain Grid Pulse", short: "When is electricity cheapest?",
+    tags: ["APIs", "dbt", "Orchestration"],
+    stack: "Python · REST APIs · dbt · DuckDB · GitHub Actions · GitHub Pages",
+    text: "When is electricity cheapest in Spain, and why? Daily incremental extraction from Red Eléctrica and Open-Meteo, modelled with dbt and published as a page rebuilt every morning.",
+    extra: "The tests act as a gate: one detected real negative regulated prices, another caught two new generation technologies that the grid operator added to its feed.",
+    result: "days with at least 60% renewables: <b>33.5 €/MWh</b>. Below 40%: <b>127.2 €/MWh</b>.",
+    stats: [["33,816", "hourly prices"], ["35", "dbt checks on every run"], ["941", "free or negative hours in 2026"]],
+    img: "img/p2.jpg", imgAlt: "Spain Grid Pulse web page with hourly electricity prices",
+    flow: [["Red Eléctrica + Open-Meteo", "APIs"], ["JSON per source and month", "bronze"], ["dbt + DuckDB", "staging, silver, gold"], ["GitHub Actions + Pages", "daily web page"]],
+    decisions: ["Download only missing months, plus the last two again to catch corrections.", "One raw file per source and month, so any month can be rebuilt.", "DuckDB and dbt instead of a cloud warehouse: zero cost for a small dataset."],
+    links: [["Live page", PAGES + "spain-grid-pulse/"], ["Source code", GH + "spain-grid-pulse"]] },
+  { id: "airflow", n: "04", lab: "Orchestration", title: "Grid Pulse on Airflow", short: "DAGs linked by assets",
+    tags: ["Orchestration", "dbt"],
+    stack: "Apache Airflow 3 · Python · dbt · DuckDB",
+    text: "Two DAGs linked by a data asset: the transform starts when new raw data lands. Parallel extraction with dynamic task mapping, retries with backoff, timeouts and alerts.",
+    extra: "dbt build is the quality gate: if a test fails, nothing is published.",
+    result: "diagnosed an out-of-memory failure caused by an unpinned dependency; <b>no incorrect data was published</b>.",
+    stats: [["2", "DAGs linked by an asset"], ["7", "mapped extraction tasks"], ["6", "DAG integrity tests"]],
+    img: "img/p3.jpg", imgAlt: "Airflow DAG run with every task successful",
+    flow: [["check_sources", "are the APIs up?"], ["extract × 7", "mapped, 3 in parallel"], ["Asset: bronze", "triggers the next DAG"], ["dbt build", "quality gate"], ["report → publish", ""]],
+    decisions: ["Data-aware scheduling with an asset instead of fixed times.", "One mapped task per source, so one failing source does not block the rest.", "Pinned Airflow and DuckDB versions."],
+    links: [["Source code", GH + "grid-pulse-airflow"]] },
+  { id: "stream", n: "05", lab: "Streaming", title: "Wiki Stream Pulse", short: "Live Wikipedia edits",
+    tags: ["Streaming", "APIs"],
+    stack: "Python · Server-Sent Events · DuckDB · GitHub Actions",
+    text: "Consumer of the live stream of Wikipedia edits, with Kafka underneath. Resumable checkpoints, micro-batches, deduplication by event ID and event-time windows in UTC.",
+    extra: "If the stream drops, the batches already saved stay valid and the report is rebuilt from them.",
+    result: "stopped and resumed <b>without losing data</b>; median delay from edit to arrival of <b>1.2 seconds</b>.",
+    stats: [["~2,000", "events per minute"], ["1.2 s", "median delay"], ["0", "events lost after a restart"]],
+    img: "img/p4.jpg", imgAlt: "Report of Wikipedia edits per minute",
+    flow: [["Wikimedia EventStreams", "live source"], ["Micro-batches", "bronze, by date and hour"], ["Checkpoint", "saved after each batch"], ["Deduplication", "silver"], ["Report", "live page"]],
+    decisions: ["Resume from a checkpoint instead of starting again.", "At-least-once delivery plus deduplication: nothing lost, nothing counted twice.", "Event time and UTC everywhere."],
+    links: [["Live report", PAGES + "wiki-stream-pulse/"], ["Source code", GH + "wiki-stream-pulse"]] },
+  { id: "fuel", n: "06", lab: "History and change capture", title: "Fuel Price History", short: "SCD type 2 · CDC",
+    tags: ["APIs", "dbt"],
+    stack: "Python · REST API · dbt · DuckDB · GitHub Actions",
+    text: "Daily prices of every petrol station in Spain, kept as SCD type 2 history, with change data capture from daily snapshots and reconciliation tests (today = yesterday + new − closed).",
+    extra: "When the source API is down, the page is rebuilt from the days already in bronze and the run logs a warning instead of failing.",
+    result: "the brand changes the diesel price about <b>16 times more</b> than the day of the week.",
+    stats: [["~11,500", "petrol stations"], ["~270,000", "price versions"], ["37%", "change a price each day"]],
+    img: "img/p5.jpg", imgAlt: "Fuel price report by day of the week",
+    flow: [["Ministry API", "one snapshot per day"], ["Compressed file per day", "bronze"], ["prices_daily", "station × day"], ["SCD2 + CDC", "gold"]],
+    decisions: ["SCD type 2 with the gaps and islands technique (window functions).", "Change data capture by comparing each day with the previous one.", "Remove the price trend before comparing weekdays."],
+    links: [["Live page", PAGES + "fuel-price-history/"], ["Source code", GH + "fuel-price-history"]] },
+  { id: "olist-sql", n: "07", lab: "Business analysis", title: "Olist SQL Analytics", short: "6 business questions in SQL",
+    tags: ["Analytics"],
+    stack: "SQL (DuckDB) · Python (pandas, matplotlib) · pytest · GitHub Actions",
+    text: "Six business questions about the same marketplace, answered with SQL, checked with tests that enforce the rules of the business, and turned into charts and recommendations.",
+    extra: "Cohort retention, RFM segments, Pareto of categories, delivery delays against reviews and logistics by state. A customer is the real person (customer_unique_id), not the per-order ID.",
+    result: "bad reviews rise from <b>9%</b> for early deliveries to <b>49%</b> at 1–7 days late and <b>80%</b> at 8+ days late.",
+    stats: [["6", "business questions"], ["14,010", "big spenders at risk = 29% of revenue"], ["18 of 74", "categories make 80% of revenue"]],
+    img: "img/p6.jpg", imgAlt: "Chart of bad reviews by delivery delay",
+    flow: [["Olist CSV", "source"], ["DuckDB", "local database"], ["6 SQL files", "CTEs, windows, NTILE"], ["pytest", "business rules"], ["Charts", "recommendations"]],
+    decisions: ["Complete months only, so the first and last months do not fake a rise and a crash.", "Aggregate before joining: orders with two reviews are not counted twice.", "A tie-break in NTILE so each customer always lands in the same segment."],
+    links: [["Source code", GH + "olist-sql-analytics"]] }
+];
+const POS = { ecommerce: 0, spain: 6, grid: 1, airflow: 2, stream: 3, fuel: 4, "olist-sql": 5 };
 
-  // Banner: data points flowing through a pipeline graph
-  var canvas = document.getElementById('flow');
-  var ctx = canvas.getContext('2d');
-  var nodes = [], edges = [], packets = [], w = 0, h = 0;
-  function build() {
-    var dpr = window.devicePixelRatio || 1;
-    w = canvas.clientWidth; h = canvas.clientHeight;
-    canvas.width = w * dpr; canvas.height = h * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    nodes = []; edges = []; packets = [];
-    var cols = Math.max(4, Math.round(w / 170)), rows = 4;
-    for (var c = 0; c < cols; c++) {
-      for (var r = 0; r < rows; r++) {
-        if (Math.random() < 0.25) continue;
-        nodes.push({ c: c, x: (c + 0.5) * w / cols + (Math.random() - 0.5) * 40, y: (r + 0.5) * h / rows + (Math.random() - 0.5) * 30 });
-      }
-    }
-    nodes.forEach(function (a) {
-      var next = nodes.filter(function (b) { return b.c === a.c + 1; });
-      next.sort(function (p, q) { return Math.abs(p.y - a.y) - Math.abs(q.y - a.y); });
-      next.slice(0, 2).forEach(function (b) { edges.push([a, b]); });
-    });
-    edges.forEach(function (e) { packets.push({ e: e, t: Math.random(), v: 0.002 + Math.random() * 0.004 }); });
-  }
-  function draw() {
-    ctx.clearRect(0, 0, w, h);
-    ctx.strokeStyle = 'rgba(255,255,255,0.07)'; ctx.lineWidth = 1;
-    edges.forEach(function (e) { ctx.beginPath(); ctx.moveTo(e[0].x, e[0].y); ctx.lineTo(e[1].x, e[1].y); ctx.stroke(); });
-    ctx.fillStyle = 'rgba(255,255,255,0.16)';
-    nodes.forEach(function (n) { ctx.beginPath(); ctx.arc(n.x, n.y, 3, 0, 6.283); ctx.fill(); });
-    ctx.fillStyle = 'rgba(111,211,199,0.8)';
-    packets.forEach(function (p) {
-      var a = p.e[0], b = p.e[1];
-      ctx.beginPath(); ctx.arc(a.x + (b.x - a.x) * p.t, a.y + (b.y - a.y) * p.t, 2.2, 0, 6.283); ctx.fill();
-      if (!reduce) { p.t += p.v; if (p.t > 1) p.t = 0; }
-    });
-    if (!reduce) requestAnimationFrame(draw);
-  }
-  build(); draw();
-  var resizeTimer;
-  window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(function () { build(); if (reduce) draw(); }, 150); });
+const GUARDS = [
+  ["E-commerce · data quality", "Two errors that cancelled each other out", "A count showed only 2 inconsistent orders.", "8 delivered orders without a date and 6 cancelled orders with one.", "Count each rule separately and flag the rows."],
+  ["E-commerce · ingestion", "More reviews than existed", "The reviews file loaded 104,162 rows instead of 99,224.", "Comments with line breaks were split into several rows.", "Multi-line CSV parsing and a row count check."],
+  ["Grid Pulse · testing", "A test that was right to fail", "The price range test failed.", "Regulated prices really were negative some hours since September 2026.", "Checked the source, adjusted the rule and documented it."],
+  ["Grid Pulse · testing", "A new power source appeared", "The mapping test failed on the daily run.", "The grid operator added two generation technologies to its feed.", "Mapped them in the seed; nothing unmapped reached the page."],
+  ["Airflow · dependencies", "Out of memory on the first run", "The task crashed; Airflow retried and alerted.", "Different DuckDB versions in two environments.", "Pinned versions and documented the decision."],
+  ["Streaming · time zones", "Events from the future", "A quality check found events one hour ahead.", "The local time zone was used instead of UTC.", "UTC everywhere, enforced in the database session."],
+  ["Fuel prices · analysis", "A Monday effect that was not real", "Mondays looked 2.4 cents/L more expensive.", "Prices fell 17.7 cents/L over the period: it was the trend.", "Compare each day with a centred moving average."],
+  ["Fuel prices · reliability", "The source went down for days", "The ministry API returned errors for every request.", "An outage at the source, outside the pipeline.", "Publish from the days already in bronze and log a warning."],
+  ["SQL analytics · determinism", "A segment that changed between runs", "The same customer landed in different RFM segments.", "NTILE without a tie-break orders equal values at random.", "Added a tie-break and a test that runs it twice."]
+];
 
-  // Typed job titles
-  var titles = ['Data Engineer', 'Data pipelines on Azure', 'SQL · Python · dbt · Airflow'];
-  var typed = document.getElementById('typed');
-  if (!reduce) {
-    var ti = 0, ci = titles[0].length, deleting = true;
-    setTimeout(function tick() {
-      var word = titles[ti];
-      ci += deleting ? -1 : 1;
-      typed.textContent = word.slice(0, ci);
-      var delay = deleting ? 35 : 70;
-      if (!deleting && ci === word.length) { deleting = true; delay = 2600; }
-      else if (deleting && ci === 0) { deleting = false; ti = (ti + 1) % titles.length; delay = 300; }
-      setTimeout(tick, delay);
-    }, 2600);
-  }
+const TOOLS = [
+  ["SQL", 7, "Window functions, CTEs, incremental MERGE, SCD type 2 with gaps and islands, deduplication with QUALIFY, star schemas, cohorts and RFM.", ["ecommerce", "spain", "grid", "airflow", "stream", "fuel", "olist-sql"]],
+  ["Python", 7, "API extraction with retries and backoff, atomic writes, a streaming consumer with checkpoints, pandas and charts, tests with pytest.", ["ecommerce", "spain", "grid", "airflow", "stream", "fuel", "olist-sql"]],
+  ["dbt", 5, "Staging, silver and gold models, data tests, incremental merge, seeds, macros and source freshness.", ["ecommerce", "spain", "grid", "airflow", "fuel"]],
+  ["DuckDB", 7, "Local analytical database for development and for the smaller projects.", ["ecommerce", "spain", "grid", "airflow", "stream", "fuel", "olist-sql"]],
+  ["GitHub Actions", 7, "CI on every push in every repository; daily schedules and GitHub Pages deployments.", ["ecommerce", "spain", "grid", "airflow", "stream", "fuel", "olist-sql"]],
+  ["Git and Linux", 7, "Small, descriptive commits; all development on Ubuntu (WSL2) and bash.", ["ecommerce", "spain", "grid", "airflow", "stream", "fuel", "olist-sql"]],
+  ["Azure Databricks", 2, "Unity Catalog with catalog, schemas, external locations and grants; serverless jobs and a SQL warehouse. Also defined in the shared Terraform module of Spain Data Pipelines.", ["ecommerce", "spain"]],
+  ["Azure Data Lake", 2, "Bronze and lakehouse containers, accessed without keys through a managed identity.", ["ecommerce", "spain"]],
+  ["Azure Data Factory", 2, "Daily trigger that runs a Databricks job through a managed identity; monthly triggers with retries per pipeline.", ["ecommerce", "spain"]],
+  ["Terraform", 2, "Every Azure and Databricks resource as code, from resource group to job; a reusable module per pipeline; one command to create or destroy.", ["ecommerce", "spain"]],
+  ["Apache Airflow", 1, "Asset-driven scheduling, dynamic task mapping, retries, timeouts, failure callbacks, DAG tests.", ["airflow"]],
+  ["Streaming", 1, "Server-Sent Events backed by Kafka: resumable checkpoints, micro-batches, at-least-once delivery with deduplication, event time.", ["stream"]],
+  ["Power BI", 1, "Dashboard on Databricks versioned as a project file (PBIP). Advanced level from my BI background.", ["ecommerce"]]
+];
 
-  // Count-up figures
-  function countUp(root) {
-    root.querySelectorAll('[data-count]').forEach(function (el) {
-      if (reduce || el.dataset.done) return;
-      el.dataset.done = 1;
-      var end = +el.dataset.count, start = performance.now();
-      (function step(now) {
-        var k = Math.min(1, (now - start) / 1400), v = Math.round(end * (1 - Math.pow(1 - k, 3)));
-        el.textContent = v.toLocaleString('en-US');
-        if (k < 1) requestAnimationFrame(step);
-      })(start);
-    });
-  }
+const EXEC_ES = {
+  ecommerce: { q: "¿Los retrasos en la entrega empeoran la satisfacción del cliente? ¿Cuánto?",
+    built: "Una plataforma de datos en Azure para 100.000 pedidos reales de un marketplace: archivos en bruto en un data lake, limpiados y modelados en estrella en Databricks con dbt, y un dashboard de Power BI encima.",
+    answer: "Los pedidos que llegan tarde tienen una nota media de <b>2,55</b> sobre 5; los que llegan a tiempo, <b>4,28</b>.",
+    rec: "La fiabilidad de la entrega es la palanca principal de las reseñas. Seguir los pedidos con retraso como indicador principal, junto a los ingresos." },
+  spain: { q: "¿Dónde baja más rápido el paro en España y cuánto depende el turismo de la temporada en cada región?",
+    built: "Un conjunto de pipelines sobre datos abiertos oficiales (SEPE e INE) con un mismo diseño: una fuente nueva solo necesita su código de extracción y sus modelos.",
+    answer: "<b>Jaén</b> lideró la bajada del paro registrado en 12 meses (<b>−13,1 %</b>). <b>Cantabria</b> concentra el <b>20,3 %</b> de sus pernoctaciones del año en un solo mes.",
+    rec: "Un diseño compartido abarata cada fuente nueva y mantiene los mismos controles de calidad en todas." },
+  grid: { q: "¿Cuándo es más barata la electricidad en España y por qué?",
+    built: "Ingesta incremental de precios horarios y generación de Red Eléctrica, más datos meteorológicos de Open-Meteo, modelada con dbt y publicada en una página web.",
+    answer: "Los días con al menos un 60 % de renovables costaron de media <b>33,5 €/MWh</b>; los días por debajo del 40 %, <b>127,2 €/MWh</b>.",
+    rec: "Mover el consumo flexible a las horas con más renovables: en 2026 hubo 941 horas a precio cero o negativo." },
+  airflow: { q: "¿Cómo se ejecuta un pipeline con varias fuentes para que un fallo nunca publique datos erróneos?",
+    built: "Orquestación en Apache Airflow: una tarea por fuente en paralelo, reintentos, límites de tiempo, alertas y tests de datos como filtro antes de publicar nada.",
+    answer: "Un fallo real se <b>detectó, se reintentó y se diagnosticó</b> (una dependencia sin versión fijada); <b>no se publicó ningún dato erróneo</b>.",
+    rec: "Fijar versiones y poner tests entre la transformación y la publicación: la fiabilidad sale del diseño, no de la suerte." },
+  stream: { q: "¿Se puede procesar un flujo de eventos en directo sin perder ninguno ni contarlo dos veces?",
+    built: "Un consumidor del flujo en directo de ediciones de Wikipedia que guarda su posición tras cada lote, se reanuda tras una parada y elimina los eventos repetidos.",
+    answer: "Parado y reanudado con <b>0 eventos perdidos</b>; retraso mediano desde la edición hasta su llegada: <b>1,2 segundos</b>.",
+    rec: "Guardar el progreso tras cada lote y deduplicar por ID de evento: nada se pierde y nada se cuenta dos veces." },
+  fuel: { q: "¿Qué decide de verdad lo que pagas por el combustible: la marca o el día de la semana?",
+    built: "Un historial diario de precios de unas 11.500 gasolineras de España que guarda cada cambio de precio con su fecha de inicio y de fin, y comprueba cada día que los totales cuadran.",
+    answer: "La marca mueve el precio del diésel unas <b>16 veces más</b> que el día de la semana.",
+    rec: "Para conductores y flotas, elegir la gasolinera importa mucho más que elegir el día." },
+  "olist-sql": { q: "¿Dónde debería actuar primero un marketplace para crecer en ingresos y proteger sus reseñas?",
+    built: "Seis análisis de negocio en SQL sobre 100.000 pedidos (crecimiento, retención, valor del cliente, concentración por categoría, retrasos y logística por región), con tests que comprueban que los números cuadran.",
+    answer: "<b>14.010</b> clientes de alto valor en riesgo suponen el <b>29 %</b> de los ingresos. Las malas reseñas pasan del <b>9 %</b> al <b>80 %</b> cuando el pedido llega 8 días tarde o más.",
+    rec: "Empezar por una campaña para recuperar a los clientes de alto valor y proteger los plazos de entrega: las dos cosas mueven los ingresos directamente." }
+};
 
-  // Reveal on scroll; anything already on screen appears at once
-  var revealEls = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        en.target.classList.add('in'); countUp(en.target); io.unobserve(en.target);
-      });
-    }, { threshold: 0.08 });
-    revealEls.forEach(function (el) {
-      if (el.getBoundingClientRect().top < window.innerHeight) { el.classList.add('in'); countUp(el); }
-      else io.observe(el);
-    });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add('in'); });
-  }
+const PROJECTS_ES = {
+  ecommerce: { lab: "Plataforma de datos en la nube", imgAlt: "Dashboard de Power BI del proyecto de e-commerce",
+    text: "100.000 pedidos reales de un marketplace brasileño (Olist), reproducidos como una tienda online abierta hoy: los pedidos nuevos de cada día se cargan de forma incremental en el modelo y en el dashboard.",
+    extra: "Nueve tablas relacionadas con trampas: un ID de cliente distinto en cada pedido, reseñas compartidas por varios pedidos y 1 millón de filas de geolocalización para 19.000 códigos postales. Primero declaré la granularidad de cada tabla y después construí un esquema en estrella con 2 tablas de hechos y 4 dimensiones, agregando antes de unir para que los totales no se inflen.",
+    stats: [["100.000", "pedidos, 9 tablas de origen"], ["39", "tests de datos en dbt"], ["1", "comando para crear o borrar la plataforma"]],
+    flow: [["CSV de Olist", "origen"], ["Data Lake", "bronze"], ["Databricks + dbt", "silver y gold"], ["Data Factory", "carga diaria a las 05:00 UTC"], ["Power BI", "dashboard"]],
+    decisions: ["Terraform para cada recurso: la plataforma entera se crea y se borra con un comando, así que el coste en la nube es cero cuando no se usa.", "Acceso sin claves desde Databricks al data lake con una identidad administrada y permisos mínimos.", "Merge incremental en dbt para que las entregas y las reseñas que llegan tarde actualicen los pedidos existentes.", "Cómputo serverless para el job diario y el SQL warehouse: solo se paga mientras se ejecuta."],
+    links: ["Código fuente"] },
+  spain: { lab: "Arquitectura reutilizable",
+    text: "Pipelines sobre datos abiertos oficiales de España, todos con la misma arquitectura: extracción en Python → bronze → modelos dbt silver y gold en estrella → tests → CI. Una fuente nueva cambia el código de extracción y los modelos, nunca la arquitectura.",
+    extra: "Entregados: paro registrado por municipio (SEPE) y ocupación hotelera (INE). Los valores censurados como '<5' se conservan y se marcan; nunca se eliminan. Cada pipeline tiene su despliegue en Azure a partir del mismo módulo de Terraform, validado en CI.",
+    stats: [["756.372", "meses-municipio de paro"], ["140.280", "filas de ocupación hotelera"], ["1", "módulo de Terraform compartido por todos"]],
+    flow: [["SEPE / INE", "fuentes públicas"], ["extract.py", "bronze, un archivo por periodo"], ["dbt staging + silver", "tipado y marcado"], ["gold", "estrella + análisis"], ["CI", "dbt, pytest, terraform validate"]],
+    decisions: ["La misma estructura de carpetas y los mismos controles en cada pipeline: una fuente nueva es un cambio pequeño.", "Los valores censurados se guardan como NULL con sus límites y una marca, en vez de eliminarlos.", "Un test que demuestra que los joins de gold nunca inflan el número de filas.", "Despliegue en Azure como código; terraform destroy borra el grupo de recursos de cada pipeline."],
+    links: ["Código fuente"] },
+  grid: { lab: "Ingesta desde APIs", imgAlt: "Página de Spain Grid Pulse con los precios horarios de la luz",
+    text: "¿Cuándo es más barata la electricidad en España y por qué? Extracción incremental diaria de Red Eléctrica y Open-Meteo, modelada con dbt y publicada en una página web.",
+    extra: "Los tests hacen de filtro: uno detectó precios regulados negativos reales y otro, dos tecnologías de generación nuevas que el operador añadió a sus datos.",
+    stats: [["33.816", "precios horarios"], ["35", "controles de dbt en cada ejecución"], ["941", "horas gratis o negativas en 2026"]],
+    flow: [["Red Eléctrica + Open-Meteo", "APIs"], ["JSON por fuente y mes", "bronze"], ["dbt + DuckDB", "staging, silver, gold"], ["GitHub Actions + Pages", "página web"]],
+    decisions: ["Descargar solo los meses que faltan, más los dos últimos otra vez para recoger correcciones.", "Un archivo en bruto por fuente y mes: cualquier mes se puede reconstruir.", "DuckDB y dbt en lugar de un warehouse en la nube: coste cero para un volumen pequeño."],
+    links: ["Página en vivo", "Código fuente"] },
+  airflow: { lab: "Orquestación", imgAlt: "Ejecución de un DAG de Airflow con todas las tareas correctas",
+    text: "Dos DAGs enlazados por un asset de datos: la transformación empieza cuando llegan datos en bruto nuevos. Extracción en paralelo con dynamic task mapping, reintentos con espera, límites de tiempo y alertas.",
+    extra: "dbt build hace de filtro de calidad: si un test falla, no se publica nada.",
+    stats: [["2", "DAGs enlazados por un asset"], ["7", "tareas de extracción mapeadas"], ["6", "tests de integridad de los DAG"]],
+    flow: [["check_sources", "¿responden las APIs?"], ["extract × 7", "mapeadas, 3 en paralelo"], ["Asset: bronze", "lanza el siguiente DAG"], ["dbt build", "filtro de calidad"], ["informe → publicación", ""]],
+    decisions: ["Planificación guiada por datos con un asset, en lugar de horas fijas.", "Una tarea mapeada por fuente: si una falla, no bloquea al resto.", "Versiones de Airflow y DuckDB fijadas."],
+    links: ["Código fuente"] },
+  stream: { lab: "Streaming", imgAlt: "Informe de ediciones de Wikipedia por minuto",
+    text: "Consumidor del flujo en directo de ediciones de Wikipedia, con Kafka por debajo. Checkpoints para reanudar, micro-lotes, deduplicación por ID de evento y ventanas por tiempo del evento en UTC.",
+    extra: "Si el flujo se corta, los lotes ya guardados siguen siendo válidos y el informe se reconstruye a partir de ellos.",
+    stats: [["~2.000", "eventos por minuto"], ["1,2 s", "retraso mediano"], ["0", "eventos perdidos al reiniciar"]],
+    flow: [["Wikimedia EventStreams", "fuente en directo"], ["Micro-lotes", "bronze, por fecha y hora"], ["Checkpoint", "guardado tras cada lote"], ["Deduplicación", "silver"], ["Informe", "página en vivo"]],
+    decisions: ["Reanudar desde un checkpoint en lugar de empezar de cero.", "Entrega al menos una vez más deduplicación: nada se pierde y nada se cuenta dos veces.", "Tiempo del evento y UTC en todas partes."],
+    links: ["Informe en vivo", "Código fuente"] },
+  fuel: { lab: "Historial y captura de cambios", imgAlt: "Informe de precios del combustible por día de la semana",
+    text: "Precios diarios de todas las gasolineras de España, guardados como historial SCD tipo 2, con captura de cambios (CDC) a partir de fotos diarias y tests de conciliación (hoy = ayer + altas − bajas).",
+    extra: "Si la API de origen no responde, la página se reconstruye con los días que ya están en bronze y la ejecución deja un aviso en lugar de fallar.",
+    stats: [["~11.500", "gasolineras"], ["~270.000", "versiones de precio"], ["37 %", "cambian algún precio cada día"]],
+    flow: [["API del Ministerio", "una foto al día"], ["Archivo comprimido por día", "bronze"], ["prices_daily", "gasolinera × día"], ["SCD2 + CDC", "gold"]],
+    decisions: ["SCD tipo 2 con la técnica de gaps and islands (funciones de ventana).", "Captura de cambios comparando cada día con el anterior.", "Quitar la tendencia del precio antes de comparar días de la semana."],
+    links: ["Página en vivo", "Código fuente"] },
+  "olist-sql": { lab: "Análisis de negocio", imgAlt: "Gráfico de malas reseñas según el retraso de la entrega",
+    text: "Seis preguntas de negocio sobre el mismo marketplace, respondidas con SQL, comprobadas con tests que exigen que los números cumplan las reglas del negocio y convertidas en gráficos y recomendaciones.",
+    extra: "Retención por cohortes, segmentos RFM, Pareto de categorías, retrasos frente a reseñas y logística por estado. Un cliente es la persona real (customer_unique_id), no el ID de cada pedido.",
+    stats: [["6", "preguntas de negocio"], ["14.010", "grandes compradores en riesgo = 29 % de los ingresos"], ["18 de 74", "categorías suman el 80 % de los ingresos"]],
+    flow: [["CSV de Olist", "origen"], ["DuckDB", "base de datos local"], ["6 archivos SQL", "CTE, ventanas, NTILE"], ["pytest", "reglas de negocio"], ["Gráficos", "recomendaciones"]],
+    decisions: ["Solo meses completos, para que el primer y el último mes no simulen una subida y una caída.", "Agregar antes de unir: los pedidos con dos reseñas no se cuentan dos veces.", "Un desempate en NTILE para que cada cliente caiga siempre en el mismo segmento."],
+    links: ["Código fuente"] }
+};
 
-  // Pipeline steps
-  var detail = document.getElementById('flow-detail');
-  var steps = document.querySelectorAll('.step');
-  steps.forEach(function (s) {
-    function show() {
-      steps.forEach(function (o) { o.classList.remove('on'); });
-      s.classList.add('on'); detail.textContent = s.dataset.text;
-    }
-    s.addEventListener('mouseenter', show); s.addEventListener('focus', show); s.addEventListener('click', show);
+const GUARDS_ES = [
+  ["E-commerce · calidad de datos", "Dos errores que se anulaban entre sí", "Un recuento mostraba solo 2 pedidos incoherentes.", "8 pedidos entregados sin fecha y 6 cancelados con fecha.", "Contar cada regla por separado y marcar las filas."],
+  ["E-commerce · ingesta", "Más reseñas de las que existían", "El archivo de reseñas cargaba 104.162 filas en lugar de 99.224.", "Los comentarios con saltos de línea se partían en varias filas.", "Lectura de CSV multilínea y control del número de filas."],
+  ["Grid Pulse · tests", "Un test que hacía bien en fallar", "Falló el test de rango de precios.", "Los precios regulados fueron negativos de verdad algunas horas desde septiembre de 2026.", "Comprobar la fuente, ajustar la regla y documentarlo."],
+  ["Grid Pulse · tests", "Apareció una fuente de energía nueva", "Falló el test que clasifica las tecnologías.", "El operador añadió dos tecnologías de generación a sus datos.", "Añadirlas a la clasificación; nada sin clasificar llegó a la página."],
+  ["Airflow · dependencias", "Sin memoria en la primera ejecución", "La tarea se cayó; Airflow la reintentó y avisó.", "Versiones distintas de DuckDB en dos entornos.", "Fijar las versiones y documentar la decisión."],
+  ["Streaming · zonas horarias", "Eventos del futuro", "Un control encontró eventos con una hora de adelanto.", "Se usaba la zona horaria local en lugar de UTC.", "UTC en todas partes, forzado en la sesión de la base de datos."],
+  ["Combustible · análisis", "Un efecto lunes que no era real", "Los lunes parecían 2,4 céntimos/L más caros.", "Los precios bajaron 17,7 céntimos/L en el periodo: era la tendencia.", "Comparar cada día con una media móvil centrada."],
+  ["Combustible · fiabilidad", "La fuente se cayó durante días", "La API del Ministerio devolvía error en todas las peticiones.", "Una caída en el origen, fuera del pipeline.", "Publicar con los días que ya estaban en bronze y dejar un aviso."],
+  ["Análisis SQL · determinismo", "Un segmento que cambiaba entre ejecuciones", "El mismo cliente caía en segmentos RFM distintos.", "NTILE sin desempate ordena al azar los valores iguales.", "Añadir un desempate y un test que lo ejecuta dos veces."]
+];
+
+const TOOLS_ES = {
+  "SQL": ["SQL", "Funciones de ventana, CTE, MERGE incremental, SCD tipo 2 con gaps and islands, deduplicación con QUALIFY, esquemas en estrella, cohortes y RFM."],
+  "Python": ["Python", "Extracción de APIs con reintentos, escrituras atómicas, un consumidor de streaming con checkpoints, pandas y gráficos, tests con pytest."],
+  "dbt": ["dbt", "Modelos staging, silver y gold, tests de datos, merge incremental, seeds, macros y frescura de las fuentes."],
+  "DuckDB": ["DuckDB", "Base de datos analítica local para desarrollo y para los proyectos más pequeños."],
+  "GitHub Actions": ["GitHub Actions", "CI en cada push de cada repositorio y despliegues en GitHub Pages."],
+  "Git and Linux": ["Git y Linux", "Commits pequeños y descriptivos; todo el desarrollo en Ubuntu (WSL2) y bash."],
+  "Azure Databricks": ["Azure Databricks", "Unity Catalog con catálogo, esquemas, ubicaciones externas y permisos; jobs serverless y un SQL warehouse. También definido en el módulo de Terraform de Spain Data Pipelines."],
+  "Azure Data Lake": ["Azure Data Lake", "Contenedores bronze y lakehouse, con acceso sin claves mediante una identidad administrada."],
+  "Azure Data Factory": ["Azure Data Factory", "Programación de un job de Databricks con una identidad administrada, con reintentos."],
+  "Terraform": ["Terraform", "Cada recurso de Azure y Databricks como código, del grupo de recursos al job; un módulo reutilizable por pipeline; un comando para crear o destruir."],
+  "Apache Airflow": ["Apache Airflow", "Planificación por assets, dynamic task mapping, reintentos, límites de tiempo, avisos de fallo y tests de los DAG."],
+  "Streaming": ["Streaming", "Server-Sent Events con Kafka por debajo: checkpoints para reanudar, micro-lotes, entrega al menos una vez con deduplicación y tiempo del evento."],
+  "Power BI": ["Power BI", "Dashboard sobre Databricks versionado como archivo de proyecto (PBIP). Nivel avanzado por mi experiencia en BI."]
+};
+
+const CAPS_ES = { "All": "Todos", "Cloud": "Nube", "Modelling": "Modelado", "Data quality": "Calidad de datos", "Analytics": "Análisis", "APIs": "APIs", "Orchestration": "Orquestación", "Streaming": "Streaming" };
+const UI = {"nav_work": ["Selected work", "Proyectos"], "nav_appr": ["Approach", "Cómo trabajo"], "nav_issues": ["Problems solved", "Problemas resueltos"], "nav_skills": ["Skills", "Habilidades"], "nav_code": ["Code", "Código"], "nav_contact": ["Contact", "Contacto"], "hero_h": ["I turn raw data into <em>decisions</em> a business can trust.", "Convierto datos en <em>decisiones</em> fiables para el negocio."], "hero_lead": ["I design and build data pipelines end to end, from ingestion to the model the business reads. Every number is tested, every design choice is documented, and every project starts from a business question.", "Diseño y construyo pipelines de datos de principio a fin: desde la ingesta hasta el modelo que usa el negocio. Cada cifra está comprobada con tests, cada decisión de diseño está documentada y cada proyecto empieza por una pregunta de negocio."], "hero_cta": ["See selected work", "Ver proyectos"], "p_status": ["Status", "Estado"], "p_status_v": ["<span class=\"dot\"></span>Open to work", "<span class=\"dot\"></span>Disponible para trabajar"], "p_loc": ["Location", "Ubicación"], "p_loc_v": ["Valencia, Spain · on-site, hybrid or remote", "Valencia, España · presencial, híbrido o remoto"], "p_roles": ["Roles", "Puestos"], "p_core": ["Core", "Herramientas"], "p_bg": ["Background", "Experiencia"], "p_bg_v": ["Business intelligence (advanced Power BI and Excel)", "Business intelligence (Power BI y Excel avanzado)"], "p_lang": ["Languages", "Idiomas"], "p_lang_v": ["Spanish (native) · English (technical)", "Español (nativo) · Inglés (técnico)"], "k1": ["projects on real, public data, each starting from a business question", "proyectos con datos reales y públicos, cada uno a partir de una pregunta de negocio"], "k2": ["orders modelled into a star schema on Azure Databricks", "pedidos modelados en un esquema en estrella en Azure Databricks"], "k3": ["architecture decisions documented with their trade-offs", "decisiones de arquitectura documentadas con sus pros y contras"], "k4": ["real data problems found, explained and fixed", "problemas reales en los datos encontrados, explicados y resueltos"], "st_eb": ["My story", "Mi historia"], "st_h": ["Why I chose data", "Por qué elegí los datos"], "st_p": ["From curiosity about data to complete data pipelines, in five chapters.", "De la curiosidad por los datos a construir pipelines completos, en cinco capítulos."], "nav_story": ["My story", "Mi historia"], "dm_eb": ["Try it", "Pruébalo"], "dm_h": ["Why does a total come out inflated?", "¿Por qué una suma sale inflada?"], "dm_p": ["Joining two tables with a different grain repeats rows, and the sum grows without anyone noticing. Press the buttons and watch the total.", "Unir dos tablas con distinta granularidad repite filas, y la suma crece sin que nadie se dé cuenta. Pulsa los botones y mira el total."], "ab_look": ["What I am looking for", "Qué busco"], "ab_l1": ["Data Engineer or Analytics Engineer roles", "Puestos de Data Engineer o Analytics Engineer"], "ab_l2": ["Valencia, hybrid or remote, anywhere in Spain", "Valencia, híbrido o remoto en toda España"], "ab_l3": ["A team where I can keep learning fast", "Un equipo donde seguir aprendiendo rápido"], "ab_bring": ["What I bring", "Qué aporto"], "ab_b1": ["Business view from BI: I start from the question", "Visión de negocio desde el BI: empiezo por la pregunta"], "ab_b2": ["Consistency: seven projects built and documented", "Constancia: siete proyectos construidos y documentados"], "ab_b3": ["Rigour: tests and checks before any result", "Rigor: tests y controles antes de dar un resultado"], "work_eb": ["Selected work", "Proyectos"], "work_h": ["Seven business cases", "Siete casos de negocio"], "work_p": ["Each case answers a question with data. Use the executive view for the question, result and recommendation; switch to the technical view for architecture and decisions.", "Cada caso responde a una pregunta con datos. La vista ejecutiva muestra la pregunta, el resultado y la recomendación; la vista técnica, la arquitectura y las decisiones."], "v_exec": ["Executive view", "Vista ejecutiva"], "v_tech": ["Technical view", "Vista técnica"], "j_eb": ["From raw data to a decision", "Del dato en bruto a la decisión"], "j_h": ["The path every dataset follows", "El camino que sigue cada dato"], "j_p": ["Select a step to see what happens there and which tools I use.", "Pulsa un paso para ver qué ocurre en él y qué herramientas uso."], "j_under": ["Underneath: orchestration (Azure Data Factory, Apache Airflow) decides when each step runs, and Terraform defines the cloud infrastructure as code.", "Por debajo: la orquestación (Azure Data Factory, Apache Airflow) decide cuándo se ejecuta cada paso, y Terraform define la infraestructura en la nube como código."], "appr_eb": ["Approach", "Cómo trabajo"], "appr_h": ["How I work", "Mi forma de trabajar"], "appr_p": ["The same four habits in every project.", "Los mismos cuatro hábitos en cada proyecto."], "h1t": ["Start from the question", "Empezar por la pregunta"], "h1p": ["Define what decision the data must support and what one row means before writing a model.", "Definir qué decisión debe apoyar el dato y qué representa cada fila antes de escribir un modelo."], "h2t": ["Know the data first", "Conocer el dato primero"], "h2p": ["Profile keys, grain, gaps and ranges. Most errors are found here, not in production.", "Revisar claves, granularidad, huecos y rangos. La mayoría de los errores se encuentran aquí, no en producción."], "h3t": ["Never hide a problem", "No esconder nunca un problema"], "h3p": ["Bad records are fixed or flagged and documented, never deleted silently. Tests stop wrong numbers before anyone sees them.", "Los registros erróneos se corrigen o se marcan y se documentan; nunca se borran en silencio. Los tests frenan las cifras incorrectas antes de que nadie las vea."], "h4t": ["Write down the why", "Dejar escrito el porqué"], "h4p": ["Every important choice has a decision record: options, trade-offs and cost, so the next person understands it.", "Cada decisión importante tiene su registro: opciones, pros y contras y coste, para que la siguiente persona la entienda."], "iss_eb": ["Problems solved", "Problemas resueltos"], "iss_h": ["What went wrong, and what I did", "Qué salió mal y qué hice"], "iss_p": ["Real issues from these projects. Finding them is part of the job.", "Problemas reales de estos proyectos. Encontrarlos es parte del trabajo."], "sk_eb": ["Skills", "Habilidades"], "sk_h": ["Where each skill was used", "Dónde he usado cada herramienta"], "sk_p": ["No self-rated stars: a filled dot means I used the tool in that project. Select a project name to open its case.", "Sin estrellas de autoevaluación: un punto relleno significa que usé la herramienta en ese proyecto. Pulsa el nombre de un proyecto para abrir su caso."], "code_eb": ["Code", "Código"], "code_h": ["Three patterns I rely on", "Tres patrones que uso a menudo"], "code_p": ["Short excerpts from the repositories.", "Fragmentos cortos de los repositorios."], "t_scd": ["SCD type 2", "SCD tipo 2"], "t_inc": ["Incremental merge", "Merge incremental"], "t_dedup": ["Deduplication", "Deduplicación"], "c0": ["<b>Fuel Price History.</b> Gaps and islands: lag() flags a price change, a running sum() numbers each price spell, lead() closes it.", "<b>Fuel Price History.</b> Gaps and islands: lag() detecta un cambio de precio, una sum() acumulada numera cada tramo de precio y lead() lo cierra."], "c1": ["<b>E-commerce Data Pipeline.</b> Only orders that changed since the last run are merged. Reviews are aggregated before the join so rows never multiply.", "<b>E-commerce Data Pipeline.</b> Solo se fusionan los pedidos que cambiaron desde la última ejecución. Las reseñas se agregan antes del join para que las filas no se multipliquen."], "c2": ["<b>Wiki Stream Pulse.</b> A repeated event after a restart is counted once; time windows use the moment of the event, not its arrival.", "<b>Wiki Stream Pulse.</b> Un evento repetido tras un reinicio se cuenta una sola vez; las ventanas de tiempo usan el momento del evento, no el de su llegada."], "repo": ["Repository", "Repositorio"], "copy": ["Copy", "Copiar"], "ct_eb": ["Contact", "Contacto"], "ct_h": ["Let's talk about your data.", "Hablemos de tus datos."], "ct_p": ["Open to Data Engineer and Analytics Engineer roles in Spain.", "Abierto a puestos de Data Engineer y Analytics Engineer en España."]};
+const DYN = {"q": ["Business question", "Pregunta de negocio"], "built": ["What I built", "Qué construí"], "res": ["Result", "Resultado"], "rec": ["Recommendation", "Recomendación"], "arch": ["Architecture", "Arquitectura"], "how": ["How it works", "Cómo funciona"], "dec": ["Key decisions", "Decisiones clave"], "prob": ["Problem", "Problema"], "cause": ["Cause", "Causa"], "fix": ["Fix", "Solución"], "skill": ["Skill", "Herramienta"], "projects": ["Projects", "Proyectos"], "used": ["used", "usada"], "notused": ["not used", "no usada"], "copied": ["Copied", "Copiado"], "prev": ["← Previous case", "← Caso anterior"], "next": ["Next case →", "Siguiente caso →"], "keyres": ["Key result", "Resultado clave"]};
+
+const EXEC = {
+  ecommerce: { cap: ["Cloud", "Modelling", "Data quality"],
+    q: "Do late deliveries hurt customer satisfaction, and by how much?",
+    built: "A cloud data platform on Azure for 100,000 real marketplace orders: raw files in a data lake, cleaned and modelled into a star schema in Databricks with dbt, and a Power BI dashboard on top.",
+    answer: "Late orders score <b>2.55</b> out of 5 on average; orders delivered on time score <b>4.28</b>.",
+    rec: "Delivery reliability is the main lever on customer reviews. Track late orders as a first-level KPI next to revenue." },
+  spain: { cap: ["Modelling", "Data quality", "Cloud"],
+    q: "Where does unemployment fall fastest in Spain, and how seasonal is tourism in each region?",
+    built: "A set of pipelines on official Spanish open data (SEPE and INE) that all share one design, so a new source only needs new extraction code and models.",
+    answer: "<b>Jaén</b> led the 12-month fall in registered unemployment (<b>−13.1%</b>). <b>Cantabria</b> concentrates <b>20.3%</b> of its yearly hotel stays in a single month.",
+    rec: "A shared design lowers the cost of every new data source and keeps quality checks identical across them." },
+  grid: { cap: ["APIs", "Analytics"],
+    q: "When is electricity cheapest in Spain, and why?",
+    built: "Incremental ingestion of hourly prices and generation from Red Eléctrica plus weather from Open-Meteo, modelled with dbt and published as a public page.",
+    answer: "Days with at least 60% renewables averaged <b>33.5 €/MWh</b>; days below 40% averaged <b>127.2 €/MWh</b>.",
+    rec: "Shift flexible consumption to high-renewable hours: in 2026 there were 941 free or negative-price hours." },
+  airflow: { cap: ["Orchestration", "Data quality"],
+    q: "How do you run a multi-source pipeline so that one failure never publishes wrong data?",
+    built: "Orchestration in Apache Airflow: one task per source running in parallel, retries, time limits and alerts, and data tests as a gate before anything is published.",
+    answer: "A real failure was <b>caught, retried and diagnosed</b> (an unpinned dependency); <b>no incorrect data was published</b>.",
+    rec: "Pin versions and put tests between transformation and publication: reliability comes from the design, not from luck." },
+  stream: { cap: ["Streaming", "APIs"],
+    q: "Can a live feed of events be processed without losing or double-counting any of them?",
+    built: "A consumer of the live stream of Wikipedia edits that saves its position after each batch, resumes after a stop and removes repeated events.",
+    answer: "Stopped and restarted with <b>0 events lost</b>; median delay from edit to arrival <b>1.2 seconds</b>.",
+    rec: "Save progress after each batch and deduplicate by event ID: nothing lost and nothing counted twice." },
+  fuel: { cap: ["Modelling", "APIs", "Analytics"],
+    q: "What really drives the price you pay for fuel: the brand or the day of the week?",
+    built: "A daily history of prices at ~11,500 Spanish petrol stations, keeping every price change with its start and end date and checking that totals reconcile every day.",
+    answer: "The brand changes the diesel price about <b>16 times more</b> than the day of the week.",
+    rec: "For drivers and fleets, choosing the station matters far more than choosing the day." },
+  "olist-sql": { cap: ["Analytics", "Data quality"],
+    q: "Where should a marketplace act first to grow revenue and protect its reviews?",
+    built: "Six business analyses in SQL on 100,000 orders (growth, retention, customer value, category concentration, delivery delays, logistics by region), with tests that check the numbers add up.",
+    answer: "<b>14,010</b> high-value customers at risk represent <b>29%</b> of revenue. Bad reviews rise from <b>9%</b> to <b>80%</b> when an order is 8+ days late.",
+    rec: "Start with a win-back campaign for high-value customers and protect delivery times: both move revenue directly." }
+};
+const CAPS = ["All", "Cloud", "Modelling", "Data quality", "Analytics", "APIs", "Orchestration", "Streaming"];
+
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const byId = id => PROJECTS.find(p => p.id === id);
+
+function spainSvg() {
+  const steps = LANG === "es" ? ["extracción", "bruto", "limpio", "modelo", "tests"] : ["extract", "raw", "clean", "model", "tests"];
+  const rows = [["unemployment", "SEPE", 5], ["hotel_occupancy", "INE", 5], ["housing_sales", "INE", 1]];
+  let s = `<svg viewBox="0 0 420 230" role="img" aria-label="Three pipelines sharing the same five steps" style="background:#fbf8f2"><style>text{font:11px Inter,sans-serif;fill:#7a7266}</style>`;
+  steps.forEach((t, k) => s += `<text x="${150 + k * 55}" y="26" text-anchor="middle">${t}</text>`);
+  rows.forEach(([n, src, done], r) => {
+    const y = 60 + r * 60;
+    s += `<text x="12" y="${y + 2}" style="fill:#161513;font-weight:600">${n}</text><text x="12" y="${y + 18}">${src}</text>`;
+    steps.forEach((t, k) => { const x = 150 + k * 55, on = k < done; s += `<circle cx="${x}" cy="${y + 6}" r="11" fill="${on ? "#161513" : "none"}" stroke="${on ? "#161513" : "#d3c7b4"}"/>`; if (k) s += `<line x1="${x - 44}" y1="${y + 6}" x2="${x - 11}" y2="${y + 6}" stroke="${on ? "#161513" : "#d3c7b4"}"/>`; });
+  });
+  return s + `<text x="210" y="222" text-anchor="middle">${LANG === "es" ? "los mismos pasos y los mismos controles en cada fuente" : "same steps and the same checks for every source"}</text></svg>`;
+}
+
+/* language */
+let LANG = (new URLSearchParams(location.search).get("lang") || localStorage.getItem("lang") || "es") === "en" ? "en" : "es";
+const T = k => DYN[k][LANG === "es" ? 1 : 0];
+const P = id => { const p = byId(id); return LANG === "es" ? Object.assign({}, p, PROJECTS_ES[id], { links: p.links.map(([t, u], i) => [PROJECTS_ES[id].links[i] || t, u]) }) : p; };
+const E = id => LANG === "es" ? Object.assign({}, EXEC[id], EXEC_ES[id]) : EXEC[id];
+const capLabel = c => LANG === "es" ? CAPS_ES[c] : c;
+
+/* list + case */
+const list = $("#list"), box = $("#case");
+let current = "ecommerce", capFilter = "All";
+function renderList() {
+  list.innerHTML = "";
+  PROJECTS.forEach(p => {
+    const b = document.createElement("button");
+    b.className = "item"; b.dataset.id = p.id;
+    b.innerHTML = `<span class="no">${p.n}</span><span class="t">${p.title}</span><span class="q">${E(p.id).q}</span>`;
+    b.onclick = () => openCase(p.id, matchMedia("(max-width: 920px)").matches);
+    b.classList.toggle("dim", capFilter !== "All" && !EXEC[p.id].cap.includes(capFilter));
+    list.appendChild(b);
+  });
+}
+function openCase(id, scroll) {
+  current = id; const p = P(id), e = E(id);
+  [...list.children].forEach(c => c.classList.toggle("on", c.dataset.id === id));
+  const shot = p.img ? `<img src="${p.img}" alt="${p.imgAlt}" loading="lazy" data-zoom>` : spainSvg();
+  box.innerHTML = `<div class="fade">
+    <div class="top"><div class="meta">${p.n} · ${p.lab}</div><h3>${p.title}</h3><div class="stack">${p.stack}</div></div>
+    <div class="exec-grid"><div><h4>${T("q")}</h4><p>${e.q}</p></div><div><h4>${T("built")}</h4><p>${e.built}</p></div></div>
+    <div class="answer"><h4 style="margin:0 0 8px;font:600 12px Inter;letter-spacing:.12em;text-transform:uppercase;color:#7a7266">${T("res")}</h4><p>${e.answer}</p></div>
+    <div class="exec-grid exec-only" style="margin-top:0;border-top:0"><div style="grid-column:1/-1"><h4>${T("rec")}</h4><p>${e.rec}</p></div></div>
+    <div class="nums">${p.stats.map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join("")}</div>
+    <div class="shot">${shot}</div>
+    <div class="tech tech-only"><h4>${T("arch")}</h4><div class="flow">${p.flow.map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join("")}</div></div>
+    <div class="tech tech-only"><h4>${T("how")}</h4><p style="margin:6px 0 0;color:#3b3833">${p.text} ${p.extra}</p></div>
+    <div class="tech tech-only"><h4>${T("dec")}</h4><ul>${p.decisions.map(d => `<li>${d}</li>`).join("")}</ul></div>
+    <div class="links">${p.links.map(([t, u], i) => `<a class="btn${i === 0 ? " dark" : ""}" href="${u}">${t} ↗</a>`).join("")}</div>
+  </div>`;
+  if (scroll) box.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+box.addEventListener("click", ev => { const im = ev.target.closest("[data-zoom]"); if (im) { $("#lightbox-img").src = im.src; $("#lightbox-img").alt = im.alt; $("#lightbox").classList.add("on"); } });
+$("#lightbox").onclick = () => $("#lightbox").classList.remove("on");
+addEventListener("keydown", ev => { if (ev.key === "Escape") $("#lightbox").classList.remove("on"); });
+
+document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => {
+  document.querySelectorAll("[data-view]").forEach(x => x.classList.toggle("on", x === b));
+  document.body.classList.toggle("is-exec", b.dataset.view === "exec");
+  document.body.classList.toggle("is-tech", b.dataset.view === "tech");
+});
+function renderFilters() {
+  const f = $("#filters"); f.innerHTML = "";
+  CAPS.forEach(c => {
+    const b = document.createElement("button"); b.className = "chip" + (c === capFilter ? " on" : ""); b.textContent = capLabel(c);
+    b.onclick = () => {
+      capFilter = c;
+      [...f.children].forEach(x => x.classList.toggle("on", x === b));
+      let first = null;
+      [...list.children].forEach(it => { const ok = c === "All" || EXEC[it.dataset.id].cap.includes(c); it.classList.toggle("dim", !ok); if (ok && !first) first = it.dataset.id; });
+      if (first && c !== "All" && !EXEC[current].cap.includes(c)) openCase(first, false);
+    };
+    f.appendChild(b);
+  });
+}
+
+/* issues */
+function renderIssues() {
+  const src = LANG === "es" ? GUARDS_ES : GUARDS;
+  $("#issue-list").innerHTML = src.map(([tag, h, p, c, f]) => `<div class="issue"><button aria-expanded="false"><span><span class="tg">${tag}</span><span class="h">${h}</span></span><span class="pl" aria-hidden="true">+</span></button>
+    <div class="body"><div><h4>${T("prob")}</h4><p>${p}</p></div><div><h4>${T("cause")}</h4><p>${c}</p></div><div><h4>${T("fix")}</h4><p>${f}</p></div></div></div>`).join("");
+  document.querySelectorAll(".issue button").forEach((b, i) => { b.onclick = () => { const it = b.parentElement; it.classList.toggle("open"); b.setAttribute("aria-expanded", it.classList.contains("open")); }; if (i === 0) b.click(); });
+}
+
+/* skills matrix */
+const SHORT = { ecommerce: "E-commerce", spain: "Spain Data", grid: "Grid Pulse", airflow: "Airflow", stream: "Streaming", fuel: "Fuel Prices", "olist-sql": "SQL Analytics" };
+function renderMatrix() {
+  let h = `<thead><tr><th scope="col">${T("skill")}</th>${PROJECTS.map(p => `<th scope="col"><button data-go="${p.id}">${SHORT[p.id]}</button></th>`).join("")}<th scope="col">${T("projects")}</th></tr></thead><tbody>`;
+  TOOLS.forEach(([n, k, d, ps]) => {
+    const [name, desc] = LANG === "es" ? TOOLS_ES[n] : [n, d];
+    h += `<tr><td><b>${name}</b><span class="desc">${desc}</span></td>${PROJECTS.map(p => `<td class="${ps.includes(p.id) ? "yes" : "no"}" aria-label="${ps.includes(p.id) ? T("used") : T("notused")}"></td>`).join("")}<td class="cnt">${k}/7</td></tr>`;
+  });
+  $("#matrix").innerHTML = h + "</tbody>";
+}
+$("#matrix").addEventListener("click", ev => { const g = ev.target.closest("[data-go]"); if (g) { openCase(g.dataset.go, false); $("#work").scrollIntoView({ behavior: "smooth" }); } });
+
+function applyLang() {
+  document.documentElement.lang = LANG;
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.innerHTML = UI[el.dataset.i18n][LANG === "es" ? 1 : 0]; });
+  document.querySelectorAll("[data-lang]").forEach(b => b.classList.toggle("on", b.dataset.lang === LANG));
+  document.title = LANG === "es" ? "Jonathan Torres Rosas | Ingeniero de datos" : "Jonathan Torres Rosas | Data Engineer";
+  renderList(); renderFilters(); openCase(current, false); renderIssues(); renderMatrix();
+}
+document.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => { LANG = b.dataset.lang; localStorage.setItem("lang", LANG); applyLang(); });
+applyLang();
+
+/* charts per case (verified figures only) */
+const CHARTS = {
+  ecommerce: { type: "bars", max: 5, fmt: v => v.toFixed(2), rows: [["On time", "A tiempo", 4.28], ["Late", "Con retraso", 2.55, 1]], note: ["Average review score, out of 5", "Nota media de las reseñas, sobre 5"] },
+  spain: { type: "bars", max: 25, fmt: v => v.toFixed(1) + " %", rows: [["Cantabria, peak month", "Cantabria, mes punta", 20.3, 1], ["If spread evenly", "Si se repartiera igual", 8.3]], note: ["Share of a year's hotel stays in a single month", "Parte de las pernoctaciones del año en un solo mes"] },
+  grid: { type: "bars", max: 140, fmt: v => v.toFixed(1) + " €", rows: [["≥ 60 % renewables", "≥ 60 % renovables", 33.5], ["< 40 % renewables", "< 40 % renovables", 127.2, 1]], note: ["Average price, €/MWh", "Precio medio, €/MWh"] },
+  airflow: { type: "steps", steps: [["Run starts", "Empieza la ejecución"], ["Task fails: out of memory", "Falla una tarea: sin memoria", "bad"], ["Retried and alerted", "Reintento y aviso"], ["Nothing published", "No se publica nada"], ["Cause: unpinned dependency", "Causa: dependencia sin fijar"], ["Version pinned: green run", "Versión fijada: ejecución correcta", "ok"]] },
+  stream: { type: "steps", steps: [["Consumer running", "Consumidor en marcha"], ["Stopped", "Parada", "bad"], ["Resumes from checkpoint", "Reanuda desde el checkpoint"], ["Duplicates removed", "Duplicados eliminados"], ["0 events lost", "0 eventos perdidos", "ok"]] },
+  fuel: { type: "bars", max: 16, fmt: v => v === 1 ? "1×" : v + "×", rows: [["Brand", "Marca", 16, 1], ["Day of the week", "Día de la semana", 1]], note: ["Relative effect on the diesel price", "Efecto relativo sobre el precio del diésel"] },
+  "olist-sql": { type: "bars", max: 100, fmt: v => v + " %", rows: [["Early", "Antes de tiempo", 9], ["1–7 days late", "1-7 días tarde", 49], ["8+ days late", "8 o más días tarde", 80, 1]], note: ["Share of bad reviews (1–2 stars)", "Porcentaje de malas reseñas (1-2 estrellas)"] }
+};
+const L = pair => pair[LANG === "es" ? 1 : 0];
+const fmtNum = s => LANG === "es" ? s.replace(".", ",") : s;
+function chartHTML(id) {
+  const c = CHARTS[id]; if (!c) return "";
+  if (c.type === "steps") return `<div class="chart"><h4>${T("keyres")}</h4><div class="steps">${c.steps.map((s, i) => `${i ? "<em>→</em>" : ""}<span class="${s[2] || ""}" style="transition-delay:${i * .18}s">${L(s)}</span>`).join("")}</div></div>`;
+  return `<div class="chart"><h4>${T("keyres")}</h4>${c.rows.map(r => `<div class="bar-row"><span>${L(r)}</span><div class="bar"><i class="${r[3] ? "hl" : ""}" data-w="${(r[2] / c.max * 100).toFixed(1)}"></i></div><b>${fmtNum(c.fmt(r[2]))}</b></div>`).join("")}<div class="note">${L(c.note)}</div></div>`;
+}
+const _openCase = openCase;
+openCase = function (id, scroll) {
+  _openCase(id, scroll);
+  const ans = box.querySelector(".answer");
+  ans.insertAdjacentHTML("afterend", chartHTML(id));
+  const ids = PROJECTS.map(p => p.id), i = ids.indexOf(id);
+  box.querySelector(".fade").insertAdjacentHTML("beforeend", `<div class="case-nav"><button data-nav="${ids[(i + ids.length - 1) % ids.length]}">${T("prev")}</button><button data-nav="${ids[(i + 1) % ids.length]}">${T("next")}</button></div>`);
+  requestAnimationFrame(() => setTimeout(() => {
+    box.querySelectorAll(".bar i").forEach(b => b.style.width = b.dataset.w + "%");
+    box.querySelectorAll(".steps").forEach(s => s.classList.add("go"));
+  }, 120));
+};
+box.addEventListener("click", ev => { const n = ev.target.closest("[data-nav]"); if (n) { openCase(n.dataset.nav, false); } });
+box.addEventListener("mousemove", ev => { const s = ev.target.closest(".shot"); if (!s) return; const r = s.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width - .5, y = (ev.clientY - r.top) / r.height - .5; const im = s.firstElementChild; im.style.transform = `rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`; });
+box.addEventListener("mouseleave", () => box.querySelectorAll(".shot > *").forEach(im => im.style.transform = ""), true);
+addEventListener("keydown", ev => {
+  if (ev.target.closest?.("input, textarea")) return;
+  const r = $("#work").getBoundingClientRect(); if (r.top > innerHeight * .5 || r.bottom < innerHeight * .3) return;
+  const ids = PROJECTS.map(p => p.id), i = ids.indexOf(current);
+  if (ev.key === "ArrowRight") openCase(ids[(i + 1) % ids.length], false);
+  if (ev.key === "ArrowLeft") openCase(ids[(i + ids.length - 1) % ids.length], false);
+});
+
+/* journey */
+const JOURNEY = [
+  { n: "01", t: ["Ingest", "Ingesta"], s: ["APIs, files, streams", "APIs, archivos, flujos"], d: ["I extract only what is new from APIs, files and live streams, with retries. Running it twice never duplicates data.", "Extraigo solo lo nuevo de APIs, archivos y flujos en directo, con reintentos. Ejecutarlo dos veces nunca duplica datos."], tools: ["Python", "REST APIs", "Streaming"] },
+  { n: "02", t: ["Bronze", "Bronze"], s: ["exact copy", "copia exacta"], d: ["I keep an exact copy of the source, one file per period, so any day can be rebuilt later.", "Guardo una copia exacta del origen, un archivo por periodo, para poder reconstruir cualquier día."], tools: ["Azure Data Lake", "Parquet / JSON / CSV"] },
+  { n: "03", t: ["Silver", "Silver"], s: ["clean and flagged", "limpio y marcado"], d: ["I clean, type and validate. Problems are flagged and documented, never deleted silently.", "Limpio, tipifico y valido. Los problemas se marcan y se documentan; nunca se borran en silencio."], tools: ["dbt", "SQL", "Databricks"] },
+  { n: "04", t: ["Gold", "Gold"], s: ["star schema", "esquema en estrella"], d: ["I model facts and dimensions with the grain declared first, so totals never inflate after a join.", "Modelo hechos y dimensiones con la granularidad declarada primero, para que los totales no se inflen al unir tablas."], tools: ["dbt", "Star schema", "SCD type 2"] },
+  { n: "05", t: ["Decision", "Decisión"], s: ["dashboards and answers", "dashboards y respuestas"], d: ["Tests decide whether data is published; then it reaches dashboards, pages and recommendations.", "Los tests deciden si el dato se publica; después llega a dashboards, páginas y recomendaciones."], tools: ["Power BI", "dbt tests", "CI"] }
+];
+let jcur = 0;
+function renderJourney() {
+  const tr = $("#track");
+  tr.querySelectorAll(".node").forEach(n => n.remove());
+  JOURNEY.forEach((j, i) => {
+    const b = document.createElement("button"); b.className = "node" + (i === jcur ? " on" : "");
+    b.innerHTML = `<div class="c">${j.n}</div><div><b>${L(j.t)}</b><span>${L(j.s)}</span></div>`;
+    b.onmouseenter = b.onclick = () => showJ(i);
+    tr.appendChild(b);
+  });
+  showJ(jcur);
+}
+function showJ(i) {
+  jcur = i; const j = JOURNEY[i];
+  $("#track").querySelectorAll(".node").forEach((n, k) => n.classList.toggle("on", k === i));
+  $("#jdetail").innerHTML = `<div class="fade"><h3>${j.n} · ${L(j.t)}</h3><p>${L(j.d)}</p></div><div class="fade"><h4 style="margin:0 0 8px;font:600 12px Inter;letter-spacing:.12em;text-transform:uppercase;color:#7a7266">${LANG === "es" ? "Herramientas" : "Tools"}</h4><div class="chips">${j.tools.map(x => `<span class="chip">${x}</span>`).join("")}</div></div>`;
+}
+
+/* counters, reveal, progress, spotlight, back to top */
+function setCounts(animate) {
+  document.querySelectorAll("[data-count]").forEach(el => {
+    const end = +el.dataset.count, f = v => v.toLocaleString(LANG === "es" ? "es-ES" : "en-US").replace(/ /g, ".");
+    const fmt = v => (LANG === "es" && v >= 1000) ? String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ".") : f(v);
+    if (!animate || matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = fmt(end); return; }
+    const t0 = performance.now();
+    (function step(t) { const k = Math.min(1, (t - t0) / 1600); el.textContent = fmt(Math.round(end * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); })(t0);
+  });
+}
+(() => {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; e.target.classList.add("in"); io.unobserve(e.target);
+    if (e.target.classList.contains("kpi") && !window._counted) { window._counted = 1; setCounts(true); }
+  }), { threshold: .15 });
+  document.querySelectorAll(".rv").forEach(el => io.observe(el));
+  const tio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { $("#track").classList.add("in"); tio.disconnect(); } }), { threshold: .4 });
+  tio.observe($("#track"));
+  const hero = $(".hero");
+  hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(); hero.style.setProperty("--mx", (e.clientX - r.left) + "px"); hero.style.setProperty("--my", (e.clientY - r.top) + "px"); });
+  addEventListener("scroll", () => {
+    const h = document.documentElement, p = h.scrollTop / (h.scrollHeight - h.clientHeight);
+    $("#progress").style.width = (p * 100) + "%";
+    $("#totop").classList.toggle("on", h.scrollTop > 900);
+  }, { passive: true });
+  $("#totop").onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+})();
+
+/* ---------- story ---------- */
+const STORY = [
+  { tag: ["Curiosity", "La curiosidad"], t: ["Where it all started", "Donde todo empezó"],
+    d: ["Every purchase, trip and click leaves a trace. It always caught my attention: behind any business there are thousands of scattered data points, and few people who know how to turn them into something useful.",
+        "Cada compra, cada trayecto y cada clic dejan un rastro. Siempre me llamó la atención: detrás de cualquier negocio hay miles de datos sueltos, y pocas personas que sepan convertirlos en algo útil."],
+    cap: ["Scattered data, no order", "Datos sueltos, sin orden"] },
+  { tag: ["Excel and Power BI", "Excel y Power BI"], t: ["The spark", "La chispa"],
+    d: ["With advanced Excel and Power BI I found what hooked me: when data is well organised, a hard question gets answered in seconds and someone makes a better decision.",
+        "Con Excel avanzado y Power BI descubrí lo que me enganchó: con los datos bien ordenados, una pregunta difícil se responde en segundos y alguien toma una decisión mejor."],
+    cap: ["Organised data, quick answers", "Datos ordenados, respuestas rápidas"] },
+  { tag: ["What is behind it?", "¿Qué hay detrás?"], t: ["The question that changed everything", "La pregunta que lo cambió todo"],
+    d: ["A dashboard is only as good as the data behind it. I wanted to know where that data comes from, how it is cleaned and how it is modelled. That is how I found data engineering: building the path every number travels.",
+        "Un dashboard solo es tan bueno como los datos que lo alimentan. Quise saber de dónde vienen, cómo se limpian y cómo se modelan. Así encontré la ingeniería de datos: construir el camino por el que viaja cada cifra."],
+    cap: ["Bronze → Silver → Gold", "Bronze → Silver → Gold"] },
+  { tag: ["Seven projects", "Siete proyectos"], t: ["Learning by building", "Aprender construyendo"],
+    d: ["I learned SQL, Python and the cloud on real, public data: 100,000 marketplace orders, unemployment in Spain, electricity and fuel prices. Each project has tests, documented decisions and a business question behind it.",
+        "Aprendí SQL, Python y la nube con datos reales y públicos: 100.000 pedidos de un marketplace, el paro en España, el precio de la luz y del combustible. Cada proyecto tiene tests, decisiones documentadas y una pregunta de negocio detrás."],
+    cap: ["7 projects on real data", "7 proyectos con datos reales"] },
+  { tag: ["Now", "Ahora"], t: ["What comes next", "Lo que viene"],
+    d: ["I am looking for a data team where I can contribute from day one: rigour with every number, a business view and a real drive to keep growing. Data grows every year; I want to be where it is made reliable.",
+        "Busco un equipo de datos donde aportar desde el primer día: rigor con cada cifra, visión de negocio y muchas ganas de seguir creciendo. Los datos crecen cada año; quiero estar donde se hacen fiables."],
+    cap: ["Next step: your team", "Siguiente paso: tu equipo"] },
+];
+let scur = 0;
+function renderStory() {
+  $("#storySteps").innerHTML = STORY.map((c, i) => `<div class="step${i === scur ? " on" : ""}" data-i="${i}"><div class="card"><span class="num">${String(i + 1).padStart(2, "0")} / 05</span><br><br><span class="tag">${L(c.tag)}</span><h3>${L(c.t)}</h3><p>${L(c.d)}</p></div></div>`).join("");
+  $("#visDots").innerHTML = STORY.map((c, i) => `<button aria-label="${i + 1}" class="${i === scur ? "on" : ""}" data-i="${i}"></button>`).join("");
+  $("#visDots").querySelectorAll("button").forEach(b => b.onclick = () => document.querySelector(`.step[data-i="${b.dataset.i}"]`).scrollIntoView({ behavior: "smooth", block: "center" }));
+  if (window._sio) document.querySelectorAll(".step").forEach(el => window._sio.observe(el));
+  setChapter(scur, true);
+}
+function setChapter(i, force) {
+  if (i === scur && !force) return; scur = i;
+  document.querySelectorAll(".step").forEach(el => el.classList.toggle("on", +el.dataset.i === i));
+  document.querySelectorAll("#visDots button").forEach((b, k) => b.classList.toggle("on", k === i));
+  $("#visChap").textContent = (LANG === "es" ? "Capítulo " : "Chapter ") + (i + 1);
+  const cap = $("#visCap"); cap.style.opacity = 0;
+  setTimeout(() => { cap.textContent = L(STORY[i].cap); cap.style.opacity = 1; }, force ? 0 : 250);
+  if (window.storyFx) storyFx.go(i);
+}
+window._sio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setChapter(+e.target.dataset.i); }), { rootMargin: "-45% 0px -45% 0px" });
+
+window.storyFx = (() => {
+  const cv = $("#storyCanvas"), cx = cv.getContext("2d"), N = 168;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const INK = [22, 21, 19], OAK = [138, 106, 69], BRZ = [167, 120, 74], SLV = [150, 146, 138], GLD = [184, 148, 63], OK = [61, 107, 79], RED = [176, 92, 60];
+  let W = 0, H = 0, dpr = 1, shape = 0, labels = [], la = 0, run = false;
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const P = Array.from({ length: N }, (_, i) => ({ x: rnd(), y: rnd(), tx: 0, ty: 0, c: INK.slice(), tc: INK, r: 3, ph: rnd() * 6.28 }));
+  const R = [...Array(N)].map(() => [rnd(), rnd()]);
+  function layout(k) {
+    const pad = 34, w = W - pad * 2, h = H - pad * 2 - 40, top = pad + 22; labels = [];
+    P.forEach((p, i) => { p.tc = INK; p.r = 3; });
+    if (k === 0) P.forEach((p, i) => { p.tx = pad + R[i][0] * w; p.ty = top + R[i][1] * h; p.tc = i % 13 === 0 ? RED : (i % 3 ? INK : SLV); p.r = i % 13 === 0 ? 4 : 2.6 + (i % 4) * .4; });
+    if (k === 1) { const hs = [.35, .55, .45, .75, .62, .92], bw = w / 6, per = Math.floor(N / 6);
+      P.forEach((p, i) => { const b = Math.min(5, Math.floor(i / per)), j = i - b * per, cols = 4, row = Math.floor(j / cols), col = j % cols;
+        const maxRows = Math.ceil(per / cols), bh = hs[b] * h, st = bh / maxRows;
+        p.tx = pad + b * bw + bw * .22 + col * (bw * .56 / (cols - 1)); p.ty = top + h - row * st; p.tc = b === 5 ? OAK : INK; }); }
+    if (k === 2) { const cols = [BRZ, SLV, GLD], names = ["Bronze", "Silver", "Gold"], per = N / 3;
+      P.forEach((p, i) => { const g = Math.min(2, Math.floor(i / per)), j = i - Math.floor(g * per), cx0 = pad + w * (g + .5) / 3;
+        const tidy = g / 2, a = R[i][0] * 6.28, rr = (1 - tidy) * Math.min(w / 7, h / 3) * Math.sqrt(R[i][1]);
+        const gx = (j % 7 - 3) * 11, gy = (Math.floor(j / 7) - 4) * 11;
+        p.tx = cx0 + (1 - tidy) * Math.cos(a) * rr + tidy * gx; p.ty = top + h * .45 + (1 - tidy) * Math.sin(a) * rr + tidy * gy; p.tc = cols[g]; });
+      labels = names.map((n, g) => [n, pad + w * (g + .5) / 3, top + h * .45 + Math.min(w / 7, h / 3) + 34]); }
+    if (k === 3) { const C = [[0, 0], [1, 0], [2, 0], [3, 0], [.5, 1], [1.5, 1], [2.5, 1]], per = N / 7, rad = Math.min(w / 10, h / 5.2);
+      P.forEach((p, i) => { const g = Math.min(6, Math.floor(i / per)), a = R[i][0] * 6.28, rr = rad * Math.sqrt(R[i][1]);
+        const ccx = pad + w * (C[g][0] + .5) / 4, ccy = top + h * (C[g][1] * .5 + .25);
+        p.tx = ccx + Math.cos(a) * rr; p.ty = ccy + Math.sin(a) * rr; p.tc = g === 0 ? OAK : INK; });
+      labels = C.map((c, g) => ["0" + (g + 1), pad + w * (c[0] + .5) / 4, top + h * (c[1] * .5 + .25) + Math.min(w / 10, h / 5.2) + 20]); }
+    if (k === 4) P.forEach((p, i) => { const t = i / (N - 1), band = (R[i][1] - .5) * 16 * (1 - t);
+      p.tx = pad + t * w; p.ty = top + h - (Math.pow(t, 1.7) * h * .86) - 12 + band; p.tc = t > .82 ? OK : INK; p.r = 2.4 + t * 1.6; });
+  }
+  function resize() { const b = cv.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1); W = b.width; H = b.height; cv.width = W * dpr; cv.height = H * dpr; layout(shape);
+    if (!run) { P.forEach(p => { p.x = p.tx; p.y = p.ty; p.c = p.tc.slice(); }); draw(0); } }
+  function draw(t) {
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H);
+    if (shape === 4) { cx.strokeStyle = "rgba(61,107,79,.35)"; cx.lineWidth = 1.5; cx.beginPath(); P.forEach((p, i) => i ? cx.lineTo(p.x, p.y) : cx.moveTo(p.x, p.y)); cx.stroke(); }
+    if (shape === 2) { cx.strokeStyle = "rgba(138,106,69,.35)"; cx.setLineDash([4, 6]); cx.beginPath(); const y = H * .47; cx.moveTo(W * .3, y); cx.lineTo(W * .37, y); cx.moveTo(W * .63, y); cx.lineTo(W * .7, y); cx.stroke(); cx.setLineDash([]); }
+    P.forEach(p => { const wob = reduce ? 0 : Math.sin(t / 900 + p.ph) * 1.2; cx.fillStyle = `rgb(${p.c.map(Math.round)})`; cx.beginPath(); cx.arc(p.x + wob, p.y + Math.cos(t / 1100 + p.ph) * 1.2 * !reduce, p.r, 0, 6.29); cx.fill(); });
+    cx.globalAlpha = la; cx.fillStyle = "#7a7266"; cx.font = "500 13px Inter, sans-serif"; cx.textAlign = "center";
+    labels.forEach(l => cx.fillText(l[0], l[1], l[2])); cx.globalAlpha = 1;
+  }
+  function tick(t) {
+    let moving = 0;
+    P.forEach(p => { const dx = p.tx - p.x, dy = p.ty - p.y; p.x += dx * .075; p.y += dy * .075; if (Math.abs(dx) + Math.abs(dy) > .5) moving = 1;
+      for (let k = 0; k < 3; k++) p.c[k] += (p.tc[k] - p.c[k]) * .08; });
+    la += ((moving ? 0 : 1) - la) * .1; draw(t);
+    if (run) requestAnimationFrame(tick);
+  }
+  new IntersectionObserver(es => es.forEach(e => { const was = run; run = e.isIntersecting && !reduce; if (run && !was) requestAnimationFrame(tick); }), { threshold: 0 }).observe(cv);
+  addEventListener("resize", resize);
+  setTimeout(resize, 0);
+  return { go(k) { shape = k; la = 0; layout(k); if (reduce || !run) { P.forEach(p => { p.x = p.tx; p.y = p.ty; p.c = p.tc.slice(); }); la = 1; draw(0); } } };
+})();
+
+/* ---------- ticker ---------- */
+function renderTicker() {
+  const tools = ["SQL", "Python", "dbt", "Azure Data Lake", "Databricks", "Delta Lake", "Data Factory", "Terraform", "Airflow", "DuckDB", "GitHub Actions", "Power BI"];
+  const nums = LANG === "es"
+    ? [["100.000", "pedidos modelados"], ["756.372", "filas de paro registrado"], ["8.135", "municipios"], ["33.816", "precios horarios de la luz"], ["39", "tests de datos en dbt"], ["617.472 R$", "de error detectado"]]
+    : [["100,000", "orders modelled"], ["756,372", "rows of registered unemployment"], ["8,135", "municipalities"], ["33,816", "hourly electricity prices"], ["39", "data tests in dbt"], ["R$617,472", "error caught"]];
+  const items = []; tools.forEach((t, i) => { items.push(`<span>${t}</span>`); if (i % 2 === 1) { const n = nums[(i >> 1) % nums.length]; items.push(`<span class="num">${n[0]} <em>${n[1]}</em></span>`); } });
+  $("#tickerRow").innerHTML = items.join("") + items.join("");
+}
+/* ---------- KPI mini charts ---------- */
+const ORDERS_M = [800,1780,2682,2404,3700,3245,4026,4331,4285,4631,7544,5673,7269,6728,7211,6939,6873,6167,6292,6512];
+function renderKV() {
+  document.querySelectorAll("[data-kv]").forEach(el => {
+    const k = el.dataset.kv;
+    if (k === "squares") el.innerHTML = Array.from({ length: 7 }, (_, i) => `<i class="${i === 0 ? "o" : ""}" style="transition-delay:${.3 + i * .12}s"></i>`).join("");
+    if (k === "dots") el.innerHTML = Array.from({ length: 28 }, (_, i) => `<i style="transition-delay:${.2 + i * .04}s"></i>`).join("");
+    if (k === "bars") el.innerHTML = Array.from({ length: 9 }, (_, i) => `<i class="g" style="transition-delay:${.3 + i * .1}s"></i>`).join("");
+    if (k === "spark") { const W = 220, H = 34, mx = Math.max(...ORDERS_M), n = ORDERS_M.length;
+      const pts = ORDERS_M.map((v, i) => [i * W / (n - 1), H - 2 - v / mx * (H - 4)]);
+      const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+      const pk = ORDERS_M.indexOf(mx);
+      el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="kg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6a45" stop-opacity=".25"/><stop offset="1" stop-color="#8a6a45" stop-opacity="0"/></linearGradient></defs><path class="a" d="${d} L${W} ${H} L0 ${H} Z"/><path class="l" d="${d}"/><circle cx="${pts[pk][0]}" cy="${pts[pk][1]}" r="3"/></svg>`; }
+  });
+  const cap = document.querySelector("[data-kv-cap]");
+  if (cap) cap.textContent = LANG === "es" ? "pedidos/mes 2017-18 · pico: Black Friday" : "orders/month 2017-18 · peak: Black Friday";
+}
+
+/* ---------- join demo ---------- */
+const DEMO = { orders: [["A", 100], ["B", 50], ["C", 80]], pays: [["A", 1], ["B", 2], ["C", 3]] };
+let dmode = 0, dshown = 230;
+function renderDemo() {
+  const es = LANG === "es";
+  const B = es ? ["1 · Unir y sumar", "2 · Agregar antes de unir", "Reiniciar"] : ["1 · Join, then sum", "2 · Aggregate before joining", "Reset"];
+  $("#demoBtns").innerHTML = B.map((b, i) => `<button data-m="${i + 1}" class="${dmode === i + 1 ? "on" : ""}">${b}</button>`).join("");
+  $("#demoBtns").querySelectorAll("button").forEach(b => b.onclick = () => { dmode = +b.dataset.m === 3 ? 0 : +b.dataset.m; renderDemo(); });
+  const H = es ? ["pedidos", "pagos", "resultado del JOIN"] : ["orders", "payments", "join result"];
+  const o = DEMO.orders.map(r => `<div class="r"><span>${r[0]}</span><span>${r[1]} €</span></div>`).join("");
+  const pRows = DEMO.pays.flatMap(r => Array.from({ length: r[1] }, (_, k) => `<div class="r"><span>${r[0]}</span><span>${es ? "pago" : "pay"} ${k + 1}</span></div>`)).join("");
+  let res = "", total = 230, label = es ? "Total de ventas" : "Sales total";
+  if (dmode === 1) { const rows = []; DEMO.orders.forEach(r => { const n = DEMO.pays.find(x => x[0] === r[0])[1]; for (let k = 0; k < n; k++) rows.push([r[0], r[1], k > 0]); });
+    res = rows.map((r, i) => `<div class="r enter${r[2] ? " dup" : ""}" style="transition-delay:${i * 90}ms"><span>${r[0]}</span><span>${r[1]} €${r[2] ? ` <small>${es ? "repetida" : "repeated"}</small>` : ""}</span></div>`).join("");
+    total = 440; label = es ? "Total (¡inflado!)" : "Total (inflated!)"; }
+  if (dmode === 2) { res = DEMO.orders.map((r, i) => { const n = DEMO.pays.find(x => x[0] === r[0])[1]; return `<div class="r enter" style="transition-delay:${i * 90}ms"><span>${r[0]}</span><span>${r[1]} € · ${n} ${es ? (n > 1 ? "pagos" : "pago") : (n > 1 ? "pays" : "pay")}</span></div>`; }).join("");
+    label = es ? "Total (correcto)" : "Total (correct)"; }
+  if (!dmode) res = `<div class="r" style="color:#7a7266;justify-content:center">${es ? "pulsa un botón" : "press a button"}</div>`;
+  $("#demoTables").innerHTML = `<div class="dt"><div class="h">${H[0]}</div>${o}</div><div class="dt"><div class="h">${H[1]}</div>${pRows}</div><div class="dt"><div class="h">${H[2]}</div>${res}</div>`;
+  requestAnimationFrame(() => setTimeout(() => document.querySelectorAll("#demoTables .enter").forEach(r => r.classList.remove("enter")), 30));
+  $("#demoLabel").textContent = label;
+  const tb = $("#demoTotal"); tb.className = dmode === 1 ? "bad" : dmode === 2 ? "good" : "";
+  const from = dshown, t0 = performance.now(), tok = (window._dtok = (window._dtok || 0) + 1); dshown = total;
+  if (from === total || matchMedia("(prefers-reduced-motion: reduce)").matches) tb.textContent = total + " €";
+  else (function step(t) { if (tok !== window._dtok) return; const k = Math.min(1, (t - t0) / 700); tb.textContent = Math.round(from + (total - from) * k) + " €"; if (k < 1) requestAnimationFrame(step); })(t0);
+  clearTimeout(window._dtm); window._dtm = setTimeout(() => { if (tok === window._dtok) tb.textContent = total + " €"; }, 800);
+  $("#demoNote").innerHTML = es
+    ? "En los datos reales de Olist, unir artículos con pagos sumaba <b>617.472 R$ de más (+4,5 %)</b>. Lo evito comparando filas y totales antes y después de cada JOIN."
+    : "On the real Olist data, joining items with payments added <b>R$617,472 too much (+4.5%)</b>. I avoid it by comparing rows and totals before and after every join.";
+}
+
+/* ---------- magnetic buttons ---------- */
+if (matchMedia("(hover: hover)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+  document.querySelectorAll(".btn").forEach(b => {
+    b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px, ${(e.clientY - r.top - r.height / 2) * .28}px)`; });
+    b.addEventListener("pointerleave", () => { b.style.transform = ""; });
   });
 
-  // Project filters
-  var projects = document.querySelectorAll('.project');
-  var filterButtons = document.querySelectorAll('.filters button');
-  filterButtons.forEach(function (b) {
-    b.addEventListener('click', function () {
-      filterButtons.forEach(function (o) { o.classList.remove('on'); });
-      b.classList.add('on');
-      var f = b.dataset.filter;
-      projects.forEach(function (p) {
-        p.classList.toggle('hidden', f !== 'all' && p.dataset.tags.split(' ').indexOf(f) === -1);
-        p.classList.add('in');
-      });
-    });
-  });
+/* ---------- shortcuts ---------- */
+const JUMPS = [["story", "My story", "Mi historia"], ["work", "Projects", "Proyectos"], ["journey", "Path of the data", "El camino del dato"], ["approach", "How I work", "Cómo trabajo"], ["issues", "Problems solved", "Problemas resueltos"], ["skills", "Skills", "Habilidades"], ["code", "Code", "Código"], ["contact", "Contact", "Contacto"]];
+function renderJump() {
+  const es = LANG === "es";
+  $("#jump").innerHTML = `<div class="jl">${es ? "Ir directamente a" : "Jump straight to"}</div><div class="jc">${JUMPS.map((j, i) => `<a href="#${j[0]}"><b>0${i + 1}</b>${es ? j[2] : j[1]}</a>`).join("")}</div>`;
+  const ul = document.querySelector("nav.top ul");
+  ul.querySelectorAll(".m-only").forEach(x => x.remove());
+  ul.insertAdjacentHTML("beforeend", `<li class="m-only"><a href="#journey">${es ? "El camino del dato" : "Path of the data"}</a></li><li class="m-only"><a href="#contact">${es ? "Contacto" : "Contact"}</a></li>`);
+  const head = document.querySelector("#story .sec-head");
+  head.querySelector(".skip-story")?.remove();
+  head.insertAdjacentHTML("beforeend", `<a class="skip-story" href="#work">${es ? "Saltar a los proyectos ↓" : "Skip to the projects ↓"}</a>`);
+}
+(() => {
+  const nav = document.querySelector("nav.top"), btn = $("#menuBtn");
+  const close = () => { nav.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); };
+  btn.onclick = e => { e.stopPropagation(); const o = nav.classList.toggle("open"); btn.setAttribute("aria-expanded", String(o)); };
+  nav.addEventListener("click", e => { if (e.target.closest("ul a")) close(); });
+  document.addEventListener("click", e => { if (!nav.contains(e.target)) close(); });
+  addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+})();
 
-  // Lightbox for screenshots
-  var box = document.getElementById('lightbox'), boxImg = document.getElementById('lightbox-img');
-  document.querySelectorAll('.shot').forEach(function (s) {
-    s.addEventListener('click', function () { boxImg.src = s.dataset.full; boxImg.alt = s.querySelector('img').alt; box.showModal(); });
-  });
-  document.getElementById('lightbox-close').addEventListener('click', function () { box.close(); });
-  box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+const _applyLang = applyLang;
+applyLang = function () { _applyLang(); renderJourney(); renderStory(); renderDemo(); renderTicker(); renderKV(); renderJump(); setCounts(false); };
+applyLang();
 
+/* code */
+document.querySelectorAll("[data-pane]").forEach(t => t.onclick = () => {
+  document.querySelectorAll("[data-pane]").forEach(x => x.classList.toggle("on", x === t));
+  document.querySelectorAll(".codepane").forEach((p, i) => p.classList.toggle("on", i == t.dataset.pane));
+});
+document.querySelectorAll("pre code").forEach(c => {
+  const raw = c.textContent;
+  const KW = /\b(SELECT|FROM|WHERE|WITH|AS|CASE|WHEN|THEN|ELSE|END|OR|AND|IS|NOT|NULL|DISTINCT|OVER|PARTITION|BY|ORDER|GROUP|LEFT|JOIN|ON|WINDOW|QUALIFY|CREATE|REPLACE|TABLE|FILTER|INTERVAL|DAY|CAST|DATE|ALL|if|endif|config)\b/g;
+  c.innerHTML = raw.split("\n").map(line => {
+    const m = line.match(/^(.*?)(--.*)$/);
+    const code = m ? m[1] : line, cm = m ? `<span class="cm">${esc(m[2])}</span>` : "";
+    return esc(code).replace(/('[^']*')/g, '<span class="st">$1</span>').replace(KW, '<span class="kw">$1</span>')
+      .replace(/\b([a-z_]+)(?=\()/g, '<span class="fn">$1</span>').replace(/\b(\d+)\b/g, '<span class="nu">$1</span>') + cm;
+  }).join("\n");
+  c.dataset.raw = raw;
+});
+document.querySelectorAll(".copy").forEach(b => b.onclick = () => navigator.clipboard.writeText(b.closest(".codepane").querySelector("code").dataset.raw).then(() => { const s = b.querySelector("span"); s.textContent = T("copied"); setTimeout(() => s.innerHTML = UI.copy[LANG === "es" ? 1 : 0], 1500); }));
 
-  // Code samples: tabs, highlighting and copy
-  var KW = /\b(SELECT|FROM|WHERE|WITH|AS|CASE|WHEN|THEN|ELSE|END|IS|NOT|NULL|OR|AND|OVER|PARTITION|BY|ORDER|GROUP|ALL|LEFT|JOIN|ON|WINDOW|INTERVAL|DAY|DISTINCT|CREATE|REPLACE|TABLE|QUALIFY|FILTER|CAST|DATE|IF)\b/g;
-  var FN = /\b(lag|lead|sum|min|max|avg|count|any_value|row_number|greatest|epoch|date_trunc|ref|config|is_incremental)\b(?=\()/g;
-  document.querySelectorAll('code.sql').forEach(function (el) {
-    var out = el.textContent.split('\n').map(function (line) {
-      var esc = function (t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
-      var ci = line.indexOf('--'), body = ci >= 0 ? line.slice(0, ci) : line, comment = ci >= 0 ? line.slice(ci) : '';
-      var parts = body.split(/('[^']*')/);
-      body = parts.map(function (p, i) {
-        if (i % 2) return '<span class="s">' + esc(p) + '</span>';
-        p = esc(p).replace(KW, '<span class="k">$1</span>').replace(FN, '<span class="f">$1</span>');
-        return p.replace(/(\{\{|\}\}|\{%|%\})/g, '<span class="j">$1</span>');
-      }).join('');
-      return body + (comment ? '<span class="c">' + esc(comment) + '</span>' : '');
-    }).join('\n');
-    el.innerHTML = out;
-  });
-  var tabBtns = document.querySelectorAll('.tabs button'), panes = document.querySelectorAll('.pane');
-  tabBtns.forEach(function (b) {
-    b.addEventListener('click', function () {
-      tabBtns.forEach(function (o) { o.classList.toggle('on', o === b); });
-      panes.forEach(function (p) { p.classList.toggle('on', p.dataset.i === b.dataset.i); });
-    });
-  });
-  document.querySelectorAll('.code .copy').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var text = btn.parentNode.querySelector('code').textContent;
-      if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () {
-        btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1500);
-      });
-    });
-  });
-
-  // Toolbox: fill the bars when visible, highlight projects of the selected tool
-  var toolsBox = document.querySelector('.tools');
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries, obs) {
-      entries.forEach(function (en) { if (en.isIntersecting) { toolsBox.classList.add('in-view'); obs.disconnect(); } });
-    }, { threshold: 0.2 }).observe(toolsBox);
-  } else { toolsBox.classList.add('in-view'); }
-  document.querySelectorAll('.cells').forEach(function (row) {
-    row.querySelectorAll('i.on').forEach(function (c, k) { c.style.setProperty('--d', k); });
-  });
-  var legendItems = document.querySelectorAll('#legend span');
-  var tools = document.querySelectorAll('.tool');
-  function lightTool(t) {
-    var used = t ? t.dataset.projects.split(' ') : [];
-    tools.forEach(function (o) { o.classList.toggle('sel', o === t); });
-    legendItems.forEach(function (l) { l.classList.toggle('lit', used.indexOf(l.dataset.p) !== -1); });
-  }
-  tools.forEach(function (t) {
-    t.addEventListener('mouseenter', function () { lightTool(t); });
-    t.addEventListener('focus', function () { lightTool(t); });
-    t.addEventListener('click', function () { lightTool(t); });
-  });
-  toolsBox.addEventListener('mouseleave', function () { lightTool(null); });
-
-
-  // Spotlight on cards
-  if (!reduce && window.matchMedia('(hover: hover)').matches) {
-    document.querySelectorAll('.card, .project, .lesson').forEach(function (el) {
-      el.addEventListener('mousemove', function (e) {
-        var r = el.getBoundingClientRect();
-        el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-        el.style.setProperty('--my', (e.clientY - r.top) + 'px');
-      });
-    });
-  }
-
-  // Scroll progress, back to top, current section in the menu
-  var bar = document.getElementById('progress'), toTop = document.getElementById('to-top');
-  function onScroll() {
-    var max = document.documentElement.scrollHeight - window.innerHeight;
-    bar.style.width = (max > 0 ? window.scrollY / max * 100 : 0) + '%';
-    toTop.classList.toggle('show', window.scrollY > 600);
-  }
-  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
-
-  var links = document.querySelectorAll('nav a');
-  var navIo = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) {
-      if (!en.isIntersecting) return;
-      var id = en.target.id === 'background' ? 'skills' : en.target.id;
-      links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + id); });
-    });
-  }, { rootMargin: '-40% 0px -55% 0px' });
-  document.querySelectorAll('main > [id]').forEach(function (s) { navIo.observe(s); });
+/* nav highlight */
+(() => {
+  const links = [...document.querySelectorAll("nav.top ul a")];
+  const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-40% 0px -55% 0px" });
+  document.querySelectorAll("section[id]").forEach(s => so.observe(s));
 })();
 </script>
 </body>
