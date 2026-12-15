@@ -371,6 +371,36 @@ nav.top ul li.m-only { display: none; }
 .totop.on { opacity: 1; pointer-events: auto; }
 @keyframes fade { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+/* curious findings quiz */
+#facts { background: var(--ink); color: var(--bg); }
+#facts .eyebrow { color: #d9b98c; } #facts .eyebrow::before { background: #d9b98c; }
+#facts h2 { color: var(--bg); } #facts .sec-head p { color: #b9ae9c; }
+.fscore { font: 500 13px var(--mono); color: #d9b98c; border: 1px solid #4a443b; border-radius: 99px; padding: 8px 14px; white-space: nowrap; align-self: end; }
+.fgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 960px) { .fgrid { grid-template-columns: 1fr 1fr; } } @media (max-width: 640px) { .fgrid { grid-template-columns: 1fr; } }
+.fcard { background: #211f1b; border: 1px solid #3a352e; border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; gap: 14px; transition: transform .2s, border-color .2s; }
+.fcard:hover { transform: translateY(-3px); border-color: #6b5a44; }
+.fcard .ftag { font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #9c917f; }
+.fcard .fq { font: 500 19px/1.3 var(--serif); color: var(--bg); margin: 0; }
+.fopts { display: flex; gap: 8px; flex-wrap: wrap; }
+.fopts button { flex: 1; min-width: 70px; background: transparent; color: var(--bg); border: 1px solid #5a5248; border-radius: 10px; padding: 10px 8px; font: 600 15px Inter; cursor: pointer; transition: background .15s, border-color .15s; }
+.fopts button:hover:not(:disabled) { background: #2e2a24; border-color: #d9b98c; }
+.fopts button:disabled { cursor: default; opacity: .55; }
+.fopts button.right { background: #3d6b4f; border-color: #3d6b4f; opacity: 1; color: #fff; }
+.fopts button.wrong { background: #8c3b2e; border-color: #8c3b2e; opacity: 1; color: #fff; }
+.freveal { display: none; } .fcard.done .freveal { display: block; animation: fin .5s ease; }
+@keyframes fin { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.fverdict { font: 600 13px Inter; margin-bottom: 6px; } .fverdict.ok { color: #7fc29a; } .fverdict.ko { color: #e39a8a; }
+.fbig { font: 500 34px/1 var(--serif); color: #d9b98c; }
+.freveal p { color: #d8cfbf; font-size: 14.5px; margin: 8px 0 0; }
+.fbars { margin-top: 12px; display: grid; gap: 7px; }
+.fbar { display: grid; grid-template-columns: 1fr; gap: 3px; font-size: 12.5px; color: #b9ae9c; }
+.fbar .tr { height: 9px; background: #2e2a24; border-radius: 99px; overflow: hidden; }
+.fbar .fl { height: 100%; width: 0; background: #d9b98c; border-radius: 99px; transition: width 1s cubic-bezier(.2,.7,.2,1); }
+.fbar.hi .fl { background: #e07a5f; }
+.fsrc { margin-top: 10px; font-size: 13px; } .fsrc a { color: #d9b98c; }
+.freset { background: none; border: 0; color: #9c917f; font: 13px Inter; text-decoration: underline; cursor: pointer; margin-top: 18px; }
 </style>
 </head>
 <body class="is-exec">
@@ -380,6 +410,7 @@ nav.top ul li.m-only { display: none; }
   <div class="container">
     <a class="brand" href="#top">Jonathan Torres Rosas<small>Data Analyst</small></a>
     <ul>
+      <li><a href="#facts"><span data-i18n="nav_facts">Datos curiosos</span></a></li>
       <li><a href="#story"><span data-i18n="st_eb">Mi historia</span></a></li>
       <li><a href="#work"><span data-i18n="nav_work">Proyectos</span></a></li>
       <li><a href="#approach"><span data-i18n="nav_appr">Cómo trabajo</span></a></li>
@@ -415,7 +446,7 @@ nav.top ul li.m-only { display: none; }
         <dt><span data-i18n="p_roles">Puestos</span></dt><dd>Data Analyst · BI Analyst</dd>
         <dt><span data-i18n="p_core">Herramientas</span></dt><dd>SQL · Power BI · Excel · Python (pandas)</dd>
         <dt><span data-i18n="p_bg">Base</span></dt><dd><span data-i18n="p_bg_v">Business intelligence (Power BI y Excel avanzado)</span></dd>
-        <dt><span data-i18n="p_also">Además</span></dt><dd><span data-i18n="p_also_v">Modelado de datos, dbt y la nube de Azure</span></dd>
+        <dt><span data-i18n="p_also">Además</span></dt><dd><span data-i18n="p_also_v">Automatización de informes con Python y SQL</span></dd>
         <dt><span data-i18n="p_lang">Idiomas</span></dt><dd><span data-i18n="p_lang_v">Español (nativo) · Inglés (técnico)</span></dd>
       </dl>
     </aside>
@@ -433,6 +464,10 @@ nav.top ul li.m-only { display: none; }
 </div>
 
 <div class="ticker" aria-hidden="true"><div class="row" id="tickerRow"></div></div>
+
+<section id="facts">
+  <div class="container" id="factsBox"></div>
+</section>
 
 <section id="story">
   <div class="container">
@@ -468,7 +503,7 @@ nav.top ul li.m-only { display: none; }
     <div class="journey rv">
       <div class="track" id="track"><div class="fill"></div></div>
       <div class="jdetail" id="jdetail" aria-live="polite"></div>
-      <div class="under" id="junder"><span data-i18n="j_under">Cuando los datos tienen que actualizarse cada día, también automatizo su preparación: modelos de dbt, cargas programadas y la nube de Azure.</span></div>
+      <div class="under" id="junder"><span data-i18n="j_under">Cuando un informe se tiene que actualizar cada día, lo automatizo para que nadie tenga que copiar cifras a mano.</span></div>
     </div>
   </div>
 </section>
@@ -634,7 +669,7 @@ const PROJECTS = [
     flow: [["Olist CSV", "source"], ["DuckDB", "local database"], ["6 SQL files", "CTEs, windows, NTILE"], ["pytest", "business rules"], ["Charts", "recommendations"]],
     decisions: ["Complete months only, so the first and last months do not fake a rise and a crash.", "Aggregate before joining: orders with two reviews are not counted twice.", "A tie-break in NTILE so each customer always lands in the same segment."],
     links: [["Source code", GH + "olist-sql-analytics"]] },
-  { id: "ecommerce", n: "02", lab: "Analysis, data model and dashboard", title: "E-commerce Data Pipeline", short: "Azure · Databricks · dbt",
+  { id: "ecommerce", n: "02", lab: "Analysis, data model and dashboard", title: "E-commerce: Delays and Reviews", short: "Do late deliveries sink reviews?",
     tags: ["Azure", "dbt", "Orchestration", "Analytics", "Terraform"],
     stack: "Azure Data Lake Storage · Azure Databricks · Unity Catalog · dbt · Azure Data Factory · Terraform · Power BI",
     text: "100,000 real orders from a Brazilian marketplace (Olist), replayed as an online store that is open today: each day's new orders are loaded incrementally into the model and the dashboard.",
@@ -656,7 +691,7 @@ const PROJECTS = [
     flow: [["Red Eléctrica + Open-Meteo", "APIs"], ["JSON per source and month", "bronze"], ["dbt + DuckDB", "staging, silver, gold"], ["GitHub Actions + Pages", "daily web page"]],
     decisions: ["Download only missing months, plus the last two again to catch corrections.", "One raw file per source and month, so any month can be rebuilt.", "DuckDB and dbt instead of a cloud warehouse: zero cost for a small dataset."],
     links: [["Live page", PAGES + "spain-grid-pulse/"], ["Source code", GH + "spain-grid-pulse"]] },
-  { id: "fuel", n: "04", lab: "Price analysis", title: "Fuel Price History", short: "SCD type 2 · CDC",
+  { id: "fuel", n: "04", lab: "Price analysis", title: "Fuel Price History", short: "Brand or weekday?",
     tags: ["APIs", "dbt"],
     stack: "Python · REST API · dbt · DuckDB · GitHub Actions",
     text: "Daily prices of every petrol station in Spain, kept as SCD type 2 history, with change data capture from daily snapshots and reconciliation tests (today = yesterday + new − closed).",
@@ -667,7 +702,7 @@ const PROJECTS = [
     flow: [["Ministry API", "one snapshot per day"], ["Compressed file per day", "bronze"], ["prices_daily", "station × day"], ["SCD2 + CDC", "gold"]],
     decisions: ["SCD type 2 with the gaps and islands technique (window functions).", "Change data capture by comparing each day with the previous one.", "Remove the price trend before comparing weekdays."],
     links: [["Live page", PAGES + "fuel-price-history/"], ["Source code", GH + "fuel-price-history"]] },
-  { id: "spain", n: "05", lab: "Public data analysis", title: "Spain Data Pipelines", short: "One architecture, many sources",
+  { id: "spain", n: "05", lab: "Public data analysis", title: "Spain Public Data", short: "Unemployment and tourism by region",
     tags: ["dbt", "APIs", "Terraform", "Azure"],
     stack: "Python · dbt · DuckDB · pytest · GitHub Actions · Terraform module for Azure (Data Lake, Databricks, Data Factory)",
     text: "Pipelines on Spanish public open data, all built on one reusable architecture: Python extract → bronze → dbt silver and gold star schema → tests → CI. A new source changes the extract code and the models, never the architecture.",
@@ -689,7 +724,7 @@ const PROJECTS = [
     flow: [["Wikimedia EventStreams", "live source"], ["Micro-batches", "bronze, by date and hour"], ["Checkpoint", "saved after each batch"], ["Deduplication", "silver"], ["Report", "live page"]],
     decisions: ["Resume from a checkpoint instead of starting again.", "At-least-once delivery plus deduplication: nothing lost, nothing counted twice.", "Event time and UTC everywhere."],
     links: [["Live report", PAGES + "wiki-stream-pulse/"], ["Source code", GH + "wiki-stream-pulse"]] },
-  { id: "airflow", n: "07", lab: "Automation", title: "Grid Pulse on Airflow", short: "DAGs linked by assets",
+  { id: "airflow", n: "07", lab: "Automation", title: "Grid Pulse: Daily Refresh", short: "A report that updates itself",
     tags: ["Orchestration", "dbt"],
     stack: "Apache Airflow 3 · Python · dbt · DuckDB",
     text: "Two DAGs linked by a data asset: the transform starts when new raw data lands. Parallel extraction with dynamic task mapping, retries with backoff, timeouts and alerts.",
@@ -745,8 +780,8 @@ const EXEC_ES = {
     built: "Un análisis de los precios horarios y la mezcla de generación de Red Eléctrica, más datos meteorológicos de Open-Meteo, actualizado cada día y publicado en una página web con gráficos.",
     answer: "Los días con al menos un 60 % de renovables costaron de media <b>33,5 €/MWh</b>; los días por debajo del 40 %, <b>127,2 €/MWh</b>.",
     rec: "Mover el consumo flexible a las horas con más renovables: en 2026 hubo 941 horas a precio cero o negativo." },
-  airflow: { q: "¿Cómo se ejecuta un pipeline con varias fuentes para que un fallo nunca publique datos erróneos?",
-    built: "Orquestación en Apache Airflow: una tarea por fuente en paralelo, reintentos, límites de tiempo, alertas y tests de datos como filtro antes de publicar nada.",
+  airflow: { q: "¿Cómo se consigue que un informe diario se actualice solo sin publicar nunca una cifra errónea?",
+    built: "Una actualización diaria programada con Apache Airflow: una tarea por fuente de datos en paralelo, reintentos automáticos, límites de tiempo, alertas y controles de datos que deben pasar antes de publicar nada.",
     answer: "Un fallo real se <b>detectó, se reintentó y se diagnosticó</b> (una dependencia sin versión fijada); <b>no se publicó ningún dato erróneo</b>.",
     rec: "Fijar versiones y poner tests entre la transformación y la publicación: la fiabilidad sale del diseño, no de la suerte." },
   stream: { q: "¿Se puede procesar un flujo de eventos en directo sin perder ninguno ni contarlo dos veces?",
@@ -764,14 +799,14 @@ const EXEC_ES = {
 };
 
 const PROJECTS_ES = {
-  ecommerce: { lab: "Análisis, modelo de datos y dashboard", imgAlt: "Dashboard de Power BI del proyecto de e-commerce",
+  ecommerce: { title: "E-commerce: retrasos y reseñas", lab: "Análisis, modelo de datos y dashboard", imgAlt: "Dashboard de Power BI del proyecto de e-commerce",
     text: "100.000 pedidos reales de un marketplace brasileño (Olist), reproducidos como una tienda online abierta hoy: los pedidos nuevos de cada día se cargan de forma incremental en el modelo y en el dashboard.",
     extra: "Nueve tablas relacionadas con trampas: un ID de cliente distinto en cada pedido, reseñas compartidas por varios pedidos y 1 millón de filas de geolocalización para 19.000 códigos postales. Primero declaré la granularidad de cada tabla y después construí un esquema en estrella con 2 tablas de hechos y 4 dimensiones, agregando antes de unir para que los totales no se inflen.",
     stats: [["100.000", "pedidos, 9 tablas de origen"], ["39", "tests de datos en dbt"], ["2 + 4", "tablas de hechos y dimensiones (estrella)"]],
     flow: [["CSV de Olist", "origen"], ["Data Lake", "bronze"], ["Databricks + dbt", "silver y gold"], ["Data Factory", "carga diaria a las 05:00 UTC"], ["Power BI", "dashboard"]],
     decisions: ["Terraform para cada recurso: la plataforma entera se crea y se borra con un comando, así que el coste en la nube es cero cuando no se usa.", "Acceso sin claves desde Databricks al data lake con una identidad administrada y permisos mínimos.", "Merge incremental en dbt para que las entregas y las reseñas que llegan tarde actualicen los pedidos existentes.", "Cómputo serverless para el job diario y el SQL warehouse: solo se paga mientras se ejecuta."],
     links: ["Código fuente"] },
-  spain: { lab: "Análisis de datos públicos",
+  spain: { title: "Datos públicos de España", lab: "Análisis de datos públicos",
     text: "Pipelines sobre datos abiertos oficiales de España, todos con la misma arquitectura: extracción en Python → bronze → modelos dbt silver y gold en estrella → tests → CI. Una fuente nueva cambia el código de extracción y los modelos, nunca la arquitectura.",
     extra: "Entregados: paro registrado por municipio (SEPE) y ocupación hotelera (INE). Los valores censurados como '<5' se conservan y se marcan; nunca se eliminan. Cada pipeline tiene su despliegue en Azure a partir del mismo módulo de Terraform, validado en CI.",
     stats: [["756.372", "meses-municipio de paro"], ["140.280", "filas de ocupación hotelera"], ["−13,1 %", "Jaén: bajada del paro en 12 meses"]],
@@ -785,7 +820,7 @@ const PROJECTS_ES = {
     flow: [["Red Eléctrica + Open-Meteo", "APIs"], ["JSON por fuente y mes", "bronze"], ["dbt + DuckDB", "staging, silver, gold"], ["GitHub Actions + Pages", "página web"]],
     decisions: ["Descargar solo los meses que faltan, más los dos últimos otra vez para recoger correcciones.", "Un archivo en bruto por fuente y mes: cualquier mes se puede reconstruir.", "DuckDB y dbt en lugar de un warehouse en la nube: coste cero para un volumen pequeño."],
     links: ["Página en vivo", "Código fuente"] },
-  airflow: { lab: "Automatización", imgAlt: "Ejecución de un DAG de Airflow con todas las tareas correctas",
+  airflow: { title: "Grid Pulse: actualización diaria", lab: "Automatización", imgAlt: "Ejecución de un DAG de Airflow con todas las tareas correctas",
     text: "Dos DAGs enlazados por un asset de datos: la transformación empieza cuando llegan datos en bruto nuevos. Extracción en paralelo con dynamic task mapping, reintentos con espera, límites de tiempo y alertas.",
     extra: "dbt build hace de filtro de calidad: si un test falla, no se publica nada.",
     stats: [["2", "DAGs enlazados por un asset"], ["7", "tareas de extracción mapeadas"], ["6", "tests de integridad de los DAG"]],
@@ -799,7 +834,7 @@ const PROJECTS_ES = {
     flow: [["Wikimedia EventStreams", "fuente en directo"], ["Micro-lotes", "bronze, por fecha y hora"], ["Checkpoint", "guardado tras cada lote"], ["Deduplicación", "silver"], ["Informe", "página en vivo"]],
     decisions: ["Reanudar desde un checkpoint en lugar de empezar de cero.", "Entrega al menos una vez más deduplicación: nada se pierde y nada se cuenta dos veces.", "Tiempo del evento y UTC en todas partes."],
     links: ["Informe en vivo", "Código fuente"] },
-  fuel: { lab: "Análisis de precios", imgAlt: "Informe de precios del combustible por día de la semana",
+  fuel: { title: "Historial de precios del combustible", lab: "Análisis de precios", imgAlt: "Informe de precios del combustible por día de la semana",
     text: "Precios diarios de todas las gasolineras de España, guardados como historial SCD tipo 2, con captura de cambios (CDC) a partir de fotos diarias y tests de conciliación (hoy = ayer + altas − bajas).",
     extra: "Si la API de origen no responde, la página se reconstruye con los días que ya están en bronze y la ejecución deja un aviso en lugar de fallar.",
     stats: [["~11.500", "gasolineras"], ["~270.000", "versiones de precio"], ["37 %", "cambian algún precio cada día"]],
@@ -845,7 +880,7 @@ const TOOLS_ES = {
 };
 
 const CAPS_ES = { "All": "Todos", "Visualisation": "Visualización", "Cloud": "Nube", "Modelling": "Modelado", "Data quality": "Calidad de datos", "Analytics": "Análisis", "APIs": "APIs", "Orchestration": "Orquestación", "Streaming": "Streaming" };
-const UI = {"nav_work": ["Selected work", "Proyectos"], "nav_appr": ["Approach", "Cómo trabajo"], "nav_issues": ["Problems solved", "Problemas resueltos"], "nav_skills": ["Skills", "Habilidades"], "nav_code": ["Code", "Código"], "nav_contact": ["Contact", "Contacto"], "hero_h": ["I turn raw data into <em>decisions</em> a business can trust.", "Convierto datos en <em>decisiones</em> fiables para el negocio."], "hero_lead": ["I answer business questions with data. I explore and clean it, analyse it with SQL and Python, and turn it into dashboards and clear recommendations. Every number is checked before anyone sees it.", "Respondo preguntas de negocio con datos: los exploro y los limpio, los analizo con SQL y Python, y los convierto en dashboards y recomendaciones claras. Cada cifra se comprueba antes de que nadie la vea."], "hero_cta": ["See selected work", "Ver proyectos"], "p_status": ["Status", "Estado"], "p_status_v": ["<span class=\"dot\"></span>Open to work", "<span class=\"dot\"></span>Disponible para trabajar"], "p_loc": ["Location", "Ubicación"], "p_loc_v": ["Valencia, Spain · on-site, hybrid or remote", "Valencia, España · presencial, híbrido o remoto"], "p_roles": ["Roles", "Puestos"], "p_core": ["Core", "Herramientas"], "p_bg": ["Background", "Base"], "p_bg_v": ["Business intelligence (advanced Power BI and Excel)", "Business intelligence (Power BI y Excel avanzado)"], "p_also": ["Also", "Además"], "p_also_v": ["Data modelling, dbt and the Azure cloud", "Modelado de datos, dbt y la nube de Azure"], "p_lang": ["Languages", "Idiomas"], "p_lang_v": ["Spanish (native) · English (technical)", "Español (nativo) · Inglés (técnico)"], "k1": ["projects on real, public data, each starting from a business question", "proyectos con datos reales y públicos, cada uno a partir de una pregunta de negocio"], "k2": ["data tests that stop wrong numbers before anyone sees them", "tests de datos que frenan las cifras erróneas antes de que nadie las vea"], "k3": ["business analyses in SQL: growth, retention, customer value, categories, delays and logistics", "análisis de negocio en SQL: crecimiento, retención, valor del cliente, categorías, retrasos y logística"], "k4": ["real data problems found, explained and fixed", "problemas reales en los datos encontrados, explicados y resueltos"], "st_eb": ["My story", "Mi historia"], "st_h": ["Why I chose data", "Por qué elegí los datos"], "st_p": ["From curiosity about data to answering business questions with it, in five chapters.", "De la curiosidad por los datos a responder preguntas de negocio con ellos, en cinco capítulos."], "nav_story": ["My story", "Mi historia"], "dm_eb": ["Try it", "Pruébalo"], "dm_h": ["Why does a total come out inflated?", "¿Por qué una suma sale inflada?"], "dm_p": ["Joining two tables with a different grain repeats rows, and the sum grows without anyone noticing. Press the buttons and watch the total.", "Unir dos tablas con distinta granularidad repite filas, y la suma crece sin que nadie se dé cuenta. Pulsa los botones y mira el total."], "ab_look": ["What I am looking for", "Qué busco"], "ab_l1": ["Data Analyst or BI Analyst roles", "Puestos de Data Analyst o BI Analyst"], "ab_l2": ["Valencia, hybrid or remote, anywhere in Spain", "Valencia, híbrido o remoto en toda España"], "ab_l3": ["A team where I can keep learning fast", "Un equipo donde seguir aprendiendo rápido"], "ab_bring": ["What I bring", "Qué aporto"], "ab_b1": ["Business view from BI: I start from the question", "Visión de negocio desde el BI: empiezo por la pregunta"], "ab_b2": ["Consistency: seven projects built and documented", "Constancia: siete proyectos construidos y documentados"], "ab_b3": ["Rigour: tests and checks before any result", "Rigor: tests y controles antes de dar un resultado"], "work_eb": ["Selected work", "Proyectos"], "work_h": ["Seven business cases", "Siete casos de negocio"], "work_p": ["Each case answers a question with data. Use the executive view for the question, result and recommendation; switch to the technical view for how the data was prepared.", "Cada caso responde a una pregunta con datos. La vista ejecutiva muestra la pregunta, el resultado y la recomendación; la vista técnica, cómo se prepararon los datos."], "v_exec": ["Executive view", "Vista ejecutiva"], "v_tech": ["Technical view", "Vista técnica"], "j_eb": ["From raw data to a decision", "Del dato en bruto a la decisión"], "j_h": ["The path every analysis follows", "El camino que sigue cada análisis"], "j_p": ["Select a step to see what happens there and which tools I use.", "Pulsa un paso para ver qué ocurre en él y qué herramientas uso."], "j_under": ["When the data has to refresh every day, I also automate the preparation: dbt models, scheduled loads and the Azure cloud.", "Cuando los datos tienen que actualizarse cada día, también automatizo su preparación: modelos de dbt, cargas programadas y la nube de Azure."], "appr_eb": ["Approach", "Cómo trabajo"], "appr_h": ["How I work", "Mi forma de trabajar"], "appr_p": ["The same four habits in every project.", "Los mismos cuatro hábitos en cada proyecto."], "h1t": ["Start from the question", "Empezar por la pregunta"], "h1p": ["Define what decision the data must support, which metric answers it and what one row means before writing a query.", "Definir qué decisión debe apoyar el dato, qué métrica la responde y qué representa cada fila antes de escribir una consulta."], "h2t": ["Know the data first", "Conocer el dato primero"], "h2p": ["Profile keys, grain, gaps and ranges. Most errors are found here, not in production.", "Revisar claves, granularidad, huecos y rangos. La mayoría de los errores se encuentran aquí, no en producción."], "h3t": ["Never hide a problem", "No esconder nunca un problema"], "h3p": ["Bad records are fixed or flagged and documented, never deleted silently. Tests stop wrong numbers before anyone sees them.", "Los registros erróneos se corrigen o se marcan y se documentan; nunca se borran en silencio. Los tests frenan las cifras incorrectas antes de que nadie las vea."], "h4t": ["Write down the why", "Dejar escrito el porqué"], "h4p": ["Every assumption and every metric definition is written down, so anyone can check the result and repeat it.", "Cada supuesto y cada definición de métrica quedan por escrito, para que cualquiera pueda comprobar el resultado y repetirlo."], "iss_eb": ["Problems solved", "Problemas resueltos"], "iss_h": ["What went wrong, and what I did", "Qué salió mal y qué hice"], "iss_p": ["Real issues from these projects. Finding them is part of the job.", "Problemas reales de estos proyectos. Encontrarlos es parte del trabajo."], "sk_eb": ["Skills", "Habilidades"], "sk_h": ["Where each skill was used", "Dónde he usado cada herramienta"], "sk_p": ["No self-rated stars: a filled dot means I used the tool in that project. Select a project name to open its case.", "Sin estrellas de autoevaluación: un punto relleno significa que usé la herramienta en ese proyecto. Pulsa el nombre de un proyecto para abrir su caso."], "code_eb": ["Code", "Código"], "code_h": ["Three SQL patterns I rely on", "Tres patrones de SQL que uso a menudo"], "code_p": ["Short excerpts from the repositories.", "Fragmentos cortos de los repositorios."], "t_rfm": ["Customer segments", "Segmentos de clientes"], "t_par": ["Pareto", "Pareto"], "t_hist": ["Price history", "Historial de precios"], "c0": ["<b>Olist SQL Analytics.</b> RFM segments: NTILE() scores recency and spend from 1 to 5, a tie-break keeps every customer in the same segment, CASE names each segment.", "<b>Olist SQL Analytics.</b> Segmentos RFM: NTILE() puntúa la recencia y el gasto del 1 al 5, un desempate mantiene a cada cliente en el mismo segmento y CASE pone nombre a cada segmento."], "c1": ["<b>Olist SQL Analytics.</b> Pareto: a running total with SUM() OVER shows how many categories make 80% of revenue.", "<b>Olist SQL Analytics.</b> Pareto: un total acumulado con SUM() OVER muestra cuántas categorías suman el 80 % de los ingresos."], "c2": ["<b>Fuel Price History.</b> Gaps and islands: lag() flags a price change, a running sum() numbers each price spell, lead() closes it.", "<b>Fuel Price History.</b> Gaps and islands: lag() detecta un cambio de precio, una sum() acumulada numera cada tramo de precio y lead() lo cierra."], "repo": ["Repository", "Repositorio"], "copy": ["Copy", "Copiar"], "ct_eb": ["Contact", "Contacto"], "ct_h": ["Let's talk about your data.", "Hablemos de tus datos."], "ct_p": ["Open to Data Analyst and BI Analyst roles in Spain.", "Abierto a puestos de Data Analyst y BI Analyst en España."]};
+const UI = {"nav_work": ["Selected work", "Proyectos"], "nav_appr": ["Approach", "Cómo trabajo"], "nav_issues": ["Problems solved", "Problemas resueltos"], "nav_skills": ["Skills", "Habilidades"], "nav_code": ["Code", "Código"], "nav_contact": ["Contact", "Contacto"], "hero_h": ["I turn raw data into <em>decisions</em> a business can trust.", "Convierto datos en <em>decisiones</em> fiables para el negocio."], "hero_lead": ["I answer business questions with data. I explore and clean it, analyse it with SQL and Python, and turn it into dashboards and clear recommendations. Every number is checked before anyone sees it.", "Respondo preguntas de negocio con datos: los exploro y los limpio, los analizo con SQL y Python, y los convierto en dashboards y recomendaciones claras. Cada cifra se comprueba antes de que nadie la vea."], "hero_cta": ["See selected work", "Ver proyectos"], "p_status": ["Status", "Estado"], "p_status_v": ["<span class=\"dot\"></span>Open to work", "<span class=\"dot\"></span>Disponible para trabajar"], "p_loc": ["Location", "Ubicación"], "p_loc_v": ["Valencia, Spain · on-site, hybrid or remote", "Valencia, España · presencial, híbrido o remoto"], "p_roles": ["Roles", "Puestos"], "p_core": ["Core", "Herramientas"], "p_bg": ["Background", "Base"], "p_bg_v": ["Business intelligence (advanced Power BI and Excel)", "Business intelligence (Power BI y Excel avanzado)"], "p_also": ["Also", "Además"], "p_also_v": ["Report automation with Python and SQL", "Automatización de informes con Python y SQL"], "p_lang": ["Languages", "Idiomas"], "p_lang_v": ["Spanish (native) · English (technical)", "Español (nativo) · Inglés (técnico)"], "k1": ["projects on real, public data, each starting from a business question", "proyectos con datos reales y públicos, cada uno a partir de una pregunta de negocio"], "k2": ["data tests that stop wrong numbers before anyone sees them", "tests de datos que frenan las cifras erróneas antes de que nadie las vea"], "k3": ["business analyses in SQL: growth, retention, customer value, categories, delays and logistics", "análisis de negocio en SQL: crecimiento, retención, valor del cliente, categorías, retrasos y logística"], "k4": ["real data problems found, explained and fixed", "problemas reales en los datos encontrados, explicados y resueltos"], "st_eb": ["My story", "Mi historia"], "st_h": ["Why I chose data", "Por qué elegí los datos"], "st_p": ["From curiosity about data to answering business questions with it, in five chapters.", "De la curiosidad por los datos a responder preguntas de negocio con ellos, en cinco capítulos."], "nav_story": ["My story", "Mi historia"], "nav_facts": ["Curious findings", "Datos curiosos"], "dm_eb": ["Try it", "Pruébalo"], "dm_h": ["Why does a total come out inflated?", "¿Por qué una suma sale inflada?"], "dm_p": ["Joining two tables with a different grain repeats rows, and the sum grows without anyone noticing. Press the buttons and watch the total.", "Unir dos tablas con distinta granularidad repite filas, y la suma crece sin que nadie se dé cuenta. Pulsa los botones y mira el total."], "ab_look": ["What I am looking for", "Qué busco"], "ab_l1": ["Data Analyst or BI Analyst roles", "Puestos de Data Analyst o BI Analyst"], "ab_l2": ["Valencia, hybrid or remote, anywhere in Spain", "Valencia, híbrido o remoto en toda España"], "ab_l3": ["A team where I can keep learning fast", "Un equipo donde seguir aprendiendo rápido"], "ab_bring": ["What I bring", "Qué aporto"], "ab_b1": ["Business view from BI: I start from the question", "Visión de negocio desde el BI: empiezo por la pregunta"], "ab_b2": ["Consistency: seven projects built and documented", "Constancia: siete proyectos construidos y documentados"], "ab_b3": ["Rigour: tests and checks before any result", "Rigor: tests y controles antes de dar un resultado"], "work_eb": ["Selected work", "Proyectos"], "work_h": ["Seven business cases", "Siete casos de negocio"], "work_p": ["Each case answers a question with data. Use the executive view for the question, result and recommendation; switch to the technical view for how the data was prepared.", "Cada caso responde a una pregunta con datos. La vista ejecutiva muestra la pregunta, el resultado y la recomendación; la vista técnica, cómo se prepararon los datos."], "v_exec": ["Executive view", "Vista ejecutiva"], "v_tech": ["Technical view", "Vista técnica"], "j_eb": ["From raw data to a decision", "Del dato en bruto a la decisión"], "j_h": ["The path every analysis follows", "El camino que sigue cada análisis"], "j_p": ["Select a step to see what happens there and which tools I use.", "Pulsa un paso para ver qué ocurre en él y qué herramientas uso."], "j_under": ["When a report has to be refreshed every day, I automate it so nobody has to copy numbers by hand.", "Cuando un informe se tiene que actualizar cada día, lo automatizo para que nadie tenga que copiar cifras a mano."], "appr_eb": ["Approach", "Cómo trabajo"], "appr_h": ["How I work", "Mi forma de trabajar"], "appr_p": ["The same four habits in every project.", "Los mismos cuatro hábitos en cada proyecto."], "h1t": ["Start from the question", "Empezar por la pregunta"], "h1p": ["Define what decision the data must support, which metric answers it and what one row means before writing a query.", "Definir qué decisión debe apoyar el dato, qué métrica la responde y qué representa cada fila antes de escribir una consulta."], "h2t": ["Know the data first", "Conocer el dato primero"], "h2p": ["Profile keys, grain, gaps and ranges. Most errors are found here, not in production.", "Revisar claves, granularidad, huecos y rangos. La mayoría de los errores se encuentran aquí, no en producción."], "h3t": ["Never hide a problem", "No esconder nunca un problema"], "h3p": ["Bad records are fixed or flagged and documented, never deleted silently. Tests stop wrong numbers before anyone sees them.", "Los registros erróneos se corrigen o se marcan y se documentan; nunca se borran en silencio. Los tests frenan las cifras incorrectas antes de que nadie las vea."], "h4t": ["Write down the why", "Dejar escrito el porqué"], "h4p": ["Every assumption and every metric definition is written down, so anyone can check the result and repeat it.", "Cada supuesto y cada definición de métrica quedan por escrito, para que cualquiera pueda comprobar el resultado y repetirlo."], "iss_eb": ["Problems solved", "Problemas resueltos"], "iss_h": ["What went wrong, and what I did", "Qué salió mal y qué hice"], "iss_p": ["Real issues from these projects. Finding them is part of the job.", "Problemas reales de estos proyectos. Encontrarlos es parte del trabajo."], "sk_eb": ["Skills", "Habilidades"], "sk_h": ["Where each skill was used", "Dónde he usado cada herramienta"], "sk_p": ["No self-rated stars: a filled dot means I used the tool in that project. Select a project name to open its case.", "Sin estrellas de autoevaluación: un punto relleno significa que usé la herramienta en ese proyecto. Pulsa el nombre de un proyecto para abrir su caso."], "code_eb": ["Code", "Código"], "code_h": ["Three SQL patterns I rely on", "Tres patrones de SQL que uso a menudo"], "code_p": ["Short excerpts from the repositories.", "Fragmentos cortos de los repositorios."], "t_rfm": ["Customer segments", "Segmentos de clientes"], "t_par": ["Pareto", "Pareto"], "t_hist": ["Price history", "Historial de precios"], "c0": ["<b>Olist SQL Analytics.</b> RFM segments: NTILE() scores recency and spend from 1 to 5, a tie-break keeps every customer in the same segment, CASE names each segment.", "<b>Olist SQL Analytics.</b> Segmentos RFM: NTILE() puntúa la recencia y el gasto del 1 al 5, un desempate mantiene a cada cliente en el mismo segmento y CASE pone nombre a cada segmento."], "c1": ["<b>Olist SQL Analytics.</b> Pareto: a running total with SUM() OVER shows how many categories make 80% of revenue.", "<b>Olist SQL Analytics.</b> Pareto: un total acumulado con SUM() OVER muestra cuántas categorías suman el 80 % de los ingresos."], "c2": ["<b>Fuel Price History.</b> Gaps and islands: lag() flags a price change, a running sum() numbers each price spell, lead() closes it.", "<b>Fuel Price History.</b> Gaps and islands: lag() detecta un cambio de precio, una sum() acumulada numera cada tramo de precio y lead() lo cierra."], "repo": ["Repository", "Repositorio"], "copy": ["Copy", "Copiar"], "ct_eb": ["Contact", "Contacto"], "ct_h": ["Let's talk about your data.", "Hablemos de tus datos."], "ct_p": ["Open to Data Analyst and BI Analyst roles in Spain.", "Abierto a puestos de Data Analyst y BI Analyst en España."]};
 const DYN = {"q": ["Business question", "Pregunta de negocio"], "built": ["What I built", "Qué construí"], "res": ["Result", "Resultado"], "rec": ["Recommendation", "Recomendación"], "arch": ["Architecture", "Arquitectura"], "how": ["How it works", "Cómo funciona"], "dec": ["Key decisions", "Decisiones clave"], "prob": ["Problem", "Problema"], "cause": ["Cause", "Causa"], "fix": ["Fix", "Solución"], "skill": ["Skill", "Herramienta"], "projects": ["Projects", "Proyectos"], "used": ["used", "usada"], "notused": ["not used", "no usada"], "copied": ["Copied", "Copiado"], "prev": ["← Previous case", "← Caso anterior"], "next": ["Next case →", "Siguiente caso →"], "keyres": ["Key result", "Resultado clave"]};
 
 const EXEC = {
@@ -865,8 +900,8 @@ const EXEC = {
     answer: "Days with at least 60% renewables averaged <b>33.5 €/MWh</b>; days below 40% averaged <b>127.2 €/MWh</b>.",
     rec: "Shift flexible consumption to high-renewable hours: in 2026 there were 941 free or negative-price hours." },
   airflow: { cap: ["Orchestration", "Data quality"],
-    q: "How do you run a multi-source pipeline so that one failure never publishes wrong data?",
-    built: "Orchestration in Apache Airflow: one task per source running in parallel, retries, time limits and alerts, and data tests as a gate before anything is published.",
+    q: "How do you make a daily report refresh on its own without ever publishing a wrong number?",
+    built: "A scheduled daily refresh with Apache Airflow: one task per data source in parallel, automatic retries, time limits and alerts, and data checks that must pass before anything is published.",
     answer: "A real failure was <b>caught, retried and diagnosed</b> (an unpinned dependency); <b>no incorrect data was published</b>.",
     rec: "Pin versions and put tests between transformation and publication: reliability comes from the design, not from luck." },
   stream: { cap: ["Visualisation", "Streaming", "APIs"],
@@ -919,7 +954,7 @@ function renderList() {
   PROJECTS.forEach(p => {
     const b = document.createElement("button");
     b.className = "item"; b.dataset.id = p.id;
-    b.innerHTML = `<span class="no">${p.n}</span><span class="t">${p.title}</span><span class="q">${E(p.id).q}</span>`;
+    b.innerHTML = `<span class="no">${p.n}</span><span class="t">${P(p.id).title}</span><span class="q">${E(p.id).q}</span>`;
     b.onclick = () => openCase(p.id, matchMedia("(max-width: 920px)").matches);
     b.classList.toggle("dim", capFilter !== "All" && !EXEC[p.id].cap.includes(capFilter));
     list.appendChild(b);
@@ -976,7 +1011,7 @@ function renderIssues() {
 }
 
 /* skills matrix */
-const SHORT = { ecommerce: "E-commerce", spain: "Spain Data", grid: "Grid Pulse", airflow: "Airflow", stream: "Streaming", fuel: "Fuel Prices", "olist-sql": "SQL Analytics" };
+const SHORT = { ecommerce: "E-commerce", spain: "Spain Data", grid: "Grid Pulse", airflow: "Daily refresh", stream: "Streaming", fuel: "Fuel Prices", "olist-sql": "SQL Analytics" };
 function renderMatrix() {
   let h = `<thead><tr><th scope="col">${T("skill")}</th>${PROJECTS.map(p => `<th scope="col"><button data-go="${p.id}">${SHORT[p.id]}</button></th>`).join("")}<th scope="col">${T("projects")}</th></tr></thead><tbody>`;
   TOOLS.forEach(([n, k, d, ps]) => {
@@ -1252,8 +1287,65 @@ if (matchMedia("(hover: hover)").matches && !matchMedia("(prefers-reduced-motion
     b.addEventListener("pointerleave", () => { b.style.transform = ""; });
   });
 
+
+/* ---------- curious findings quiz ---------- */
+const FACTS = [
+  { id: "olist-sql", tag: ["Marketplace · 100,000 orders", "Marketplace · 100.000 pedidos"],
+    q: ["An order arrives 8 to 14 days late. What share of its reviews are bad (1-2 stars)?", "Un pedido llega entre 8 y 14 días tarde. ¿Qué parte de sus reseñas son malas (1-2 estrellas)?"],
+    opts: [["20 %", "20 %"], ["50 %", "50 %"], ["80 %", "80 %"]], a: 2, big: ["80 %", "80 %"],
+    d: ["Against 9 % when the order arrives early. Delivery is the cheapest lever on reviews.", "Frente al 9 % cuando llega antes de tiempo. La entrega es la palanca más barata para las reseñas."],
+    bars: [[["Early (8+ days)", "Antes de tiempo (8+ días)"], 8.9, "%"], [["1-7 days late", "1-7 días tarde"], 49.4, "%"], [["8-14 days late", "8-14 días tarde"], 80.1, "%"]], max: 100 },
+  { id: "olist-sql", tag: ["Marketplace · customers", "Marketplace · clientes"],
+    q: ["Out of every 100 customers, how many ever buy a second time?", "De cada 100 clientes, ¿cuántos vuelven a comprar alguna vez?"],
+    opts: [["3", "3"], ["15", "15"], ["35", "35"]], a: 0, big: ["3 of 100", "3 de 100"],
+    d: ["And fewer than 1 % repeat within the next 6 months. My recommendation: a post-purchase email and a second-order coupon.", "Y menos del 1 % repite en los 6 meses siguientes. Mi recomendación: email posventa y cupón para el segundo pedido."] },
+  { id: "olist-sql", tag: ["Marketplace · logistics", "Marketplace · logística"],
+    q: ["What share of orders arrive 8 days or more BEFORE the promised date?", "¿Qué parte de los pedidos llega 8 días o más ANTES de la fecha prometida?"],
+    opts: [["10 %", "10 %"], ["40 %", "40 %"], ["74 %", "74 %"]], a: 2, big: ["74 %", "74 %"],
+    d: ["The promise is very cautious. It protects reviews, but a long delivery date can lose sales at checkout: worth an A/B test.", "La promesa es muy prudente. Protege las reseñas, pero un plazo largo puede hacer perder ventas al pagar: merece un test A/B."] },
+  { id: "grid", tag: ["Electricity in Spain", "Luz en España"],
+    q: ["On 9 Nov 2026 electricity cost 0.087 €/kWh at 14:00. And at 21:00?", "El 9-nov-2026 la luz costaba 0,087 €/kWh a las 14:00. ¿Y a las 21:00?"],
+    opts: [["0.10 €", "0,10 €"], ["0.20 €", "0,20 €"], ["0.40 €", "0,40 €"]], a: 2, big: ["0.395 €/kWh", "0,395 €/kWh"],
+    d: ["The same washing machine cycle cost 78 % less at lunchtime.", "La misma lavadora costaba un 78 % menos a mediodía."],
+    bars: [[["14:00", "14:00"], 0.087, "€"], [["21:00", "21:00"], 0.395, "€"]], max: 0.4 },
+  { id: "grid", tag: ["Electricity in Spain", "Luz en España"],
+    q: ["How many hours of 2026 (up to 9 November) did wholesale power cost 0 € or less?", "¿Cuántas horas de 2026 (hasta el 9 de noviembre) costó la luz 0 € o menos en el mercado mayorista?"],
+    opts: [["0", "0"], ["90", "90"], ["941", "941"]], a: 2, big: ["941 h", "941 h"],
+    d: ["Almost all of them on sunny spring afternoons, when solar power floods the grid.", "Casi todas en tardes soleadas de primavera, cuando la solar inunda la red."] },
+  { id: "fuel", tag: ["Petrol stations", "Gasolineras"],
+    q: ["What changes the price per litre more: the day of the week or the brand?", "¿Qué cambia más el precio por litro: el día de la semana o la marca?"],
+    opts: [["The day", "El día"], ["About the same", "Lo mismo"], ["The brand", "La marca"]], a: 2, big: ["≈16×", "≈16×"],
+    d: ["Diesel: 21.5 cents/L between the cheapest and dearest brand (Petroprix 1.735 vs Cepsa 1.950 €/L). Best vs worst weekday (95 petrol): about 1.4 cents/L.", "Diésel: 21,5 céntimos/L entre la marca más barata y la más cara (Petroprix 1,735 vs Cepsa 1,950 €/L). Mejor y peor día de la semana (gasolina 95): unos 1,4 céntimos/L."],
+    bars: [[["Weekday", "Día de la semana"], 1.4, "c"], [["Brand", "Marca"], 21.5, "c"]], max: 22 }
+];
+const fState = FACTS.map(() => -1);
+function renderFacts() {
+  const es = LANG === "es", i18 = x => x[es ? 1 : 0];
+  const answered = fState.filter(v => v >= 0).length, right = fState.filter((v, i) => v === FACTS[i].a).length;
+  const score = answered ? (es ? `Aciertos: ${right} de ${answered}` : `Score: ${right} of ${answered}`) : (es ? "6 preguntas · datos reales" : "6 questions · real data");
+  const num = (v, u) => u === "€" ? (es ? v.toFixed(3).replace(".", ",") : v.toFixed(3)) + " €" : u === "c" ? (es ? String(v).replace(".", ",") : v) + (es ? " c/L" : " c/L") : (es ? String(v).replace(".", ",") : v) + " %";
+  $("#factsBox").innerHTML = `<div class="sec-head rv in"><div><div class="eyebrow">${es ? "Datos curiosos" : "Curious findings"}</div><h2>${es ? "¿Lo adivinas?" : "Can you guess it?"}</h2><p>${es ? "Seis cifras reales que salieron de mis análisis. Elige una respuesta y mira el dato." : "Six real numbers that came out of my analyses. Pick an answer and see the data."}</p></div><div class="fscore" aria-live="polite">${score}</div></div>
+  <div class="fgrid">${FACTS.map((f, i) => {
+    const ch = fState[i], done = ch >= 0;
+    const btns = f.opts.map((o, j) => `<button data-f="${i}" data-o="${j}" ${done ? "disabled" : ""} class="${done && j === f.a ? "right" : done && j === ch ? "wrong" : ""}">${i18(o)}</button>`).join("");
+    const bars = f.bars ? `<div class="fbars">${f.bars.map((b, k) => `<div class="fbar${k === f.bars.length - 1 ? " hi" : ""}"><span>${i18(b[0])} · <b>${num(b[1], b[2])}</b></span><div class="tr"><div class="fl" data-w="${(b[1] / f.max * 100).toFixed(1)}"></div></div></div>`).join("")}</div>` : "";
+    const verdict = done ? (ch === f.a ? `<div class="fverdict ok">${es ? "¡Correcto!" : "Correct!"}</div>` : `<div class="fverdict ko">${es ? "Casi. El dato real:" : "Not quite. The real number:"}</div>`) : "";
+    const proj = P(f.id);
+    return `<article class="fcard${done ? " done" : ""}"><div class="ftag">${i18(f.tag)}</div><h3 class="fq">${i18(f.q)}</h3><div class="fopts">${btns}</div>
+      <div class="freveal">${verdict}<div class="fbig">${i18(f.big)}</div><p>${i18(f.d)}</p>${bars}<div class="fsrc"><a href="#work" data-go="${f.id}">${es ? "Ver el análisis" : "See the analysis"}: ${proj.title} →</a></div></div></article>`;
+  }).join("")}</div>${answered ? `<button class="freset">${es ? "Volver a jugar" : "Play again"}</button>` : ""}`;
+  requestAnimationFrame(() => setTimeout(() => document.querySelectorAll("#factsBox .fcard.done .fl").forEach(el => el.style.width = el.dataset.w + "%"), 60));
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("#factsBox .fopts button");
+  if (b && !b.disabled) { fState[+b.dataset.f] = +b.dataset.o; renderFacts(); return; }
+  const g = e.target.closest("#factsBox [data-go]");
+  if (g) { e.preventDefault(); openCase(g.dataset.go, false); $("#work").scrollIntoView({ behavior: "smooth" }); return; }
+  if (e.target.closest("#factsBox .freset")) { fState.fill(-1); renderFacts(); }
+});
+
 /* ---------- shortcuts ---------- */
-const JUMPS = [["story", "My story", "Mi historia"], ["work", "Projects", "Proyectos"], ["journey", "Path of the data", "El camino del dato"], ["approach", "How I work", "Cómo trabajo"], ["issues", "Problems solved", "Problemas resueltos"], ["skills", "Skills", "Habilidades"], ["code", "Code", "Código"], ["contact", "Contact", "Contacto"]];
+const JUMPS = [["facts", "Curious findings", "Datos curiosos"], ["story", "My story", "Mi historia"], ["work", "Projects", "Proyectos"], ["journey", "Path of the data", "El camino del dato"], ["approach", "How I work", "Cómo trabajo"], ["issues", "Problems solved", "Problemas resueltos"], ["skills", "Skills", "Habilidades"], ["code", "Code", "Código"], ["contact", "Contact", "Contacto"]];
 function renderJump() {
   const es = LANG === "es";
   $("#jump").innerHTML = `<div class="jl">${es ? "Ir directamente a" : "Jump straight to"}</div><div class="jc">${JUMPS.map((j, i) => `<a href="#${j[0]}"><b>0${i + 1}</b>${es ? j[2] : j[1]}</a>`).join("")}</div>`;
@@ -1274,7 +1366,7 @@ function renderJump() {
 })();
 
 const _applyLang = applyLang;
-applyLang = function () { _applyLang(); renderJourney(); renderStory(); renderDemo(); renderTicker(); renderKV(); renderJump(); setCounts(false); };
+applyLang = function () { _applyLang(); renderJourney(); renderStory(); renderDemo(); renderTicker(); renderKV(); renderJump(); renderFacts(); setCounts(false); };
 applyLang();
 
 /* code */
